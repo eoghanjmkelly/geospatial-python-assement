@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and build products
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Local tooling and notebooks
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# Temporary and operating-system files
+*.tmp
+*.temp
+*.log
+.DS_Store
+Thumbs.db
+
+# Local data and outputs
+/data/raw/
+/data/intermediate/
+/data/output/
+/outputs/
