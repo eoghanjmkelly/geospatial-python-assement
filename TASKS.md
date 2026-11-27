@@ -2,7 +2,7 @@
 
 ## In progress
 
-- [ ] Commit and push the verified repository foundation.
+- No work in progress.
 
 ## Planned
 
@@ -23,3 +23,4 @@
 - [x] Add a Python version and minimal project configuration.
 - [x] Add suitable ignore rules.
 - [x] Validate documentation, configuration and repository contents.
+- [x] Commit and push the verified repository foundation.
