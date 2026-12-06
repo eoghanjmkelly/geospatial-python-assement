@@ -15,7 +15,7 @@ recommendation or final report.
   into `api_call_boundary.geojson` for source-data searches, without clipping them.
 - `sources/`: provider/dataset folders for planning, flood, transport, UPRN and Census data.
 - `sources/processed_layers/`: copies of final GeoPackages that have passed QA.
-- `outputs/mapping_qa/`: the Folium map script and its generated HTML map.
+- `outputs/mapping_qa/`: the Folium map script, which writes `outputs/data_layers.html`.
 - `model/`: no suitability model has been created yet.
 
 Checks sit alongside processing in each script. There are no helper modules,
@@ -23,14 +23,14 @@ classes, separate tests or processing configuration files.
 
 ## Setup and processing commands
 
-Use Python 3.11. GeoPandas, Shapely, Folium, `polygon-geohasher` and `h3` are the
+Use Python 3.11. GeoPandas, Shapely, Folium, `polygon-geohasher`, `h3` and `requests` are the
 direct dependencies. Supporting libraries are installed automatically. The
 versions below were used for validation and are recorded in `pyproject.toml`.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install geopandas==1.2.1 shapely==2.2.0 folium==0.20.0 polygon-geohasher==0.0.2 h3==4.5.1
+python -m pip install geopandas==1.2.1 shapely==2.2.0 folium==0.20.0 polygon-geohasher==0.0.2 h3==4.5.1 requests==2.34.2
 python Study_Area/rushcliffe/rushcliffe_boundary_qa.py
 python Study_Area/rushcliffe_grid/01_generate_grids.py
 python Study_Area/rushcliffe_hex/01_create_rushcliffe_hex.py
@@ -41,7 +41,7 @@ Run commands from the repository root and in this order. Each grid script create
 un-clipped cells and writes its GeoJSON, centre/area CSV and local GeoPackage beside
 the script. It also checks a GeoPackage copy into `sources/processed_layers/` for
 the map. The map script reads those copies and saves an interactive map to
-`outputs/mapping_qa/processed_layers_map.html`; each dataset is a separate,
+`outputs/data_layers.html`; each dataset is a separate,
 toggleable layer. Map display copies use latitude/longitude; area calculations use
 EPSG:27700. Do not use Python's `-O` option when running either grid generator:
 it disables their assertion-based checks.
@@ -95,6 +95,38 @@ including about 22.351 km² outside the district. This boundary is for collectin
 data, rather than defining developable land. Do not regenerate the H3 grid during
 source-data collection.
 
+## Source collection and H3 measurements
+
+The short `Study_Area/rushcliffe_hex/03_api_call_bbox.py` script saves
+`api_call_bbox.geojson` around all full H3 cells. API searches use this rectangle;
+quality checks retain features intersecting the exact dissolved full-cell boundary.
+The full boundary was too long for Planning Data's GET URL (HTTP 414). The grid
+itself is valid and is not regenerated. Run both boundary scripts before collecting.
+
+For Green Belt, run these commands from the repository root:
+
+```bash
+python sources/planning_data/green_belt/01_collect.py
+python sources/planning_data/green_belt/02_quality_check.py
+python sources/planning_data/green_belt/03_aggregate_h3.py
+python outputs/mapping_qa/create_layers_map.py
+```
+
+Original API responses, metadata, URLs, access times and licensing are retained in
+each dataset's `raw/` folder. Rename that folder before refreshing a collection;
+the collector will not overwrite the original snapshot. QA writes a local checked
+GeoPackage and a verified copy into `sources/processed_layers/` for the shared map.
+Run scripts without `-O`, which would disable assertions.
+
+Each dataset's `h3_features.csv` uses the existing native `h3_id`. Green Belt
+variables are `green_belt_area_m2` and `green_belt_pct`: unique mapped constraint
+area and its percentage of the **whole** cell, calculated in EPSG:27700. Source
+overlaps are dissolved before intersection. Zero means no mapped coverage in the
+retrieved snapshot; it does not establish that land has no designation. Green Belt
+is an annual-return snapshot and may lag local changes. It is not a suitability score.
+Source: [Planning Data Green Belt](https://www.planning.data.gov.uk/dataset/green-belt),
+Open Government Licence v3.0; contains OS data © Crown copyright and database right 2026.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)
@@ -106,8 +138,7 @@ Source: Office for National Statistics licensed under the Open Government Licenc
 Contains OS data © Crown copyright and database right 2025.
 
 This is a December 2025 administrative boundary, not a map of developable land.
-No planning, flood, transport or other suitability data has been collected.
-Reporting and further analysis require separate instructions.
+Source collection is in progress. Reporting and suitability modelling remain deferred.
 
 ## Project records
 

@@ -9,6 +9,7 @@ dependencies = [
     "polygon-geohasher==0.0.2",
     "shapely==2.2.0",
     "folium==0.20.0",
+    "requests==2.34.2",
 ]
 
 [tool.ruff]

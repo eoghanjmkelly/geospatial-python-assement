@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added the API bounding box and Green Belt collection, QA and full-cell area
+  aggregation; added approved Requests and updated the shared inspection map path.
 - Added the dissolved full-cell API search boundary and provider/dataset folders,
   preserving the existing resolution-9 H3 grid. Corrected current grid figures in README.
 - Added the Geohash precision-7 and H3 resolution-10 comparison grids, with GeoJSON

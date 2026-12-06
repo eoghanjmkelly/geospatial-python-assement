@@ -1,0 +1,17 @@
+{
+  "accessed_utc": "2026-12-06T16:02:23.611616+00:00",
+  "dataset_page": "https://www.planning.data.gov.uk/dataset/green-belt",
+  "bbox": "Study_Area/rushcliffe_hex/api_call_bbox.geojson",
+  "returned_count": 7,
+  "pagination_complete": true,
+  "pages": [
+    {
+      "file": "page_00000.geojson",
+      "url": "https://www.planning.data.gov.uk/entity.geojson?dataset=green-belt&period=current&geometry=POLYGON+%28%28-0.810444658975494+52.787199144475665%2C+-0.810444658975494+53.03782921404351%2C+-1.278689252503702+53.03782921404351%2C+-1.278689252503702+52.787199144475665%2C+-0.810444658975494+52.787199144475665%29%29&geometry_relation=intersects&limit=100&offset=0",
+      "count": 7
+    }
+  ],
+  "licence": "Licensed under the [Open Government Licence v.3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
+  "attribution": "Your use of OS OpenData is subject to the terms at http://os.uk/opendata/licence\nContains Ordnance Survey data \u00a9 Crown copyright and database right 2026",
+  "limitation": "Annual-return snapshot; no mapped coverage is not proof of no designation."
+}

@@ -12,7 +12,7 @@ import folium
 # Set the folder where QA scripts place verified GeoPackage copies.
 processed_layers_folder = Path("sources/processed_layers")
 # Save the map at an explicit location within the mapping QA folder.
-map_file = Path("outputs/mapping_qa/processed_layers_map.html")
+map_file = Path("outputs/data_layers.html")
 
 # Find every GeoPackage in the shared folder in a stable, predictable order.
 geopackage_files = sorted(processed_layers_folder.glob("*.gpkg"))
@@ -82,7 +82,8 @@ for layer_index, (display_name, display_data) in enumerate(map_layers):
     tooltip = folium.GeoJsonTooltip(fields=tooltip_fields) if tooltip_fields else None
     # Draw the data and add it as a separate layer in the control menu.
     folium.GeoJson(
-        display_data,
+        # Convert date attributes to text for HTML display; checked files retain their types.
+        display_data.to_json(drop_id=True, default=str),
         name=display_name,
         style_function=lambda feature, colour=layer_colour: {
             "color": colour,
@@ -113,7 +114,9 @@ map_note = folium.Element(
     '<strong>Rushcliffe QA layers</strong><br>'
     'Visual QA only; no suitability results.<br>'
     'Source: Office for National Statistics, Open Government Licence v3.0.<br>'
-    'Contains OS data © Crown copyright and database right 2025.</div>'
+    'Planning Data / MHCLG and Environment Agency: Open Government Licence v3.0.<br>'
+    'OpenStreetMap contributors: ODbL, openstreetmap.org/copyright.<br>'
+    'Contains OS data © Crown copyright and database right 2025/2026.</div>'
 )
 # Place the title and attribution in the HTML map above the map controls.
 inspection_map.get_root().html.add_child(map_note)

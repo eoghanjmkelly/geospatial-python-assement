@@ -1,17 +1,22 @@
 # Task checklist
 
-## Current request: API boundary and Green Belt example
+## Current request: API bounds and source collection
 
 - [x] Identify the existing H3 grid and shared map generator.
 - [x] Dissolve and validate the full H3 extent without regenerating the grid.
 - [x] Establish the requested provider/dataset folders.
-- [ ] Collect Green Belt data and retain source responses and provenance.
-- [ ] Check Green Belt geometry, identifiers, attributes and study-area intersections.
-- [ ] Aggregate unique Green Belt coverage to every existing H3 cell.
-- [ ] Regenerate the shared map as `outputs/data_layers.html`.
+- [x] Save and validate a simple API bounding box around the existing H3 grid.
+- [x] Collect Green Belt data and retain source responses and provenance.
+- [x] Check Green Belt geometry, identifiers, attributes and study-area intersections.
+- [x] Aggregate unique Green Belt coverage to every existing H3 cell.
+- [ ] Complete Flood Zones and conservation areas where accessible.
+- [ ] Complete relevant transport and amenity datasets where accessible.
+- [ ] Investigate Open UPRN and ONS data; document manual downloads if necessary.
+- [ ] Assess whether Open Roads adds value beyond OpenStreetMap roads.
+- [x] Regenerate the shared map as `outputs/data_layers.html` (four layers after Green Belt).
 - [ ] Verify outputs, update documentation, inspect, commit and push.
 
-Stop after this example; remaining datasets await the requested review.
+Continue dataset by dataset under the updated request; keep suitability modelling deferred.
 
 ## Current request: boundary and 250 m grid only
 

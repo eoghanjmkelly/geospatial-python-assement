@@ -133,3 +133,28 @@
   now allows 1e-12 degrees. No source geometries were repaired or changed.
 - Bounds (west, south, east, north): -1.278689253, 52.787199144, -0.810444659,
   53.037829214. Existing H3 source files remain untouched.
+
+## 2026-12-06 - API bounding box and Green Belt
+
+- Added the requested short bounding-box script around the saved H3 extent. All
+  4,605 full cells are covered; the grid is valid and unchanged. Planning Data
+  rejected the 30,361-character full-polygon URL (HTTP 414); the rectangle search
+  succeeded. Exact full-cell filtering is applied locally, without clipping cells.
+- Added the user-approved `requests==2.34.2` dependency. Downloaded seven current
+  Green Belt features, retained original responses/metadata and verified the API
+  count (uncapped, one page). Six polygons intersect the dissolved cell extent;
+  Ashfield entity 610084 is a bounding-box false positive and is explicitly excluded.
+- **QA:** No missing/empty/invalid geometries, duplicate IDs or missing required
+  attributes. All seven start/end dates are blank; entry dates are retained. Saved
+  six polygons in EPSG:27700 with verified local and map GeoPackage read-backs.
+  Resetting the filtered table's row index resolved a read-back comparison failure;
+  no source attributes were removed. Map dates need text serialisation for Folium.
+- **Aggregation:** 61.00 m² of source overlap counted only once. All 4,605 original
+  H3 IDs have a CSV row; 2,033 cells have mapped Green Belt. Unique coverage totals
+  167,260,813.42 m², with percentages between zero and 100. Summed per-cell coverage
+  agrees with the study-area union intersection within 0.1 m².
+- **Limitations:** Zero means no coverage in this annual-return snapshot, not proof
+  of no designation. No scores, weights or suitability model were added.
+- **Git:** Boundary task committed as `8dde840`; HTTPS push failed because local
+  Git has no credentials. The connected GitHub plugin is authenticated; checking
+  whether it can publish the verified work without changing repository visibility.
