@@ -1,0 +1,4 @@
+scenario,eligible_cells,score_threshold,top_decile_cells,baseline_overlap_cells,top_decile_retention_pct,top_decile_jaccard,rank_spearman_vs_baseline,threshold_tie_cells
+balanced,3732,0.8564939326566171,374,374,100.0,1.0,0.9999999999999998,0
+transport_services,3732,0.8377208776327169,374,341,91.17647058823529,0.8378378378378378,0.9585999389382022,0
+environment,3732,0.879652377547894,374,343,91.71122994652407,0.8469135802469135,0.9493651861106976,0

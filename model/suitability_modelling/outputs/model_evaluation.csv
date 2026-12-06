@@ -10,3 +10,31 @@ top_decile_candidate_cells,374,Cells at or above the eligible-score 90th percent
 candidate_groups,22,Adjacent H3 cells grouped by native H3 neighbours.
 external_ground_truth,unavailable,No predictive accuracy or confirmed site claim.
 limitations,screening only,Uniform resolution-9 cells; approximate road measures; OSM/Census limits; planning review required.
+missing_h3_ids,0,No missing original IDs.
+duplicate_h3_ids,0,One row per original cell.
+score_mean,0.6753788224376261,"Eligible cells only; 0–1 illustrative score, not a probability."
+score_median,0.6696458154105793,Eligible cells only.
+score_standard_deviation,0.13135694297338243,Sample standard deviation among eligible cells.
+score_minimum,0.3094172142223571,Eligible cells only.
+score_maximum,0.9950308641975308,Eligible cells only.
+top_decile_threshold,0.8564939326566171,At or above the eligible-score linear 90th percentile; include ties.
+ranking_direction_pass,True,Highest scores have smallest ranks; ties use minimum rank.
+eligibility_consistency_pass,True,"Existing boundary, flood and completeness rules unchanged."
+candidate_connectivity_pass,True,Each group connected by immediate H3 neighbours.
+max_candidate_area_outside_district_m2,0.0,Checked native geometries in EPSG:27700.
+top_decile_uprn_present_cells,366,"UPRNs are addressable locations, not households."
+top_decile_above_20_uprn_cells,329,Strictly greater than 20.
+top_decile_above_20_uprn_pct,87.96791443850267,Suggests existing development; availability is unknown.
+top_decile_uprn_median,135.5,Addressable locations per candidate cell.
+other_eligible_uprn_median,1.0,Comparator excludes top-decile cells.
+planning_assumptions_changed,False,"Original weights, scaling and 50% flood screen retained."
+external_validation_available,False,No independent development-site outcomes; no predictive accuracy metrics.
+balanced_retention_pct,100.0,Shared / baseline top cells × 100.
+balanced_jaccard,1.0,Shared / union of top-cell sets.
+balanced_rank_spearman,0.9999999999999998,Same eligible H3 IDs in both rankings.
+transport_services_retention_pct,91.17647058823529,Shared / baseline top cells × 100.
+transport_services_jaccard,0.8378378378378378,Shared / union of top-cell sets.
+transport_services_rank_spearman,0.9585999389382022,Same eligible H3 IDs in both rankings.
+environment_retention_pct,91.71122994652407,Shared / baseline top cells × 100.
+environment_jaccard,0.8469135802469135,Shared / union of top-cell sets.
+environment_rank_spearman,0.9493651861106976,Same eligible H3 IDs in both rankings.

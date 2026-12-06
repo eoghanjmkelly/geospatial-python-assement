@@ -617,3 +617,39 @@
 - Completed changes committed locally. Required `git push` failed again with
   `could not read Username for https://github.com`; HTTPS credentials are absent.
   No successful push or remote overwrite is claimed.
+
+## 2026-12-06 - Final evaluation, stage 1: sensitivity correction and internal validation
+
+- Corrected the scenario top-decile selection: select scores at/above each eligible
+  90th-percentile threshold, rather than large numerical ranks (the bottom decile).
+  Kept all original factors, weights, scaling, 50% FZ3 screen and boundary rules.
+  Compared the same eligible H3 IDs, retained threshold ties, checked a tied example
+  and exported retention (shared/baseline), Jaccard (shared/union) and rank Spearman.
+- Executed all 15 code cells of the existing model notebook. Baseline: 374/374 shared,
+  100% retention, Jaccard 1, Spearman 1. Transport/services: 341 shared, 91.1765%,
+  Jaccard 0.837838, Spearman 0.958600. Environment: 343 shared, 91.7112%, Jaccard
+  0.846914, Spearman 0.949365. All select 374 of the same 3,732 eligible cells; no
+  real-data threshold ties. Saved the corrected `sensitivity_analysis.csv`.
+- Integrity checks passed: all 4,605 native IDs, complete bounded factors, weights
+  sum one, score arithmetic/ranking direction, eligibility/excluded scores, inclusive
+  candidate selection, 22 connected H3 groups and zero candidate area outside the
+  native district geometry. Source/grid/proximity files were hash-checked unchanged.
+  Baseline scores, all saved ranks and candidate CSVs compare unchanged to the
+  previous outputs within 1e-12; Git confirms no changes to either baseline CSV.
+- Added a final evaluation section and concise CSVs/charts in the established output
+  folder. Eligible score mean 0.675379, median 0.669646, SD 0.131357, range
+  0.309417–0.995031; top threshold 0.856494. Largest top-vs-other weighted gaps are
+  settlement (+0.093329), service (+0.067528) and road access (+0.054498). These are
+  descriptive contributions under chosen weights, not causal importance.
+- Candidate plausibility: 366/374 contain UPRNs, 329/374 (87.97%) exceed 20; median
+  135.5 versus 1 in other eligible cells. Group 22 (Radcliffe station centroid cell)
+  has 28 cells, score 0.952170 and 4,953 UPRNs; group 14 near Bingham station has
+  58 cells, score 0.945476 and 8,125 UPRNs. Station references are geographic anchors,
+  not routes/settlement boundaries. All 22 groups retain explicit unknown parcel
+  availability. Accessibility of established development must not be presented as
+  proof of available land; brownfield/infill potential is not established either.
+- Two static charts inspected as readable. Notebook schema/execution passed, with
+  no errors or embedded interactive maps. No external ground truth, predictive
+  accuracy claims, new data/dependencies or changes to planning assumptions.
+- Latest request ends mid-Stage 4; requested its remainder and the original brief
+  before claiming full submission compliance. Evaluation proceeds independently.

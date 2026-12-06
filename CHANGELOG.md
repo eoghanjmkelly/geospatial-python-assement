@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Corrected reversed sensitivity top-decile selection; added executed model integrity,
+  score/contribution charts and candidate plausibility evaluation without changing baseline scores.
+
 - Added a separate, validated map script: six-variable explorer reduced from
   26.30 to 2.34 MB; suitability map from 28.39 to 3.10 MB, retaining saved results.
 - Removed map construction/full-HTML read-back from the modelling notebook and

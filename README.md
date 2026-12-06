@@ -374,6 +374,22 @@ The current detailed source-QA map, `outputs/data_layers.html` (119.90 MB), rema
 available for specialist layer inspection and is outside this demonstration-map
 optimisation; avoid opening that large map in VS Code.
 
+## Final model evaluation
+
+The executed suitability notebook now includes a final internal evaluation. Corrected
+scenario comparisons select high scores consistently, including threshold ties.
+`model/suitability_modelling/outputs/sensitivity_analysis.csv` records top-cell
+retention, Jaccard similarity and Spearman correlations on the same eligible H3 IDs.
+Baseline retention/Jaccard are 100%/1; alternative weightings retain 91.2% and 91.7%.
+
+The same folder contains `model_evaluation.csv`, `candidate_validation.csv`,
+`factor_weights.csv`, `factor_contributions.csv`, `score_distribution_summary.csv`
+and two static PNG charts. Baseline scores, rankings, candidates and planning
+assumptions are unchanged. Of 374 top-decile cells, 329 have more than 20 UPRNs:
+high accessibility often describes existing development, not demonstrated land
+availability. This is internal consistency/sensitivity evaluation; independent
+observed development outcomes are unavailable.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)

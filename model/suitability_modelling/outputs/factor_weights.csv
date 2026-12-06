@@ -1,0 +1,8 @@
+factor,weight,normalisation
+settlement_proximity,0.2,"1 - ordinary >20-UPRN steps / full-grid 95th percentile, clipped to 0–1"
+road_accessibility,0.15,"1 - road-access steps / full-grid 95th percentile, clipped to 0–1"
+services_access,0.2,"Mean of separately scaled ordinary school, supermarket and healthcare steps"
+rail_accessibility,0.1,"1 - ordinary station steps / full-grid 95th percentile, clipped to 0–1"
+flood_safety,0.2,1 - Flood Zone 3 full-cell percentage / 100
+green_belt_openness,0.1,1 - Green Belt full-cell percentage / 100
+conservation_openness,0.05,1 - conservation-area full-cell percentage / 100
