@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Added three independent H3 proximity scripts and CSV outputs, retaining the
+  original grid and source measurements. Included external context, simple graph
+  checks and explicit null outputs for unavailable UPRN and destination inputs.
 - Added validated OpenStreetMap road lengths/distances, explicit access/edge
   limitations and pending station/amenity workflows after API failures.
 - Added the manual Open UPRN loading/lookup workflow, awaiting the national CSV,

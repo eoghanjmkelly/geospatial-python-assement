@@ -1,5 +1,15 @@
 # Task checklist
 
+## Current request: independent H3 proximity calculations
+
+- [x] Inspect native H3 IDs, constraint coverage fields, road geometry and missing inputs.
+- [x] Add multi-source H3 constraint proximity, using available geometry beyond the district.
+- [x] Add the two UPRN thresholds, preserving nulls when counts are unavailable.
+- [x] Add approximate road-cell accessibility with initial/final H3 steps and explicit connectivity limits.
+- [x] Run the three scripts and verify IDs, zero/null meanings and graph distances.
+- [x] Document calculations, limitations and QA; inspect and commit locally.
+- [ ] Push completed proximity task (the existing GitHub authentication/write-access problem remains unresolved).
+
 ## Current request: API bounds and source collection
 
 - [x] Identify the existing H3 grid and shared map generator.

@@ -324,3 +324,56 @@
 - `git diff --check` passed. Completed stages and the documented pending workflows
   are committed locally. Push remains blocked by missing Git HTTPS credentials and
   the connected integration's HTTP 403 write denial; no successful push is claimed.
+
+## 2026-12-06 - Independent H3 proximity calculations
+
+- Inspected the saved resolution-9 grid (4,605 cells), the four constraint area
+  fields, seven source aggregation CSVs and road data. No further planning
+  constraints exist. UPRN counts, station counts and amenity counts are still
+  absent; no source data was acquired or fabricated for this task.
+- Added three sequential standalone scripts in root `proximity_calculations/`,
+  using existing GeoPandas/Shapely/H3/pandas and standard-library queues/heaps.
+  No dependencies, helper modules, model, scores or exploration were added.
+- **Spatial proximity:** Multi-source BFS from positive area coverage, plus known
+  outside-grid source intersections within the API box. Search paths use ordinary
+  H3 neighbours without a district/grid barrier. Retained canonical original seed
+  membership from source CSVs. Outside seeds: Green Belt 1,513, FZ2 367, FZ3 497,
+  conservation areas 520. All original cells reached; maximum distances respectively
+  28, 8, 8 and 13 steps. Planning context uses all geometry-checked collected pages;
+  flood context uses full corrected polygons, avoiding invalid original raw features.
+- An initial check detected invalidity after projecting detailed corrected flood
+  geometry to WGS 84. The final method keeps source polygons in their validated
+  native CRS and projects only simple temporary H3 cells. No repairs or source
+  geometry changes were made. Positive polygon-interior intersection excludes
+  boundary-only touches, matching positive area coverage.
+- **UPRN proximity:** Separate BFS measures for >=1 and >20, with the threshold
+  defined at the start. Supports extra counted external H3 IDs. Both actual columns
+  are null because the count CSV is unavailable; no assumption of zero population.
+- **Road approximation:** Reused all eligible collected roads, including those
+  previously excluded only for being outside the saved grid. Same class/access-tag
+  rules as road QA; missing/invalid geometry and duplicate IDs are rejected. Native
+  road presence agrees exactly with the 2,140 positive-coverage original cells.
+  The finite graph has 9,604 cells (4,999 temporary external neighbours), 5,183
+  road cells and 7,968 undirected shared-edge links. Geometry must meet a common
+  edge; occupied-cell adjacency alone is only an explicitly labelled fallback if
+  geometry is unavailable. Graph adjacency and symmetry assertions pass.
+- A multi-source BFS records every equally nearest road attachment. Multi-source
+  Dijkstra propagates destination costs over unit road edges because final off-road
+  exit costs can differ. Origin access cost is added; destination presence overrides
+  to zero. All original road-access distances exist. Five actual destination
+  distance columns are null because counts are unavailable, not unreachable zeros.
+- **Limits:** All proximity is to known mapped data. More distant uncollected
+  features and road connections outside the API box are unknown. Flood context
+  excludes wholly external raw polygons removed by earlier QA filtering. Road
+  connectivity within a cell, grade separation, one-way travel and legal/site access
+  remain unresolved; this is H3 accessibility, not accurate routing. UPRN concentration
+  is not an official urban classification. ONS variables are excluded.
+- **QA:** All scripts ran. All three CSVs preserve every original ID, ordering and
+  uniqueness; new columns end in `_steps` and contain only non-negative whole
+  steps or nulls. Zero membership matches positive original coverage exactly.
+  Original H3 files and all seven source aggregation CSVs match committed Git
+  object hashes. Temporary, clearly synthetic fixtures verified exact ordinary H3
+  distances, external seeds, paths across sparse original cells, thresholds 1/20/21,
+  rejection of duplicate/missing IDs and negative counts, initial+road+final cost,
+  destination zero, weighted exits, tied entrances and disconnected adjacent roads.
+  Fixtures were removed and did not replace repository inputs or real outputs.

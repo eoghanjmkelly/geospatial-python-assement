@@ -16,6 +16,7 @@ recommendation or final report.
 - `sources/`: provider/dataset folders for planning, flood, transport, UPRN and Census data.
 - `sources/processed_layers/`: copies of final GeoPackages that have passed QA.
 - `outputs/mapping_qa/`: the Folium map script, which writes `outputs/data_layers.html`.
+- `proximity_calculations/`: three independent H3 step calculations using the saved grid and source data.
 - `model/`: no suitability model has been created yet.
 
 Checks sit alongside processing in each script. There are no helper modules,
@@ -204,6 +205,60 @@ H3 grid; enable other layers individually. Flood display copies alone are clippe
 to the API bounds and simplified by 1 m, clearly labelled on the map. Full-detail
 checked data and all measurement outputs remain intact. The local HTML is about
 110 MB because it embeds the geometries; browser rendering has not been tested.
+
+## H3 proximity before exploration and modelling
+
+Run from the repository root, using the existing Python environment and no `-O`:
+
+```bash
+python proximity_calculations/01_spatial_proximity.py
+python proximity_calculations/02_uprn_proximity.py
+python proximity_calculations/03_road_network_proximity.py
+```
+
+Each script writes its own CSV under `outputs/`, retaining all **4,605 original
+resolution-9 H3 IDs in their original order**. All new measures end in `_steps`.
+Zero means presence/destination reached; a blank means unavailable data or no
+reachable known destination. Original coverage/count variables remain unchanged.
+There are no new dependencies, scores, statistical proximity variables or saved grids.
+
+- **`spatial_proximity.csv`:** `green_belt_steps`, `flood_zone_2_steps`,
+  `flood_zone_3_steps` and `conservation_area_steps`. Positive source coverage
+  identifies zero-distance cells. Multi-source breadth-first search expands all
+  seeds together, one H3 edge per step, until every original cell is reached.
+  Paths may cross outside the saved grid. Temporary cells over the API bounding
+  box identify additional outside seeds using available source geometry: complete
+  collected Green Belt/conservation pages and full corrected flood polygons.
+  Detailed polygons stay in their validated native CRS; simple cells are projected
+  for the presence checks. No other constraint datasets are currently available.
+- **`uprn_proximity.csv`:** `nearest_uprn_steps` and `uprn_over_20_steps` use counts
+  of at least one and strictly more than 20 respectively. Change
+  `DEVELOPMENT_THRESHOLD` near the top of the script to change the latter measure
+  and its column name. The same ordinary H3 search accepts extra counted external
+  IDs as seeds. The actual UPRN CSV is still missing, so both output columns are
+  currently null. Concentration is a development proxy, not an urban classification.
+- **`road_network_proximity.csv`:** `road_access_steps` measures steps to the
+  nearest eligible road cell. The graph includes temporary cells and collected
+  roads across the API box, beyond the administrative boundary and saved grid.
+  Roads must meet the common H3 edge to connect neighbouring occupied cells;
+  all equally nearest entrance cells are retained. Destination searches attach
+  stations/amenities to their nearest roads, then expand the lowest total cost
+  first using multi-source Dijkstra search. Every road edge costs one step;
+  initial access and final exit steps are included. A destination in the starting
+  cell is zero. The five destination columns (`railway_station_road_steps`,
+  `school_road_steps`, `doctors_road_steps`, `hospital_road_steps`,
+  `supermarket_road_steps`) are currently null because these source counts are
+  missing. Geometry-free reruns can use road coverage with a labelled, weaker
+  occupied-cell adjacency fallback.
+
+These measure proximity to **known mapped features**, not necessarily the nearest
+feature outside the collected extent. Whole cells can contain disconnected or
+grade-separated roads; one-way restrictions, junctions, entrances and travel time
+are not modelled. Null road results mean no path under the nearest-road attachment
+rule within the available graph, not proof of real-world isolation. Temporary-fixture
+checks cover external seeds, the strict threshold, both off-road legs, tied
+entrances and disconnected adjacent roads. Real station/UPRN results still require
+their missing source inputs.
 
 ## Licence and interpretation
 
