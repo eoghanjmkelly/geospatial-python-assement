@@ -7,8 +7,9 @@
 - [x] Execute all 15 model/evaluation code cells and export verified tables and charts; commit this stage.
 - [x] Write and inspect the one-page A4 findings Markdown/PDF from verified results; commit this stage.
 - [x] Create and execute the ten-section interview walkthrough with short speaking notes; commit this stage.
-- [ ] Check final deliverables against the supplied full Stage 4 checklist; distinguish unavailable original-employer-brief review.
-- [ ] Validate final outputs, record limitations, inspect commits and attempt required pushes.
+- [x] Verify the four supplied Stage 4 deliverables, entry-point links, A4 PDF and existing maps without regeneration.
+- [ ] Cross-check the separate original employer brief: blocked because it was not supplied/found.
+- [x] Validate final outputs, record limitations, inspect commits and attempt required pushes.
 
 ## Current request: optimise interactive maps from saved outputs
 

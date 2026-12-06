@@ -695,3 +695,31 @@
   that scope rather than invent additional requirements or a selection rationale.
 - Findings stage committed as `10cdc13`; required push still fails because HTTPS
   Git has no username/credentials. No large HTML has been staged.
+
+## 2026-12-06 - Final evaluation, stage 4: submission entry point and QA
+
+- Added short `outputs/final_submission/README.md` with direct links to the one-page
+  PDF/Markdown, model, corrected evaluation, candidate summary, small maps and
+  walkthrough. No raw data or source-QA HTML copied. Described local ignored map
+  handover/rebuild instructions and internet-dependent basemap assets.
+- Verified every entry-point link, one-page A4 metadata and all numerical summary
+  headlines from extracted PDF text. Both notebooks have complete execution counts
+  and no error/interactive-map outputs. The walkthrough's timings total 600 seconds.
+- Reopened the two EXISTING map files in Chrome via file URLs. Six explorer choices,
+  4,605 features, missing-versus-zero colours, scores, exclusions, 374 candidate
+  cells and 22 groups passed browser checks with no JavaScript exceptions. Baseline
+  score/rank/candidate CSVs are bit-for-bit unchanged, so maps were not regenerated.
+  They remain 2,338,831 and 3,098,792 bytes. Prepared values were already checked
+  for all rows; browser score samples continue to match the saved CSV exactly.
+- Final `submission_qa.json` records file/link/PDF/notebook/browser results, corrected
+  sensitivity and scope. All protected existing source/grid/proximity/baseline CSV
+  hashes remain unchanged; no tracked HTML or >100 MiB blobs in pending commits.
+- The four items in the supplied full Stage 4 checklist are present. Review of the
+  separate original employer assessment brief is BLOCKED because that document
+  was not supplied/found; no claim of full original-brief compliance is made.
+  A personal Rushcliffe-selection rationale was not invented. Spoken timing is a
+  suggested outline and still needs the user's rehearsal. External validation and
+  parcel-level availability remain absent, explicitly explained in the findings.
+- Completed earlier stages are local commits `bed95fd`, `10cdc13`, `2410d76`;
+  required pushes failed with missing HTTPS username/credentials. Final handover
+  is ready locally; publishing still requires authenticated Git/VS Code.

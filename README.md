@@ -396,8 +396,8 @@ observed development outcomes are unavailable.
 `01_findings_summary.pdf`, checked as one readable A4 page. Regenerate it with
 `python outputs/final_submission/create_findings_pdf.py` after any text changes.
 It reports corrected sensitivity and the distinction between accessible existing
-settlements and unassessed development-land availability. Original-brief compliance
-still needs the supplied brief/remainder of the truncated Stage 4 instructions.
+settlements and unassessed development-land availability. The supplied full Stage 4 checklist is available; review against the separate
+employer brief remains unverified because that document was not supplied.
 
 ## Interview walkthrough
 
@@ -407,6 +407,15 @@ and small static plots, with paths to detailed implementations. All eleven code
 cells executed in 16.82 seconds (about 214 MiB peak resident memory measured).
 No API collection, grid regeneration, model fitting or interactive-map embedding
 is needed. The speaking-note timings total ten minutes; rehearse the narrative.
+
+## Final submission entry point
+
+Start at [outputs/final_submission/README.md](outputs/final_submission/README.md)
+for direct links to the findings, model, evaluation, candidate summary, small HTML
+maps and interview notebook. All four deliverables in the supplied Stage 4 list
+are present. The separate original employer brief remains unavailable for a full
+original-instructions cross-check. HTML maps remain local/ignored, not committed;
+include the two small maps in a handover or regenerate them from saved outputs.
 
 ## Licence and interpretation
 

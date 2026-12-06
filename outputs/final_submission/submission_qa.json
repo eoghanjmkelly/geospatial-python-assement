@@ -1,0 +1,102 @@
+{
+  "submission_readme_links_checked": 13,
+  "findings_pdf": {
+    "pages": 1,
+    "paper": "A4",
+    "bytes": 42033
+  },
+  "notebooks": {
+    "model/suitability_modelling/01_suitability_model.ipynb": {
+      "executed_code_cells": 15,
+      "errors": 0,
+      "interactive_map_embedded": false,
+      "bytes": 202908
+    },
+    "model/interview_walkthrough/01_interview_walkthrough.ipynb": {
+      "executed_code_cells": 11,
+      "errors": 0,
+      "interactive_map_embedded": false,
+      "bytes": 421175
+    }
+  },
+  "walkthrough_execution": {
+    "elapsed_seconds": 16.82,
+    "maximum_resident_memory_kib": 218888,
+    "suggested_spoken_seconds": 600,
+    "actual_spoken_rehearsal_done": false
+  },
+  "baseline_scores_ranks_candidates_unchanged": true,
+  "h3_cells": 4605,
+  "eligible_cells": 3732,
+  "candidate_cells": 374,
+  "candidate_groups": 22,
+  "existing_source_grid_proximity_and_baseline_csv_hashes_unchanged": true,
+  "sensitivity": [
+    {
+      "scenario": "balanced",
+      "eligible_cells": 3732,
+      "score_threshold": 0.8564939326566171,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 374,
+      "top_decile_retention_pct": 100.0,
+      "top_decile_jaccard": 1.0,
+      "rank_spearman_vs_baseline": 0.9999999999999998,
+      "threshold_tie_cells": 0
+    },
+    {
+      "scenario": "transport_services",
+      "eligible_cells": 3732,
+      "score_threshold": 0.8377208776327169,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 341,
+      "top_decile_retention_pct": 91.17647058823528,
+      "top_decile_jaccard": 0.8378378378378378,
+      "rank_spearman_vs_baseline": 0.9585999389382022,
+      "threshold_tie_cells": 0
+    },
+    {
+      "scenario": "environment",
+      "eligible_cells": 3732,
+      "score_threshold": 0.879652377547894,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 343,
+      "top_decile_retention_pct": 91.71122994652409,
+      "top_decile_jaccard": 0.8469135802469135,
+      "rank_spearman_vs_baseline": 0.9493651861106976,
+      "threshold_tie_cells": 0
+    }
+  ],
+  "candidate_plausibility": {
+    "top_cells_above_20_uprns": 329,
+    "top_cells_above_20_uprns_pct": 87.96791443850267,
+    "availability_evidence": "not assessed",
+    "independent_development_outcomes_available": false
+  },
+  "maps": [
+    {
+      "file": "outputs/maps/01_h3_variables.html",
+      "bytes": 2338831,
+      "browser_loaded_from_local_file": true,
+      "h3_features": 4605,
+      "properties_per_h3": 7
+    },
+    {
+      "file": "outputs/maps/02_housing_suitability.html",
+      "bytes": 3098792,
+      "browser_loaded_from_local_file": true,
+      "h3_features": 4605,
+      "properties_per_h3": 11
+    }
+  ],
+  "maps_regenerated": false,
+  "page_javascript_exceptions": [],
+  "tracked_html_files": 0,
+  "oversized_blobs_in_pending_commits": 0,
+  "supplied_four_item_submission_checklist_pass": true,
+  "original_employer_brief_reviewed": false,
+  "remaining_issues": [
+    "Original employer brief unavailable for independent submission-requirement cross-check.",
+    "HTTPS Git push requires credentials; completed stages are local commits.",
+    "User should rehearse the suggested ten-minute narration."
+  ]
+}

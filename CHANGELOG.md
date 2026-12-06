@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Added the final submission entry point and verified PDF/notebook/link/map QA audit;
+  original employer-brief review remains pending because that document is unavailable.
+
 - Added and executed the ten-section interview walkthrough with speaking notes and
   small static figures, using saved results and no embedded interactive maps.
 
