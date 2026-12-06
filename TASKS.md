@@ -9,7 +9,7 @@
 - [x] Collect Green Belt data and retain source responses and provenance.
 - [x] Check Green Belt geometry, identifiers, attributes and study-area intersections.
 - [x] Aggregate unique Green Belt coverage to every existing H3 cell.
-- [ ] Complete Flood Zones and conservation areas where accessible.
+- [x] Complete Flood Zones and conservation areas where accessible.
 - [ ] Complete relevant transport and amenity datasets where accessible.
 - [ ] Investigate Open UPRN and ONS data; document manual downloads if necessary.
 - [ ] Assess whether Open Roads adds value beyond OpenStreetMap roads.

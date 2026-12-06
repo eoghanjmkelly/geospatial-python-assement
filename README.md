@@ -140,6 +140,13 @@ checked GeoPackages stay local and are excluded from Git. Their provenance,
 audits, scripts and H3 CSVs are versioned. Contains Environment Agency information
 © Environment Agency and/or database right 2025, Open Government Licence v3.0.
 
+Conservation areas use the same workflow under `sources/planning_data/conservation_areas/`,
+with `conservation_area_area_m2` and `conservation_area_pct` variables. Overlapping
+and duplicate source geometry is counted once. Provider quality labels (including
+five retained records labelled `some`) are listed in `source_quality.csv`; coverage
+is not independently confirmed against every local authority's current records.
+Source: [Planning Data conservation areas](https://www.planning.data.gov.uk/dataset/conservation-area).
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)

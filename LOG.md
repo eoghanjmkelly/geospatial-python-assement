@@ -203,3 +203,27 @@
   bands (including off-study-area sections). They are separately classified bands,
   but boundaries are not perfectly disjoint; do not simply sum their areas to make
   a combined flood extent without taking a union. No combined score is calculated.
+
+## 2026-12-06 - Conservation areas
+
+- Planning Data returned 109 current features in two pages; count and unique-ID
+  checks passed. Retained 38 polygons intersecting the H3 extent; excluded 71
+  bounding-box false positives with IDs/names recorded. No missing/empty/invalid
+  geometries or missing required attributes; 45 start dates and all end dates blank.
+- **Source assessment:** Retained source quality labels: 33 `authoritative`, five
+  `some`, recorded by entity in `source_quality.csv`. One exact duplicate geometry
+  exists under different entity IDs, and other polygons overlap. All original
+  attributes/features remain traceable; aggregation dissolves these overlaps once.
+  The less certain labels mean this is mapped coverage, not a verified exhaustive
+  list of current legal designations.
+- Mixed blank/date strings were parsed differently across API pages by the file
+  reader. QA now constructs directly from the original GeoJSON features, preserving
+  source date strings. Read-back compares matching column order because GeoPackage
+  moves geometry to the last column; geometry and source values are unchanged.
+- **Validation:** Local/map GeoPackage checks passed. All 4,605 H3 rows present,
+  357 with mapped coverage, 11,720,504.20 m² total, zero–100% coverage. Dissolve
+  removes 486,487.19 m² of repeated source area across the retained full polygons.
+  Summed cell coverage reconciles within 0.1 m²; shared map contains seven layers.
+- **Publishing:** The authenticated GitHub plugin rejected repository writes with
+  HTTP 403 `Resource not accessible by integration`. Command-line HTTPS Git also
+  lacks credentials. Local commits are retained; publishing requires GitHub write access.

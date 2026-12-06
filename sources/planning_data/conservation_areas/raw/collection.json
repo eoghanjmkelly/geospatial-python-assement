@@ -1,0 +1,22 @@
+{
+  "accessed_utc": "2026-12-06T16:18:47.561546+00:00",
+  "dataset_page": "https://www.planning.data.gov.uk/dataset/conservation-area",
+  "bbox": "Study_Area/rushcliffe_hex/api_call_bbox.geojson",
+  "returned_count": 109,
+  "pagination_complete": true,
+  "pages": [
+    {
+      "file": "page_00000.geojson",
+      "url": "https://www.planning.data.gov.uk/entity.geojson?dataset=conservation-area&period=current&geometry=POLYGON+%28%28-0.810444658975494+52.787199144475665%2C+-0.810444658975494+53.03782921404351%2C+-1.278689252503702+53.03782921404351%2C+-1.278689252503702+52.787199144475665%2C+-0.810444658975494+52.787199144475665%29%29&geometry_relation=intersects&limit=100&offset=0",
+      "count": 100
+    },
+    {
+      "file": "page_00100.geojson",
+      "url": "https://www.planning.data.gov.uk/entity.geojson?dataset=conservation-area&period=current&geometry=POLYGON+%28%28-0.810444658975494+52.787199144475665%2C+-0.810444658975494+53.03782921404351%2C+-1.278689252503702+53.03782921404351%2C+-1.278689252503702+52.787199144475665%2C+-0.810444658975494+52.787199144475665%29%29&geometry_relation=intersects&limit=100&offset=100",
+      "count": 9
+    }
+  ],
+  "licence": "Licensed under the [Open Government Licence v.3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).",
+  "attribution": "\u00a9 Historic England 2026. Contains Ordnance Survey data \u00a9 Crown copyright and database right 2026.\nThe Historic England GIS Data contained in this material was obtained on [date].\nThe most publicly available up to date Historic England GIS Data can be obtained from [HistoricEngland.org.uk](https://historicengland.org.uk).",
+  "limitation": "Coverage varies by authority; no mapped coverage is not proof of no designation."
+}
