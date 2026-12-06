@@ -43,4 +43,4 @@ Thumbs.db
 /data/raw/
 /data/intermediate/
 /data/output/
-/outputs/
+*.html
