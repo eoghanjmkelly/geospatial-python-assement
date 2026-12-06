@@ -49,8 +49,13 @@ Thumbs.db
 /sources/environment_agency/*/raw/page_*.geojson
 /sources/environment_agency/*/*_checked.gpkg
 /sources/processed_layers/environment_agency_*.gpkg
-# Manual national OS Open UPRN input is retained locally, never committed.
+# National Open UPRN supply and point-level validation stay local.
 /sources/ordnance_survey/open_uprn/raw/*.csv
+/sources/ordnance_survey/open_uprn/raw/*.zip
+/sources/ordnance_survey/open_uprn/raw/*.part
+/sources/ordnance_survey/open_uprn/*.gpkg
+/sources/ordnance_survey/open_uprn/*uprn_lookup.csv
+/sources/processed_layers/ordnance_survey_open_uprn.gpkg
 /sources/ons/output_areas/raw/page_*.geojson
 /sources/ons/output_areas/*_checked.gpkg
 /sources/ons/census_statistics/*_checked.gpkg

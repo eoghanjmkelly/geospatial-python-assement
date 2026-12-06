@@ -166,8 +166,10 @@ is often unrealistic in rural areas. These are fractional estimates for 21 March
 Border OAs contribute only their overlapping share; incomplete coverage leaves
 estimates missing. No UPRN weighting is applied.
 
-For OS Open UPRN, follow the [manual download instructions](sources/ordnance_survey/open_uprn/README.md).
-The required national CSV is not present, so no UPRN lookup or counts exist yet.
+For OS Open UPRN, follow the [collection and QA instructions](sources/ordnance_survey/open_uprn/README.md).
+The verified October 2026 GB supply yields 88,198 distinct addressable locations
+in the original H3 footprint, counts and presence/development-proxy flags for all
+4,605 cells, plus local validation lookups and external proximity context.
 OS Open Roads was [investigated but not collected](sources/ordnance_survey/open_roads/README.md)
 to avoid duplicating the current road measurements.
 

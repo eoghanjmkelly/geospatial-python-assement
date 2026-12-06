@@ -1,5 +1,14 @@
 # Task checklist
 
+## Current request: complete UPRN and prepare the EDA notebook
+
+- [x] Inspect current UPRN scripts, missing inputs, proximity and combined data.
+- [x] Obtain official Open UPRN, verify/filter points and produce distinct counts, flags and lookup.
+- [ ] Add ordinary/road UPRN targets using the existing three proximity scripts.
+- [ ] Audit all proximity fields and regenerate the final combined dataset with null percentages.
+- [ ] Resolve major unexplained missingness before executing a concise EDA notebook under `model/`.
+- [ ] Record validation, inspect, commit completed stages and attempt required pushes.
+
 ## Current request: final data preparation before EDA
 
 - [x] Diagnose missing station/amenity outputs from the latest local files.
@@ -36,7 +45,7 @@ Stop after data preparation; EDA, feature selection and suitability modelling re
 - [ ] Complete station and amenity QA/aggregation after successful API responses (gateway/database errors).
 - [x] Complete ONS Output Area and Census collection, QA and area-weighted H3 estimates.
 - [x] Investigate Open UPRN and prepare its manual-input workflow and instructions.
-- [ ] Validate Open UPRN lookup/counts after the full national CSV is supplied.
+- [x] Validate Open UPRN lookup/counts after the full national CSV is supplied.
 - [x] Assess Open Roads: defer this duplicate source; document its potential validation use.
 - [x] Regenerate the shared map as `outputs/data_layers.html` (ten checked layers).
 - [x] Finish final checks and local commits for available outputs and documented pending workflows.

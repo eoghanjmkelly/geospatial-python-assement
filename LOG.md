@@ -509,3 +509,24 @@
 - Stopped at data preparation: no EDA, feature selection, PCA, scores, weights or
   suitability modelling. All stages are committed locally; required HTTPS pushes
   remain blocked by missing GitHub credentials, without overwriting remote history.
+
+## 2026-12-06 - Complete official Open UPRN collection and counts
+
+- Null UPRN proximity traced to the absent national file; the previous collector
+  required manual input. Used the documented OS Downloads API for the full GB CSV
+  (no key needed), not an unsupported spatial query. Downloaded October 2026 supply,
+  619,869,247 bytes; published MD5 `3a03b33581161dfd619fc3f8fe52d4ec` matched.
+- Read all 41,712,217 rows directly from the ZIP in 500,000-row chunks. Coordinates
+  were nonmissing and finite nationally. Selected 449,967 bbox candidates; these
+  passed unique/nonmissing valid UPRN and valid EPSG:27700 point checks. No global
+  national-identifier duplicate check is claimed. No new libraries were needed.
+- Exact dissolved-footprint filtering retained 88,198 points, with 442,547 separately
+  retained across the API box for external context. Reused native H3 polygons and
+  generated temporary outside context only. Distinct lookup assignments reconcile
+  exactly to both outputs; no shared-edge ties occurred. All 4,605 native IDs were
+  preserved once; counts are integral, nonnegative and complete.
+- Verified full source coverage permits 1,927 genuine empty cells. There are 2,678
+  nonempty cells and 641 with strictly more than configurable 20 UPRNs. Added both
+  boolean flags; these represent addressable locations, not households or homes.
+  Context edge cells remain partly collected. Point-level files/lookups and national
+  archive stay locally retained and Git-ignored; H3 summaries/provenance are versioned.

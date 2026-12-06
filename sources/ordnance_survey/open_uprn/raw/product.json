@@ -1,0 +1,37 @@
+{
+  "id": "OpenUPRN",
+  "name": "OS Open UPRN",
+  "description": [
+    "An open dataset containing all the Unique Property Reference Numbers (UPRNs) found in AddressBase Premium, with their respective geometries in British National Grid and Latitude, Longitude."
+  ],
+  "version": "2026-10",
+  "url": "https://api.os.uk/downloads/v1/products/OpenUPRN",
+  "documentationUrl": "https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-uprn/os-open-uprn-overview",
+  "supportingInfo": [
+    {
+      "name": "Technical Specification",
+      "link": "https://docs.os.uk/os-downloads/products/addresses-and-names-portfolio/os-open-uprn/os-open-uprn-technical-specification"
+    }
+  ],
+  "dataStructures": [
+    "Vector"
+  ],
+  "category": "Identifiers",
+  "categories": [
+    "addressesAndNames"
+  ],
+  "formats": [
+    {
+      "format": "CSV"
+    },
+    {
+      "format": "GeoPackage"
+    }
+  ],
+  "imageTemplate": "https://api.os.uk/downloads/v1/products/OpenUPRN/images/{index}",
+  "downloadsUrl": "https://api.os.uk/downloads/v1/products/OpenUPRN/downloads",
+  "areas": [
+    "GB"
+  ],
+  "imageCount": 3
+}

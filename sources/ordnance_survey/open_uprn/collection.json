@@ -1,0 +1,16 @@
+{
+  "loaded_utc": "2026-12-06T18:22:35.594907+00:00",
+  "source_file": "sources/ordnance_survey/open_uprn/raw/osopenuprn_202610_csv.zip",
+  "source_page": "https://www.ordnancesurvey.co.uk/products/os-open-uprn",
+  "download_url": "https://api.os.uk/downloads/v1/products/OpenUPRN/downloads?area=GB&format=CSV&redirect",
+  "edition": "2026-10",
+  "archive_bytes": 619869247,
+  "md5": "3a03b33581161dfd619fc3f8fe52d4ec",
+  "complete_gb_supply_read": true,
+  "national_records_read": 41712217,
+  "bbox_candidate_records": 449967,
+  "missing_coordinates": 0,
+  "selected_duplicate_uprns": 0,
+  "method": "Official full-GB CSV ZIP; checksum verified; all chunks read; local EPSG:27700 bbox selection",
+  "licence": "Open Government Licence v3.0; contains OS data \u00a9 Crown copyright and database right."
+}

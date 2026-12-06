@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Completed official Open UPRN download, coordinate/identifier QA, distinct native
+  and context counts, threshold flags and locally retained validation lookups.
+
 - Added the validated 4,605-row combined preparation dataset, field dictionary,
   join audit and per-column missingness summary. No EDA or suitability model added.
 - Added official TS007A age counts, reconciliation audits and area-weighted H3
