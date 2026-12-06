@@ -1,0 +1,141 @@
+{
+  "checkpoint_tag": "checkpoint-before-six-stage-cleanup",
+  "checkpoint_commit": "fae19abf285f4783624b9834b466c3f3ba3d6301",
+  "numbered_stages": [
+    "01_study_area",
+    "02_sources",
+    "03_proximity_calculations",
+    "04_model",
+    "05_model_evaluation",
+    "06_final_submission"
+  ],
+  "protected_data_files_byte_identical": 96,
+  "raw_snapshot_archive_files_byte_identical": 56,
+  "original_h3_grid_byte_identical": true,
+  "combined_table_byte_identical": true,
+  "combined_rows": 4605,
+  "combined_columns": 140,
+  "original_model_columns": 162,
+  "baseline_model_columns": 159,
+  "scenario_rank_columns_moved_to_evaluation": [
+    "rank_balanced",
+    "rank_transport_services",
+    "rank_environment"
+  ],
+  "all_original_model_values_recombined_exact": true,
+  "eligibility_candidate_membership_ranking_unchanged": true,
+  "candidate_groups": 22,
+  "eligible_cells": 3732,
+  "candidate_cells": 374,
+  "sensitivity_matches_checkpoint": true,
+  "sensitivity": [
+    {
+      "scenario": "balanced",
+      "eligible_cells": 3732,
+      "score_threshold": 0.8564939326566171,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 374,
+      "top_decile_retention_pct": 100.0,
+      "top_decile_jaccard": 1.0,
+      "rank_spearman_vs_baseline": 0.9999999999999998,
+      "threshold_tie_cells": 0
+    },
+    {
+      "scenario": "transport_services",
+      "eligible_cells": 3732,
+      "score_threshold": 0.8377208776327169,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 341,
+      "top_decile_retention_pct": 91.17647058823528,
+      "top_decile_jaccard": 0.8378378378378378,
+      "rank_spearman_vs_baseline": 0.9585999389382022,
+      "threshold_tie_cells": 0
+    },
+    {
+      "scenario": "environment",
+      "eligible_cells": 3732,
+      "score_threshold": 0.879652377547894,
+      "top_decile_cells": 374,
+      "baseline_overlap_cells": 343,
+      "top_decile_retention_pct": 91.71122994652409,
+      "top_decile_jaccard": 0.8469135802469135,
+      "rank_spearman_vs_baseline": 0.9493651861106976,
+      "threshold_tie_cells": 0
+    }
+  ],
+  "python_scripts_reviewed": 45,
+  "non_map_scripts_executable_operations_preserved": 44,
+  "notebooks": {
+    "04_model/exploratory_data_analysis/01_exploratory_data_analysis.ipynb": {
+      "executed_code_cells": 6,
+      "bytes": 967284,
+      "errors": 0,
+      "interactive_map_embedded": false
+    },
+    "04_model/suitability_modelling/01_suitability_model.ipynb": {
+      "executed_code_cells": 7,
+      "bytes": 44812,
+      "errors": 0,
+      "interactive_map_embedded": false
+    },
+    "05_model_evaluation/01_model_evaluation.ipynb": {
+      "executed_code_cells": 8,
+      "bytes": 146337,
+      "errors": 0,
+      "interactive_map_embedded": false
+    },
+    "06_final_submission/interview_walkthrough/01_interview_walkthrough.ipynb": {
+      "executed_code_cells": 11,
+      "bytes": 421564,
+      "errors": 0,
+      "interactive_map_embedded": false
+    }
+  },
+  "removed_empty_placeholders": [
+    "02_sources/openstreetmap/amenities/.gitkeep",
+    "02_sources/openstreetmap/roads/.gitkeep",
+    "02_sources/openstreetmap/railway_stations/.gitkeep",
+    "02_sources/planning_data/green_belt/.gitkeep",
+    "02_sources/planning_data/conservation_areas/.gitkeep",
+    "02_sources/planning_data/other_planning_constraints/.gitkeep",
+    "02_sources/ons/output_areas/.gitkeep",
+    "02_sources/ons/census_statistics/.gitkeep",
+    "02_sources/environment_agency/flood_zone_2/.gitkeep",
+    "02_sources/environment_agency/flood_zone_3/.gitkeep",
+    "02_sources/ordnance_survey/open_roads/.gitkeep",
+    "02_sources/ordnance_survey/open_uprn/.gitkeep"
+  ],
+  "initial_failed_collection_qa_archived": "02_sources/outputs/qa/historical/initial_collection_diagnosis.csv",
+  "retained_for_existing_purpose": [
+    "01_study_area/rushcliffe_grid/",
+    "02_sources/processed_layers/",
+    "02_sources/ordnance_survey/open_roads/README.md",
+    "02_sources/outputs/data_layers.html"
+  ],
+  "mermaid_render": {
+    "nodes": 6,
+    "edges": 6,
+    "errors": 0
+  },
+  "entrypoint_local_links_checked": 22,
+  "maps": [
+    {
+      "file": "06_final_submission/maps/01_h3_variables.html",
+      "bytes": 2338831,
+      "h3_features": 4605,
+      "properties_per_h3": 7,
+      "local_browser_check_pass": true
+    },
+    {
+      "file": "06_final_submission/maps/02_housing_suitability.html",
+      "bytes": 3098792,
+      "h3_features": 4605,
+      "properties_per_h3": 11,
+      "local_browser_check_pass": true
+    }
+  ],
+  "final_candidate_copies_match_canonical": true,
+  "new_dependencies": false,
+  "source_apis_called": false,
+  "native_h3_regenerated": false
+}

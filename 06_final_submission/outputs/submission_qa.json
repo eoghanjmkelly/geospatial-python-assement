@@ -1,36 +1,41 @@
 {
-  "submission_readme_links_checked": 13,
   "findings_pdf": {
+    "file": "06_final_submission/01_findings_summary.pdf",
     "pages": 1,
     "paper": "A4",
     "bytes": 42033
   },
   "notebooks": {
-    "04_model/suitability_modelling/01_suitability_model.ipynb": {
-      "executed_code_cells": 15,
+    "04_model/exploratory_data_analysis/01_exploratory_data_analysis.ipynb": {
+      "executed_code_cells": 6,
+      "bytes": 967284,
       "errors": 0,
-      "interactive_map_embedded": false,
-      "bytes": 202908
+      "interactive_map_embedded": false
+    },
+    "04_model/suitability_modelling/01_suitability_model.ipynb": {
+      "executed_code_cells": 7,
+      "bytes": 44812,
+      "errors": 0,
+      "interactive_map_embedded": false
+    },
+    "05_model_evaluation/01_model_evaluation.ipynb": {
+      "executed_code_cells": 8,
+      "bytes": 146337,
+      "errors": 0,
+      "interactive_map_embedded": false
     },
     "06_final_submission/interview_walkthrough/01_interview_walkthrough.ipynb": {
       "executed_code_cells": 11,
+      "bytes": 421564,
       "errors": 0,
-      "interactive_map_embedded": false,
-      "bytes": 421175
+      "interactive_map_embedded": false
     }
-  },
-  "walkthrough_execution": {
-    "elapsed_seconds": 16.82,
-    "maximum_resident_memory_kib": 218888,
-    "suggested_spoken_seconds": 600,
-    "actual_spoken_rehearsal_done": false
   },
   "baseline_scores_ranks_candidates_unchanged": true,
   "h3_cells": 4605,
   "eligible_cells": 3732,
   "candidate_cells": 374,
   "candidate_groups": 22,
-  "existing_source_grid_proximity_and_baseline_csv_hashes_unchanged": true,
   "sensitivity": [
     {
       "scenario": "balanced",
@@ -66,37 +71,36 @@
       "threshold_tie_cells": 0
     }
   ],
-  "candidate_plausibility": {
-    "top_cells_above_20_uprns": 329,
-    "top_cells_above_20_uprns_pct": 87.96791443850267,
-    "availability_evidence": "not assessed",
-    "independent_development_outcomes_available": false
-  },
   "maps": [
     {
       "file": "06_final_submission/maps/01_h3_variables.html",
       "bytes": 2338831,
-      "browser_loaded_from_local_file": true,
       "h3_features": 4605,
-      "properties_per_h3": 7
+      "properties_per_h3": 7,
+      "local_browser_check_pass": true
     },
     {
       "file": "06_final_submission/maps/02_housing_suitability.html",
       "bytes": 3098792,
-      "browser_loaded_from_local_file": true,
       "h3_features": 4605,
-      "properties_per_h3": 11
+      "properties_per_h3": 11,
+      "local_browser_check_pass": true
     }
   ],
-  "maps_regenerated": false,
-  "page_javascript_exceptions": [],
-  "tracked_html_files": 0,
-  "oversized_blobs_in_pending_commits": 0,
-  "supplied_four_item_submission_checklist_pass": true,
+  "maps_regenerated_from_saved_outputs": true,
+  "javascript_exceptions": [],
+  "final_candidate_copies_match_canonical": true,
+  "entrypoint_local_links_checked": 22,
+  "walkthrough_execution": {
+    "elapsed_seconds": 6.4,
+    "maximum_resident_memory_kib": 219140,
+    "suggested_spoken_seconds": 600,
+    "actual_spoken_rehearsal_done": false
+  },
   "original_employer_brief_reviewed": false,
   "remaining_issues": [
-    "Original employer brief unavailable for independent submission-requirement cross-check.",
-    "HTTPS Git push requires credentials; completed stages are local commits.",
-    "User should rehearse the suggested ten-minute narration."
+    "Original employer brief unavailable for independent additional-requirement review.",
+    "Git HTTPS authentication is unavailable in this environment.",
+    "Rehearse the suggested ten-minute narration."
   ]
 }

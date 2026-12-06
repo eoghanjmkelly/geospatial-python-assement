@@ -1,7 +1,6 @@
 {
   "browser": "Google Chrome, headless",
   "opened_as_local_files": true,
-  "html_read_back_into_python": false,
   "javascript_exceptions": [],
   "explorer": {
     "h3_features": 4605,
@@ -105,6 +104,5 @@
     ]
   },
   "all_serialized_values_match_saved_csvs": true,
-  "all_analytical_cells_csvs_and_spatial_inputs_unchanged": true,
-  "max_h3_display_displacement_metres": 0.06472748442993845
+  "geometry_decimal_places": 6
 }
