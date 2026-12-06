@@ -50,3 +50,8 @@ secrets*.json
 
 # The large source-inspection map stays local; the two small final maps are tracked.
 /02_sources/outputs/data_layers.html
+
+# Private API credentials
+.env
+.env.*
+!.env.example

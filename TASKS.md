@@ -15,6 +15,14 @@
 - [ ] Push completed local commits using authenticated Git/VS Code (HTTPS credentials unavailable here).
 - [ ] Cross-check the separate employer brief if supplied; previous submission-scope caveat remains.
 - [ ] Rehearse the ten-minute walkthrough.
+- [ ] Complete optional EPC external validation when an MHCLG API bearer token is configured locally or an authorised domestic CSV is supplied.
+
+## Current request: EPC external-validation readiness
+
+- [x] Verify model, H3-to-UPRN lookup, evaluation notebook, walkthrough and summary files.
+- [x] Check official EPC access requirements and the published new-dwelling definition.
+- [ ] Retrieve and validate Rushcliffe EPC records; blocked pending API bearer token or GOV.UK One Login bulk access.
+- [ ] Create external-validation outputs and integrate findings only if records pass classification and matching QA.
 
 <details>
 <summary>Earlier task checklists — historical scope and progress</summary>

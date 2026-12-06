@@ -1,5 +1,32 @@
 # Development log
 
+## 2026-12-06 - EPC external validation readiness check
+
+- Verified current inputs without changing them: the combined dataset contains
+  4,605 unique H3 IDs; suitability scores contain the same 4,605 IDs; the OS
+  lookup contains 88,198 distinct UPRNs assigned to 2,678 H3 cells. The model,
+  evaluation and interview notebooks, plus the findings summary, are present.
+- Reviewed official MHCLG EPC API documentation and the domestic CSV data
+  dictionary. Domestic search supports `council[]=Rushcliffe`, date filters and
+  up to 5,000 results per page. API requests require a bearer token from the
+  service's My Account. A no-token request returned HTTP 403. No EPC-token
+  environment variables or local EPC data were found. The alternative full
+  domestic CSV is a multi-gigabyte download requiring GOV.UK One Login.
+- Official statistics identify new dwellings by assessment methodology: SAP is
+  used for new dwellings and RdSAP for existing homes. New dwellings include
+  conversions and changes of use; EPC counts are an early supply indicator, not
+  definitive net additions. The CSV dictionary maps `REPORT_TYPE` 3 to SAP and
+  2 to RdSAP. `TRANSACTION_TYPE` describes why an EPC was produced and is not a
+  substitute. The API uses a separate JSON schema; its corresponding field must
+  be confirmed from authenticated records before filtering.
+- MHCLG warns EPC UPRNs may be missing, incorrect or assigned to nearby addresses,
+  particularly for new builds. Any future H3 match must report this limitation.
+- **Outcome:** No EPC records were obtained, filtered, joined or counted. No
+  external-validation notebook, outputs, walkthrough edits or findings-summary
+  edits were created; existing model and presentation outputs remain untouched.
+  Resume when an API bearer token is configured locally or an authorised CSV is
+  available. Do not send credentials through chat or commit them.
+
 ## 2026-12-06 - Root dependency install file
 
 - Reviewed the cleaned six-stage repository and compared Pylance's project import

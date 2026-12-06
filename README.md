@@ -149,6 +149,12 @@ The [evaluation outputs](05_model_evaluation/outputs/model_evaluation.csv) and
 internal validation. No independent development outcomes were available for
 predictive accuracy claims.
 
+Optional EPC-based external validation remains pending. The authenticated MHCLG
+API requires a bearer token, while the bulk domestic CSV requires GOV.UK One Login.
+Official statistics identify new dwellings by assessment method (SAP versus RdSAP)
+and include conversions/change of use; `TRANSACTION_TYPE` alone is not the
+classification. EPC UPRNs may be missing or misassigned, especially for new builds.
+
 ## 8. How to run the project
 
 Run Python scripts from the repository root. Notebooks locate the root using the
