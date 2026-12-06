@@ -186,3 +186,20 @@
   checkout containing only provenance can still collect the data.
 - **Limitations:** Present-day rivers/sea hazard ignoring defences; not an individual
   property flood assessment. Other flood sources and climate change are not included.
+
+## 2026-12-06 - Flood Zone 3
+
+- Collected 1,212 FZ3 polygons from the current EA service in two pages, with a
+  complete count and unique IDs. All are river-source features. No missing/empty
+  geometries or missing core attributes. Explicitly audited 26 invalid source
+  geometries; structure-based corrections changed total absolute area by 0.017592 m²,
+  within the same strict checks used for FZ2. Original responses are retained locally.
+- Retained 667 full polygons intersecting the H3 extent; 545 bounding-box false
+  positives are listed separately. Local/map GeoPackage read-backs passed.
+- **Aggregation:** All 4,605 H3 cells have a row; 1,744 have FZ3 coverage, totalling
+  65,030,598.00 m². Percentages range from zero to 100 and total coverage reconciles
+  within 0.1 m². The shared map regenerated with six layers.
+- A diagnostic found 75.743 m² of pairwise overlap between the two checked source
+  bands (including off-study-area sections). They are separately classified bands,
+  but boundaries are not perfectly disjoint; do not simply sum their areas to make
+  a combined flood extent without taking a union. No combined score is calculated.
