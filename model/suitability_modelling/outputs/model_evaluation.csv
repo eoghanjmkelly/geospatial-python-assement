@@ -1,0 +1,12 @@
+metric,value,notes
+h3_cells,4605,Original resolution-9 cells; all retained.
+eligible_cells,3732,"Wholly inside Rushcliffe, below flood screen, complete factors."
+partial_boundary_cells,470,Excluded to avoid candidate geometry outside the authority.
+flood_screened_cells,612,"Flood Zone 3 coverage >= 50%; screening assumption, not planning determination."
+factor_missing_cells,0,"Excluded, not imputed."
+baseline_weight_sum,1.0,Must equal one.
+road_based_fields_with_nulls,10,"Retained as unavailable; not used in score: ['uprn_over_20_road_steps', 'railway_station_road_steps', 'school_road_steps', 'doctors_road_steps', 'hospital_road_steps', 'healthcare_road_steps', 'pharmacy_road_steps', 'supermarket_road_steps', 'convenience_road_steps', 'park_road_steps']."
+top_decile_candidate_cells,374,Cells at or above the eligible-score 90th percentile.
+candidate_groups,22,Adjacent H3 cells grouped by native H3 neighbours.
+external_ground_truth,unavailable,No predictive accuracy or confirmed site claim.
+limitations,screening only,Uniform resolution-9 cells; approximate road measures; OSM/Census limits; planning review required.
