@@ -1,0 +1,44 @@
+"""Check amenities geometry, identifiers and study-area membership."""
+
+import json
+from pathlib import Path
+from shutil import copy2
+
+import geopandas as gpd
+
+
+folder = Path("sources/openstreetmap/amenities")
+provenance = json.loads((folder / "raw/collection.json").read_text())
+assert provenance["complete_response"]
+data = gpd.read_file(folder / "collected.geojson")
+# GeoJSON may decode nested tags as dictionaries; preserve them as valid JSON text in GeoPackage.
+data["tags_json"] = data.tags_json.map(lambda tags: json.dumps(tags, ensure_ascii=False) if isinstance(tags, dict) else tags)
+assert len(data) == provenance["returned_count"] and data.crs.to_epsg() == 4326
+print(f"Collected {len(data):,}; CRS {data.crs}; missing geometry {data.geometry.isna().sum()}; "
+      f"empty {data.geometry.is_empty.sum()}; invalid {(~data.is_valid).sum()}; duplicate IDs {data.osm_id.duplicated().sum()}")
+print(f"Missing names: {data['name'].isna().sum()} (reported, not filled or removed).")
+assert data.geometry.notna().all() and data.is_valid.all() and not data.geometry.is_empty.any()
+assert data.osm_id.notna().all() and data.osm_id.is_unique
+assert data.tags_json.notna().all()
+assert data.geom_type.eq("Point").all()
+
+boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
+data = data.to_crs(27700)
+assert data.is_valid.all()
+intersects = data.intersects(boundary.geometry.iloc[0])
+excluded = data.loc[~intersects, ["osm_id"]].copy()
+excluded["outside_study_area"] = ~intersects.loc[excluded.index]
+excluded.to_csv(folder / "excluded_records.csv", index=False)
+checked = data.loc[intersects].copy().reset_index(drop=True)
+assert len(checked) > 0
+assert checked.intersects(boundary.geometry.iloc[0]).all()
+west, south, east, north = checked.total_bounds
+assert 0 < west <= east < 700000 and 0 < south <= north < 1300000
+print(f"Retained {len(checked):,}; outside extent {(~intersects).sum()}; excluded IDs and reasons saved.")
+output = folder / "amenities_checked.gpkg"
+checked.to_file(output, layer="amenities", driver="GPKG", index=False)
+assert gpd.read_file(output).equals(checked)
+map_copy = Path("sources/processed_layers/openstreetmap_amenities.gpkg")
+copy2(output, map_copy)
+assert gpd.read_file(map_copy).equals(checked)
+print(f"Verified {output} and {map_copy}; OSM mapping completeness is not guaranteed.")

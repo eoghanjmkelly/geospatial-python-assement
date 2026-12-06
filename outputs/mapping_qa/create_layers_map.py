@@ -13,6 +13,8 @@ import folium
 processed_layers_folder = Path("sources/processed_layers")
 # Save the map at an explicit location within the mapping QA folder.
 map_file = Path("outputs/data_layers.html")
+api_bbox_file = Path("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+api_bbox = gpd.read_file(api_bbox_file) if api_bbox_file.exists() else None
 
 # Find every GeoPackage in the shared folder in a stable, predictable order.
 geopackage_files = sorted(processed_layers_folder.glob("*.gpkg"))
@@ -42,7 +44,14 @@ for geopackage_file in geopackage_files:
         if data.crs is None:
             raise ValueError(f"Layer {display_name} has no declared CRS.")
         # Transform a display copy to WGS 84; source GeoPackages stay unchanged.
-        display_data = data.to_crs(epsg=4326)
+        if geopackage_file.stem.startswith("environment_agency_") and api_bbox is not None:
+            # Large river polygons extend far away. Trim and simplify only their map copies.
+            # One-metre display simplification does not affect checked files or measurements.
+            display_data = gpd.clip(data.to_crs(27700), api_bbox.to_crs(27700), keep_geom_type=True)
+            display_data.geometry = display_data.geometry.simplify(1, preserve_topology=True)
+            display_data = display_data.to_crs(4326)
+        else:
+            display_data = data.to_crs(epsg=4326)
         # Store this layer for drawing and calculating the overall map extent.
         map_layers.append((display_name, display_data))
 
@@ -85,6 +94,8 @@ for layer_index, (display_name, display_data) in enumerate(map_layers):
         # Convert date attributes to text for HTML display; checked files retain their types.
         display_data.to_json(drop_id=True, default=str),
         name=display_name,
+        # Start with the study area and H3 cells; switch on source layers one at a time for QA.
+        show=display_name.startswith(("rushcliffe_boundary:", "rushcliffe_h3:")),
         style_function=lambda feature, colour=layer_colour: {
             "color": colour,
             "fillColor": colour,
@@ -104,9 +115,8 @@ north = max(bounds[3] for bounds in layer_bounds)
 # Zoom the map to include every loaded processed layer.
 inspection_map.fit_bounds([[south, west], [north, east]])
 # Whole source polygons can extend far beyond Rushcliffe; start the inspection at the study area.
-api_bbox_file = Path("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
-if api_bbox_file.exists():
-    west, south, east, north = gpd.read_file(api_bbox_file).total_bounds
+if api_bbox is not None:
+    west, south, east, north = api_bbox.total_bounds
     inspection_map.fit_bounds([[south, west], [north, east]])
 # Add checkboxes so each processed layer can be switched on or off independently.
 folium.LayerControl(collapsed=False).add_to(inspection_map)
@@ -118,6 +128,7 @@ map_note = folium.Element(
     'font:13px sans-serif;max-width:380px">'
     '<strong>Rushcliffe QA layers</strong><br>'
     'Visual QA only; no suitability results.<br>'
+    'Flood display: clipped to API bounds, simplified by 1 m.<br>'
     'Source: Office for National Statistics, Open Government Licence v3.0.<br>'
     'Planning Data / MHCLG and Environment Agency: Open Government Licence v3.0.<br>'
     'OpenStreetMap contributors: ODbL, openstreetmap.org/copyright.<br>'

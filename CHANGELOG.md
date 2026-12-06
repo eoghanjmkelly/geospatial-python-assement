@@ -11,6 +11,11 @@
 
 ## 2026-12-06
 
+- Added validated OpenStreetMap road lengths/distances, explicit access/edge
+  limitations and pending station/amenity workflows after API failures.
+- Added the manual Open UPRN loading/lookup workflow, awaiting the national CSV,
+  and documented the decision to avoid a duplicate Open Roads dataset.
+- Kept flood display changes separate from full-detail checked data and measurements.
 - Added verified 2021 Output Area/H3 overlap fractions and Census population,
   household and density estimates with explicit area-allocation limitations.
 - Added conservation-area collection, source-quality records and unique H3 area coverage.

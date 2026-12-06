@@ -169,6 +169,42 @@ The required national CSV is not present, so no UPRN lookup or counts exist yet.
 OS Open Roads was [investigated but not collected](sources/ordnance_survey/open_roads/README.md)
 to avoid duplicating the current road measurements.
 
+OpenStreetMap roads use the three scripts in `sources/openstreetmap/roads/`.
+`road_length_m` measures unique mapped centre-line length inside each cell;
+`distance_to_road_m` is a straight-line distance from the full cell's geometric
+centre to the nearest collected eligible way. Motorways/trunks and explicitly
+restricted roads are excluded; unknown access tags do not establish public access.
+`road_distance_edge_limited` flags cells where a closer uncollected outside road
+could exist. Mapping may be incomplete, and none of these measures establishes
+legal/physical site access. Source: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+| Dataset folder | Current result |
+| --- | --- |
+| `planning_data/green_belt` | Complete: checked polygons and 4,605 H3 rows |
+| `environment_agency/flood_zone_2` | Complete: checked polygons, correction audit and 4,605 H3 rows |
+| `environment_agency/flood_zone_3` | Complete: checked polygons, correction audit and 4,605 H3 rows |
+| `planning_data/conservation_areas` | Complete: source-quality record and 4,605 H3 rows |
+| `openstreetmap/roads` | Complete: length/distance measures for all 4,605 cells |
+| `ons/output_areas` | Complete: 488 checked OAs and 8,017 OA/H3 overlap records |
+| `ons/census_statistics` | Complete: area-weighted 2021 estimates for all 4,605 cells |
+| `openstreetmap/railway_stations` | Pending: main API gateway error; mirror database errors |
+| `openstreetmap/amenities` | Pending: API gateway error |
+| `ordnance_survey/open_uprn` | Pending: manual CSV input; scripts not yet validated on real data |
+
+Station and amenity scripts are prepared but have no successful source response,
+checked layer or H3 CSV. Rerun their collection scripts when the service is available,
+then validate QA/aggregation before using results. Station counts are mapped
+station/halt nodes, with explicit heritage/subway/industrial tags excluded. Amenity
+counts refer to OSM objects; non-node objects use API bounding-box centres, not
+entrances. These should not be treated as confirmed establishment counts or routes.
+
+The shared map contains ten checked layers. It initially shows the district and
+H3 grid; enable other layers individually. Flood display copies alone are clipped
+to the API bounds and simplified by 1 m, clearly labelled on the map. Full-detail
+checked data and all measurement outputs remain intact. The local HTML is about
+110 MB because it embeds the geometries; browser rendering has not been tested.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)

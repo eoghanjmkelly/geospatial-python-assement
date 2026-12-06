@@ -261,3 +261,66 @@
   observed H3 or UPRN counts and are not current population. No UPRN weighting is
   used because the OS input has not been supplied. Large OA geometry stays local;
   scripts, source metadata, lookups, source statistics and H3 CSVs are versioned.
+
+## 2026-12-06 - OpenStreetMap roads and pending transport sources
+
+- The first road POST returned HTTP 406. A GET with a meaningful project
+  User-Agent succeeded: 47,576 ways returned in one bounding-box query, with no
+  Overpass error remark. Original response, tags, query, access time, source
+  timestamp and ODbL attribution are retained. Large road geometry stays local.
+- **QA:** No missing/empty/invalid geometries or duplicate IDs. Reported 25,997
+  missing road names without filling/removing them. Motorway/trunk classes were
+  not queried; excluded 4,202 explicitly private/no-access or motor-vehicle-restricted
+  ways across the full response. 33,845 ways do not intersect the exact H3 extent.
+  Exclusions overlap; the retained total is 12,122 ways. Every excluded ID and both
+  reasons are recorded. Unknown access tags (42,419) are not proof of public access.
+- Read-back checks detected that GeoJSON decoded nested tag JSON as dictionaries;
+  QA now serialises these explicitly as JSON text for GeoPackage. No tag values
+  are dropped. Both checked copies passed round-trip checks.
+- **Aggregation:** All 4,605 H3 rows present; total unique within-cell road length
+  1,174,740.83 m, independently reconciled within 0.1 m. Straight-line distances
+  from full-cell centres range 0.01–1,418.96 m. Flagged 347 cells where an uncollected
+  outside road could be closer. Counts/lengths are mapped-road measures, not routes,
+  verified site access, road capacity or development scores.
+- Station requests failed: main Overpass endpoint HTTP 502; old Kumi/current
+  Private.coffee mirror returned HTML database runtime errors despite HTTP 200.
+  Retained the error in `railway_stations/raw/failed_response.txt`. Amenity query
+  (schools, doctors, hospitals, supermarkets) also returned HTTP 502. No source
+  data, checked layer or H3 CSV is claimed for either dataset. Their three scripts
+  parse successfully but need real-data validation after a successful response.
+  Collectors reject non-JSON/runtime-error responses instead of treating them as zero.
+- Shared map generated with ten checked layers. Full-detail output was 127.7 MB;
+  clipping only flood display copies to API bounds and simplifying by 1 m reduced
+  it to about 110.4 MB. This is explicitly labelled on the map; checked sources and
+  all measurements retain full detail. The map starts with boundary/H3 visible;
+  other layers can be enabled individually. HTML structure/layer controls checked;
+  browser rendering has not been tested.
+
+## 2026-12-06 - Manual Open UPRN and optional Open Roads
+
+- OS documentation confirms Open UPRN is a free full-GB supply with no AOI order.
+  Did not build a national downloader or claim a download. Added a chunked local CSV
+  loader, point QA and H3 lookup/count script, plus exact download/file instructions.
+  Existing libraries suffice. Syntax checks passed; running the loader correctly
+  stopped with a clear missing-file error. No UPRN source, lookup, counts or checked
+  map layer exists yet; the full workflow remains unvalidated without the real input.
+- Open UPRN uses British National Grid X/Y coordinates, not its ETRS89 latitude/
+  longitude fields. Exact shared-edge point assignments use the first native H3 ID
+  and record ties. UPRNs are addressable locations, not occupied dwellings/households.
+- Investigated OS Open Roads. It could provide independent network comparison but
+  duplicates current length/proximity measures and does not establish site access.
+  Recorded the decision not to collect a second road dataset at this stage.
+
+## 2026-12-06 - Final source-stage verification
+
+- All 36 Python scripts parse and project TOML is valid. All seven completed
+  `h3_features.csv` files have exactly the original 4,605 unique native H3 IDs in
+  the same order, with no missing values and non-negative numeric measurements.
+  H3 IDs remain resolution 9. SHA-256 checks confirm the original H3 CSV, GeoJSON
+  and GeoPackage are byte-for-byte unchanged.
+- Regenerated the shared HTML and verified all ten named layer controls and the
+  flood-display explanation. Browser interaction remains untested. No H3 CSV exists
+  for unavailable stations, amenities or UPRN; none is reported as collected.
+- `git diff --check` passed. Completed stages and the documented pending workflows
+  are committed locally. Push remains blocked by missing Git HTTPS credentials and
+  the connected integration's HTTP 403 write denial; no successful push is claimed.

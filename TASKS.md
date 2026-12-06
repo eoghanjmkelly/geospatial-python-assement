@@ -10,11 +10,15 @@
 - [x] Check Green Belt geometry, identifiers, attributes and study-area intersections.
 - [x] Aggregate unique Green Belt coverage to every existing H3 cell.
 - [x] Complete Flood Zones and conservation areas where accessible.
-- [ ] Complete relevant transport and amenity datasets where accessible.
-- [ ] Investigate Open UPRN and ONS data; document manual downloads if necessary.
-- [ ] Assess whether Open Roads adds value beyond OpenStreetMap roads.
-- [x] Regenerate the shared map as `outputs/data_layers.html` (four layers after Green Belt).
-- [ ] Verify outputs, update documentation, inspect, commit and push.
+- [x] Complete accessible OpenStreetMap road collection, QA and aggregation.
+- [ ] Complete station and amenity QA/aggregation after successful API responses (gateway/database errors).
+- [x] Complete ONS Output Area and Census collection, QA and area-weighted H3 estimates.
+- [x] Investigate Open UPRN and prepare its manual-input workflow and instructions.
+- [ ] Validate Open UPRN lookup/counts after the full national CSV is supplied.
+- [x] Assess Open Roads: defer this duplicate source; document its potential validation use.
+- [x] Regenerate the shared map as `outputs/data_layers.html` (ten checked layers).
+- [x] Finish final checks and local commits for available outputs and documented pending workflows.
+- [ ] Push local commits: blocked by missing HTTPS credentials and GitHub integration write permission (403).
 
 Continue dataset by dataset under the updated request; keep suitability modelling deferred.
 
