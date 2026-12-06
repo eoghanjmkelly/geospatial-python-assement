@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added a verified one-page A4 findings summary, Markdown source and simple PDF renderer.
+
 - Corrected reversed sensitivity top-decile selection; added executed model integrity,
   score/contribution charts and candidate plausibility evaluation without changing baseline scores.
 

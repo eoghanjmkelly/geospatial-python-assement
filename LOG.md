@@ -653,3 +653,21 @@
   accuracy claims, new data/dependencies or changes to planning assumptions.
 - Latest request ends mid-Stage 4; requested its remainder and the original brief
   before claiming full submission compliance. Evaluation proceeds independently.
+
+## 2026-12-06 - Final evaluation, stage 2: one-page findings
+
+- Created `outputs/final_submission/01_findings_summary.md` and a matching 42 KB
+  one-page A4 PDF. Used existing Matplotlib and a short renderer reading the Markdown;
+  no extra packages, screenshots or HTML maps. Assertions check rendered text bounds.
+- Cross-checked counts, score statistics, threshold, corrected sensitivity, group
+  22/14 locations/UPRNs/designations and the 329/374 existing-development proxy
+  against Stage 1 CSVs. Distinguished accessibility from unknown parcel availability,
+  weights from empirically validated preferences and internal from external validation.
+- `pdfinfo` confirms one 595.274 × 841.889 point A4 page. Rendered and inspected the
+  page; text is readable and all five sections/closing limitations remain inside
+  margins. PDF text extraction includes the final paragraph and source/date footer.
+- The original assessment brief and remaining Stage 4 text are still requested.
+  The summary uses the supplied objective and verified results; a specific personal
+  Rushcliffe-selection rationale is not invented. Full original-brief compliance
+  remains unverified pending that material. Stage 1 commit `bed95fd` is local; its
+  required HTTPS push failed with missing username/credentials.

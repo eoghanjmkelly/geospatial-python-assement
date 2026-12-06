@@ -390,6 +390,15 @@ high accessibility often describes existing development, not demonstrated land
 availability. This is internal consistency/sensitivity evaluation; independent
 observed development outcomes are unavailable.
 
+## Findings summary
+
+`outputs/final_submission/01_findings_summary.md` is the editable source for
+`01_findings_summary.pdf`, checked as one readable A4 page. Regenerate it with
+`python outputs/final_submission/create_findings_pdf.py` after any text changes.
+It reports corrected sensitivity and the distinction between accessible existing
+settlements and unassessed development-land availability. Original-brief compliance
+still needs the supplied brief/remainder of the truncated Stage 4 instructions.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)
