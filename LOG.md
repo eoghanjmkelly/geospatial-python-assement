@@ -1,5 +1,14 @@
 # Development log
 
+## 2026-12-06 - Root dependency install file
+
+- Reviewed the cleaned six-stage repository and compared Pylance's project import
+  audit with the pinned dependencies in `pyproject.toml`.
+- Added root-level `requirements.txt` with the core dependencies and optional EDA/
+  notebook packages, and simplified the README setup to one install command.
+- **Validation:** Pylance found no unresolved project imports; dependency versions
+  in the new file match `pyproject.toml`.
+
 ## 2026-11-27 - Repository foundation
 
 - **Task:** Establish a lightweight, professional repository foundation before the assessment brief is available.

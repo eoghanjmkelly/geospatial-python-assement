@@ -2,6 +2,7 @@
 
 ## 2026-12-06
 
+- Added a root-level `requirements.txt` with pinned runtime and notebook dependencies.
 - Organised the repository into six numbered stages with local outputs, updated
   paths/ignore rules and trackable small final maps; original data is retained.
 - Separated the eight-cell independent evaluation from seven-cell model creation,

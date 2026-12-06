@@ -157,8 +157,7 @@ saved combined dataset. Use Python 3.11 and the pinned versions in `pyproject.to
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install geopandas==1.2.1 shapely==2.2.0 h3==4.5.1 polygon-geohasher==0.0.2 folium==0.20.0 requests==2.34.2 osmnx==2.1.2
-python -m pip install matplotlib==3.11.2 ipykernel==7.4.0 nbclient==0.11.0
+python -m pip install -r requirements.txt
 ```
 
 **To view or present:** open `06_final_submission/README.md`, the one-page PDF,
@@ -204,3 +203,8 @@ further investigation, followed by independent site-outcome validation.
 
 History, decisions and remaining checks: [LOG.md](LOG.md),
 [CHANGELOG.md](CHANGELOG.md), [TASKS.md](TASKS.md).
+
+## Development timeline
+
+- **6 December 2026:** Added a root-level `requirements.txt` containing the
+  pinned runtime and notebook dependencies listed in `pyproject.toml`.
