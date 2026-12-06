@@ -6,8 +6,8 @@
 - [x] Correct top-decile comparisons and verify integrity, scores, contributions and candidate plausibility.
 - [x] Execute all 15 model/evaluation code cells and export verified tables and charts; commit this stage.
 - [x] Write and inspect the one-page A4 findings Markdown/PDF from verified results; commit this stage.
-- [ ] Create and execute the ten-section interview walkthrough with short speaking notes; commit this stage.
-- [ ] Check final deliverables against the original brief (requested; latest attachment ends mid-Stage 4).
+- [x] Create and execute the ten-section interview walkthrough with short speaking notes; commit this stage.
+- [ ] Check final deliverables against the supplied full Stage 4 checklist; distinguish unavailable original-employer-brief review.
 - [ ] Validate final outputs, record limitations, inspect commits and attempt required pushes.
 
 ## Current request: optimise interactive maps from saved outputs

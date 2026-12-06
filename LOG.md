@@ -671,3 +671,27 @@
   Rushcliffe-selection rationale is not invented. Full original-brief compliance
   remains unverified pending that material. Stage 1 commit `bed95fd` is local; its
   required HTTPS push failed with missing username/credentials.
+
+## 2026-12-06 - Final evaluation, stage 3: interview walkthrough
+
+- Added `model/interview_walkthrough/01_interview_walkthrough.ipynb`: ten short
+  sections, eleven code cells and a speaking note per section. Suggested timings
+  total 600 seconds; actual spoken delivery still requires the user's rehearsal.
+  Reads existing outputs and uses lightweight descriptive/score checks only; no
+  APIs, H3 generation, candidate grouping or model fitting. Original implementation
+  paths are supplied at the relevant points. Interactive maps are paths only.
+- Covers the study area, five source providers, real ID/geometry/CRS/coverage QA,
+  coverage versus H3 steps, EDA distributions/redundancy, seven factors/weights,
+  headline results, corrected sensitivity/contributions, existing development and
+  unassessed land availability. Includes a small saved static study-area map.
+- Executed all eleven cells in order without errors: 16.82 seconds; maximum resident
+  memory reported by the system timing tool 218,888 KB (about 214 MiB). Notebook is
+  about 412 KB and contains four static PNG displays, no map iframes. Ten section
+  headings, speaking notes, complete execution counts and 600-second outline
+  passed checks; static figures were reviewed for readability.
+- User supplied the remainder of Stage 4: Python implementation, suitability map,
+  candidate summary and one-page findings, plus a linked submission README. The
+  separate original employer brief was not supplied/found; final checks will state
+  that scope rather than invent additional requirements or a selection rationale.
+- Findings stage committed as `10cdc13`; required push still fails because HTTPS
+  Git has no username/credentials. No large HTML has been staged.

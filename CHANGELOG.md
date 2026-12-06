@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Added and executed the ten-section interview walkthrough with speaking notes and
+  small static figures, using saved results and no embedded interactive maps.
+
 - Added a verified one-page A4 findings summary, Markdown source and simple PDF renderer.
 
 - Corrected reversed sensitivity top-decile selection; added executed model integrity,

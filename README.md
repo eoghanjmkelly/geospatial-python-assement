@@ -399,6 +399,15 @@ It reports corrected sensitivity and the distinction between accessible existing
 settlements and unassessed development-land availability. Original-brief compliance
 still needs the supplied brief/remainder of the truncated Stage 4 instructions.
 
+## Interview walkthrough
+
+Open `model/interview_walkthrough/01_interview_walkthrough.ipynb` for the intended
+10-minute discussion. Its ten sections include speaking notes, real saved tables
+and small static plots, with paths to detailed implementations. All eleven code
+cells executed in 16.82 seconds (about 214 MiB peak resident memory measured).
+No API collection, grid regeneration, model fitting or interactive-map embedding
+is needed. The speaking-note timings total ten minutes; rehearse the narrative.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)
