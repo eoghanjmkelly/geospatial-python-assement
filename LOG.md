@@ -118,3 +118,18 @@
   tiles and added the provider's required attribution. CARTO was not used because
   the installed Folium version warns that CARTO tiles require an API key.
 - Confirmed H3 uses resolution 10 in the separate hex-grid script.
+
+## 2026-12-06 - Full H3 API collection boundary
+
+- Read the current saved grid: 4,605 valid, non-empty cells at resolution 9. This
+  supersedes the older resolution-10 figures above; the grid was not regenerated.
+- Added `02_api_call_boundary.py`, using Shapely's union through GeoPandas to
+  dissolve full cells without clipping or simplification. Established the requested
+  provider/dataset folders with empty placeholders; no other sources collected yet.
+- **Validation:** The saved GeoJSON contains one valid EPSG:4326 polygon, area
+  431,574,685.34 m², with 22,350,920.80 m² beyond the district. Its metric symmetric
+  difference from the full cell union is 0.00000143 m². An initial exact topology
+  read-back assertion detected GeoJSON decimal rounding; the coordinate comparison
+  now allows 1e-12 degrees. No source geometries were repaired or changed.
+- Bounds (west, south, east, north): -1.278689253, 52.787199144, -0.810444659,
+  53.037829214. Existing H3 source files remain untouched.

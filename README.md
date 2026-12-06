@@ -2,14 +2,18 @@
 
 The assessment will identify and rank areas potentially suitable for future housing
 development in Rushcliffe, Nottinghamshire (district code **E07000176**). The
-boundary, the original 250 m square grid, and Geohash and H3 comparison grids are
-prepared. There is no suitability model, development recommendation or final report.
+boundary and Geohash and H3 grids are prepared. The current H3 grid is the basis
+for source-data aggregation. There is no suitability model, development
+recommendation or final report.
 
 ## Simple project structure
 
 - `Study_Area/rushcliffe/`: the original ONS file, one boundary script and its cleaned GeoPackage.
 - `Study_Area/rushcliffe_grid/`: the Geohash generator and its GeoJSON, CSV and GeoPackage outputs.
 - `Study_Area/rushcliffe_hex/`: the H3 generator and its GeoJSON, CSV and GeoPackage outputs.
+- `Study_Area/rushcliffe_hex/02_api_call_boundary.py`: dissolves the saved H3 cells
+  into `api_call_boundary.geojson` for source-data searches, without clipping them.
+- `sources/`: provider/dataset folders for planning, flood, transport, UPRN and Census data.
 - `sources/processed_layers/`: copies of final GeoPackages that have passed QA.
 - `outputs/mapping_qa/`: the Folium map script and its generated HTML map.
 - `model/`: no suitability model has been created yet.
@@ -80,11 +84,16 @@ expected for this English district.
 
 ## Alternative indexed grids
 
-The Geohash grid uses precision 7 and the H3 grid uses resolution 10. Both retain
-whole cells that overlap Rushcliffe; neither is clipped to the district. In the
-validated run, Geohash produced 29,665 cells averaging 14,113.63 m², while H3
-produced 31,183 cells averaging 13,388.37 m². Both sets were valid, uniquely
-identified, intersected the district and covered it with no measured gap.
+The Geohash grid uses precision 7 (29,665 cells). The saved H3 grid now uses
+resolution 9 (4,605 cells averaging 93,718.72 m²); older log entries describe the
+previous resolution-10 run. Neither grid is clipped to the district.
+
+For data collection, run `python Study_Area/rushcliffe_hex/02_api_call_boundary.py`
+from the repository root. It reads the saved H3 GeoPackage and writes one valid
+EPSG:4326 polygon covering 431.575 km². It preserves the full cell extent,
+including about 22.351 km² outside the district. This boundary is for collecting
+data, rather than defining developable land. Do not regenerate the H3 grid during
+source-data collection.
 
 ## Licence and interpretation
 

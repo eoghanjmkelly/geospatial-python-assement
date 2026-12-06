@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added the dissolved full-cell API search boundary and provider/dataset folders,
+  preserving the existing resolution-9 H3 grid. Corrected current grid figures in README.
 - Added the Geohash precision-7 and H3 resolution-10 comparison grids, with GeoJSON
   geometries, CSV centre/area tables and in-script spatial quality checks.
 - Split the index generation into separate Geohash and H3 scripts under

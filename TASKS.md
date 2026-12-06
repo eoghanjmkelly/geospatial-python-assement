@@ -1,5 +1,18 @@
 # Task checklist
 
+## Current request: API boundary and Green Belt example
+
+- [x] Identify the existing H3 grid and shared map generator.
+- [x] Dissolve and validate the full H3 extent without regenerating the grid.
+- [x] Establish the requested provider/dataset folders.
+- [ ] Collect Green Belt data and retain source responses and provenance.
+- [ ] Check Green Belt geometry, identifiers, attributes and study-area intersections.
+- [ ] Aggregate unique Green Belt coverage to every existing H3 cell.
+- [ ] Regenerate the shared map as `outputs/data_layers.html`.
+- [ ] Verify outputs, update documentation, inspect, commit and push.
+
+Stop after this example; remaining datasets await the requested review.
+
 ## Current request: boundary and 250 m grid only
 
 - [x] Replace the unfinished scaffolding with simple sequential scripts.
@@ -39,7 +52,7 @@
 
 ## Deferred until instructed
 
-- Further data acquisition and suitability modelling.
+- Remaining source datasets after the Green Belt example, and suitability modelling.
 - Word, PowerPoint and final assessment reporting.
 
 ## Earlier completed work
