@@ -1,68 +1,86 @@
-# Geospatial Python Assessment
+# Rushcliffe geospatial assessment
 
-This repository is being prepared for a UK Civil Service Python-based geospatial data science technical assessment.
+The assessment will identify and rank areas potentially suitable for future housing
+development in Rushcliffe, Nottinghamshire (district code **E07000176**).
+Only the boundary and a 250 m square grid are currently authorised. There is no
+suitability model, development recommendation or final report yet.
 
-The assessment brief has not yet been provided, so this repository currently contains project instructions and a lightweight Python configuration. It does not yet contain an assessment analysis, data, notebooks or application code.
+## Simple project structure
 
-## Current status
+- `sources/rushcliffe/`: the original ONS file, one boundary script and its cleaned GeoPackage.
+- `model/`: the separate grid script and its GeoPackage; no suitability model yet.
+- `outputs/`: a generated Folium HTML map for visual inspection.
 
-- Repository foundation is in place.
-- The assessment objective and methodology are still to be confirmed.
-- No assessment-specific dependencies or solution structure have been added.
-- Development instructions are recorded in [AGENTS.md](AGENTS.md).
+Checks sit alongside processing in each script. There are no helper modules,
+classes, separate tests or processing configuration files.
 
-## Assessment objective
+## Setup and boundary command
 
-_To be completed when the assessment brief arrives._
+Use Python 3.11. These are the only direct dependencies; GeoPandas and Folium
+install their supporting libraries automatically. The versions below were used
+for validation and are also recorded in `pyproject.toml`.
 
-The objective will describe the question to answer, the required audience and the relevant success criteria.
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install geopandas==1.2.1 shapely==2.2.0 folium==0.20.0
+python sources/rushcliffe/01_boundary.py
+```
 
-## Methodology
+Run commands from the repository root. Do not use Python's `-O` option: it disables
+the assertions used for quality assurance. Rerunning a script regenerates its own
+processed files; the original source file is kept unchanged.
 
-_To be completed when the assessment brief and available data are reviewed._
+## Boundary source and provenance
 
-The eventual methodology should explain:
+The original file is a Rushcliffe-only extract from the official ONS
+[Local Authority Districts (December 2025) Boundaries UK BFE](https://ckan.publishing.service.gov.uk/dataset/local-authority-districts-december-2025-boundaries-uk-bfe).
+BFE means full resolution, including the extent of the realm. The
+[ONS item](https://www.arcgis.com/home/item.html?id=4ae93fdfb0624230aca0b83c92d6c2e6)
+identifies this product and links to its licence terms.
 
-- how the source data is inspected and validated;
-- how geospatial transformations and joins are performed;
-- why chosen analysis methods are appropriate;
-- how intermediate and final results are checked; and
-- how observations are distinguished from interpretation and assumptions.
+- Acquired successfully on **6 December 2026** using the exact code `E07000176`.
+- Native CRS (coordinate reference system): **EPSG:27700**, British National Grid.
+  Its coordinates use metres; calculated areas therefore use square metres.
+- The local original is `sources/rushcliffe/original_boundary.geojson`.
+  It contains the single district returned by the ONS query, with all source attributes.
+- The GeoJSON response explicitly declares EPSG:27700; it is a source file for
+  GeoPandas, rather than a latitude/longitude web-map interchange file.
+- The processed file is `sources/rushcliffe/rushcliffe_boundary.gpkg`.
+  It retains the full-resolution geometry and source attributes. `FID` is renamed
+  `ons_fid` because GeoPackage reserves FID as its internal row identifier.
+- Converting to EPSG:27700 leaves the original coordinates unchanged because the
+  source already uses that CRS. No geometry repairs or simplification are applied.
 
-## Data sources
+If the original file needs replacing, open this [direct ONS query](https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_DEC_2025_Boundaries_UK_BFE/FeatureServer/0/query?where=LAD25CD%3D%27E07000176%27&f=geojson&outFields=%2A&outSR=27700&returnGeometry=true&resultRecordCount=2)
+and save the response as `sources/rushcliffe/original_boundary.geojson`.
+Inspect a changed download before replacing the retained original. If that service
+is unavailable, use the catalogue's ONS portal link to download the 2025 BFE
+GeoJSON, save it at the same path and rerun the boundary script. It selects the
+code from either a district-only extract or the complete dataset. Do not substitute
+another year or resolution without recording the change.
 
-_To be completed when the assessment data and permitted external sources are identified._
+The boundary checks passed: **one valid, non-empty polygon**, EPSG:27700,
+**409,223,764.53 m² (409.224 km²)**, agreement with the ONS area attribute and
+an unchanged GeoPackage read-back. No null field values were found. The empty
+Welsh-name field (`LAD25NMW`) is expected for this English district.
+The broad 300–500 km² check detects major errors; it is not an independent area estimate.
 
-The project will record the source, acquisition date, licence or usage terms, expected coverage and known limitations for every dataset used.
+## Licence and interpretation
 
-## Outputs
+[ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)
+state that digital boundaries are supplied under the Open Government Licence v3.0.
+The catalogue itself has an empty licence field, so the ONS item and licensing
+page were checked directly.
 
-_To be completed after the assessment brief and output requirements are reviewed._
+Source: Office for National Statistics licensed under the Open Government Licence v.3.0.
+Contains OS data © Crown copyright and database right 2025.
 
-Outputs may include reproducible Python code, tables, charts, maps or a written explanation, depending on the brief.
+This is a December 2025 administrative boundary, not a map of developable land.
+No planning, flood, transport or other suitability data has been collected.
+Reporting and further analysis require separate instructions.
 
-## Findings
+## Project records
 
-_To be completed when the assessment analysis has been carried out._
-
-Findings will answer the assessment question and distinguish confirmed observations from interpretation.
-
-## Limitations
-
-_To be completed as data quality, coverage and methodological issues are identified._
-
-The final assessment should explain any uncertainty arising from source data, missing values, spatial resolution, coordinate systems, modelling choices or other limitations.
-
-## Reproducibility
-
-1. Use Python 3.11.
-2. Review [AGENTS.md](AGENTS.md) before making development changes.
-3. Install only the dependencies confirmed as necessary for the assessment.
-4. _Detailed environment setup and analysis commands will be added with the assessment brief._
-
-## Repository documentation
-
-- [AGENTS.md](AGENTS.md): operating rules for AI coding agents and contributors.
-- [TASKS.md](TASKS.md): current and planned work.
-- [LOG.md](LOG.md): development and analytical decision record.
-- [CHANGELOG.md](CHANGELOG.md): summary of significant project changes.
+[AGENTS.md](AGENTS.md) contains operating instructions. [TASKS.md](TASKS.md),
+[LOG.md](LOG.md) and [CHANGELOG.md](CHANGELOG.md) record progress and decisions.

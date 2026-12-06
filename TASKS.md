@@ -1,26 +1,21 @@
 # Task checklist
 
-## In progress
+## Current request: boundary and 250 m grid only
 
-- No work in progress.
+- [x] Replace the unfinished scaffolding with simple sequential scripts.
+- [x] Retain the original official ONS 2025 Rushcliffe boundary.
+- [x] Validate and save the cleaned boundary using one script.
+- [x] Reduce direct dependencies to GeoPandas, Shapely and Folium.
+- [ ] Inspect, commit and push the boundary task.
+- [ ] Generate and validate the 250 m grid using one separate script.
+- [ ] Generate the basic boundary/grid Folium map within the grid script.
+- [ ] Inspect, commit and push the grid and map task.
 
-## Planned
+## Deferred until instructed
 
-- [ ] Review the assessment brief when it is supplied.
-- [ ] Confirm the objective, permitted data, methodology and required outputs.
-- [ ] Agree any new dependencies before adding them.
-- [ ] Design the smallest suitable assessment-specific structure.
-- [ ] Implement and validate the assessment stages.
-- [ ] Review findings, limitations and reproducibility.
+- Further data acquisition and suitability modelling.
+- Word, PowerPoint and final assessment reporting.
 
-## Completed
+## Earlier completed work
 
-- [x] Inspect the existing repository.
-- [x] Add the accessible README structure.
-- [x] Add repository-wide AI operating instructions.
-- [x] Add GitHub Copilot instructions.
-- [x] Add task, development log and changelog documentation.
-- [x] Add a Python version and minimal project configuration.
-- [x] Add suitable ignore rules.
-- [x] Validate documentation, configuration and repository contents.
-- [x] Commit and push the verified repository foundation.
+- [x] Establish and push the repository instructions and documentation foundation.
