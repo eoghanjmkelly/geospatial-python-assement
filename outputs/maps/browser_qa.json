@@ -1,0 +1,110 @@
+{
+  "browser": "Google Chrome, headless",
+  "opened_as_local_files": true,
+  "html_read_back_into_python": false,
+  "javascript_exceptions": [],
+  "explorer": {
+    "h3_features": 4605,
+    "property_names": [
+      "age_20_34_pct",
+      "flood_zone_3_pct",
+      "green_belt_pct",
+      "h3_id",
+      "road_access_steps",
+      "supermarket_road_steps",
+      "uprn_over_20_steps"
+    ],
+    "visible_h3_layers": 1,
+    "boundary_features": 1,
+    "rendered_canvas": 1
+  },
+  "explorer_switches": [
+    {
+      "field": "green_belt_pct",
+      "missing": 0,
+      "zeros": 2572,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    },
+    {
+      "field": "flood_zone_3_pct",
+      "missing": 0,
+      "zeros": 2861,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    },
+    {
+      "field": "uprn_over_20_steps",
+      "missing": 0,
+      "zeros": 641,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    },
+    {
+      "field": "road_access_steps",
+      "missing": 0,
+      "zeros": 2140,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    },
+    {
+      "field": "supermarket_road_steps",
+      "missing": 252,
+      "zeros": 31,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    },
+    {
+      "field": "age_20_34_pct",
+      "missing": 0,
+      "zeros": 0,
+      "missing_grey": true,
+      "zero_distinct": true,
+      "tooltips_ready": true
+    }
+  ],
+  "suitability": {
+    "eligible": 3732,
+    "excluded": 873,
+    "candidate_cells": 374,
+    "candidate_groups": 22,
+    "eligible_colours": 399,
+    "excluded_colours": [
+      "#9ca3af",
+      "#7f1d1d"
+    ],
+    "missing_scores_preserved": true,
+    "candidate_ids": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ]
+  },
+  "all_serialized_values_match_saved_csvs": true,
+  "all_analytical_cells_csvs_and_spatial_inputs_unchanged": true,
+  "max_h3_display_displacement_metres": 0.06472748442993845
+}

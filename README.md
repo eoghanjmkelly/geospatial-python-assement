@@ -2,9 +2,10 @@
 
 The assessment will identify and rank areas potentially suitable for future housing
 development in Rushcliffe, Nottinghamshire (district code **E07000176**). The
-boundary and Geohash and H3 grids are prepared. The current H3 grid is the basis
-for source-data aggregation. There is no suitability model, development
-recommendation or final report.
+boundary, Geohash/H3 grids, source aggregation and proximity data are prepared.
+Executed EDA and illustrative weighted suitability screening are available, with
+saved rankings, sensitivity scenarios and candidate groups. These are assessment
+screening outputs rather than a development recommendation or final report.
 
 ## Simple project structure
 
@@ -17,8 +18,9 @@ recommendation or final report.
 - `sources/processed_layers/`: copies of final GeoPackages that have passed QA.
 - `outputs/mapping_qa/`: the Folium map script, which writes `outputs/data_layers.html`.
 - `proximity_calculations/`: three independent H3 step calculations using the saved grid and source data.
-- `model/`: no suitability model has been created yet.
-- `model/01_combine_data.py`: joins the available features into a checked CSV for the next EDA stage.
+- `model/`: the combined dataset, executed EDA and suitability notebooks, and saved model outputs.
+- `outputs/maps/create_maps.py`: generates two lightweight demonstration maps from saved outputs.
+- `model/01_combine_data.py`: joins available features into the checked CSV used by EDA and modelling.
 
 Checks sit alongside processing in each script. There are no helper modules,
 classes, separate tests or processing configuration files.
@@ -195,7 +197,7 @@ legal/physical site access. Source: © [OpenStreetMap contributors](https://www.
 | `ons/age_demographics` | Complete: all 18 TS007A age bands, totals and six summary groups |
 | `openstreetmap/railway_stations` | Complete: 14 passenger stations, including five in the study area |
 | `openstreetmap/amenities` | Complete: 1,468 facilities across the collection context |
-| `ordnance_survey/open_uprn` | Pending: manual CSV input; scripts not yet validated on real data |
+| `ordnance_survey/open_uprn` | Complete: verified official GB supply, 88,198 native UPRNs, counts, flags and lookup |
 
 Run the three existing scripts in each OSM dataset folder in numerical order.
 Collections reuse retained raw snapshots. Amenities use OSMnx to reconstruct real
@@ -331,8 +333,46 @@ routes retain their documented component-related nulls. Source zeros and
 graph-unreachable routes remain distinct. See `outputs/data_preparation_qa/`
 for source counts, component diagnostics and step summaries.
 
-This is a preparation dataset, not a suitability model. No EDA, feature selection,
-PCA, imputation, scoring or weights have been implemented.
+The subsequent executed notebooks are
+`model/exploratory_data_analysis/01_exploratory_data_analysis.ipynb` and
+`model/suitability_modelling/01_suitability_model.ipynb`. The latter saves scores,
+eligibility, ranks, sensitivity results and 22 candidate-group summaries. These
+are illustrative screening results, not verified developable sites. The saved
+model has 3,732 eligible cells and 374 top-decile candidate cells.
+
+The approved optional notebook packages can be installed with
+`python -m pip install matplotlib==3.11.2 ipykernel==7.4.0 nbclient==0.11.0`.
+They are also recorded in the `eda` optional dependency group in `pyproject.toml`.
+Map generation uses the existing base libraries.
+
+## Lightweight interview maps
+
+Run `python outputs/maps/create_maps.py` from the repository root. It reads saved
+H3 data, suitability scores and candidate membership; no collection, EDA or model
+execution is needed. The modelling notebook now prints paths/instructions rather
+than constructing interactive maps or loading their complete HTML into Python.
+
+- `outputs/maps/01_h3_variables.html`: **2.34 MB**, down from 26.30 MB. One geometry
+  layer and six dropdown choices: Green Belt %, Flood Zone 3 %, ordinary steps to
+  >20 UPRNs, road-access steps, supermarket road-cell steps and age 20–34 %.
+- `outputs/maps/02_housing_suitability.html`: **3.10 MB**, down from 28.39 MB. One
+  score layer, exclusion colours, saved ranks/reasons and all 22 candidate outlines.
+- `outputs/maps/map_summary.json`: feature counts, property lists, nulls and sizes.
+
+Both retain all 4,605 existing H3 cells and the administrative boundary. Coordinates
+are rounded on a display copy to six decimal places (about 0.1 m); source geometry
+and numerical attributes are unchanged. Missing/unreachable values are grey and
+remain distinct from zero. Explorer colour tails are capped where labelled, while
+tooltips retain actual values. The six themes avoid the EDA's strongly associated
+Flood Zone 2/3 and supermarket/healthcare pairs; age is contextual, not housing need.
+
+Open each HTML file directly in a browser; no Python server is needed. Internet
+access is needed for Leaflet/Folium assets and Esri background tiles. Generated
+HTML stays local and Git-ignored; the short Python script reproduces both maps.
+The obsolete `outputs/mapping_qa/processed_layers_map.html` (19.01 MB) was removed.
+The current detailed source-QA map, `outputs/data_layers.html` (119.90 MB), remains
+available for specialist layer inspection and is outside this demonstration-map
+optimisation; avoid opening that large map in VS Code.
 
 ## Licence and interpretation
 
@@ -345,7 +385,7 @@ Source: Office for National Statistics licensed under the Open Government Licenc
 Contains OS data © Crown copyright and database right 2025.
 
 This is a December 2025 administrative boundary, not a map of developable land.
-Source collection is in progress. Reporting and suitability modelling remain deferred.
+The source, EDA and illustrative suitability stages are available. Final assessment reporting remains separate.
 
 ## Project records
 

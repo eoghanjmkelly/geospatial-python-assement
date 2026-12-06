@@ -1,0 +1,59 @@
+{
+  "h3_features_per_map": 4605,
+  "explorer_variables": [
+    "green_belt_pct",
+    "flood_zone_3_pct",
+    "uprn_over_20_steps",
+    "road_access_steps",
+    "supermarket_road_steps",
+    "age_20_34_pct"
+  ],
+  "explorer_properties": [
+    "h3_id",
+    "green_belt_pct",
+    "flood_zone_3_pct",
+    "uprn_over_20_steps",
+    "road_access_steps",
+    "supermarket_road_steps",
+    "age_20_34_pct"
+  ],
+  "suitability_properties": [
+    "h3_id",
+    "suitability_score",
+    "suitability_rank",
+    "eligible",
+    "candidate_area_id",
+    "partial_boundary_cell",
+    "strong_flood_screen",
+    "factor_data_complete",
+    "flood_zone_3_pct",
+    "green_belt_pct",
+    "screening_status"
+  ],
+  "eligible_cells": 3732,
+  "excluded_cells": 873,
+  "candidate_cells": 374,
+  "candidate_groups": 22,
+  "explorer_null_counts": {
+    "green_belt_pct": 0,
+    "flood_zone_3_pct": 0,
+    "uprn_over_20_steps": 0,
+    "road_access_steps": 0,
+    "supermarket_road_steps": 252,
+    "age_20_34_pct": 0
+  },
+  "geometry_decimal_places": 6,
+  "external_assets": "Leaflet/Folium CDNs and Esri tiles require internet; no Python server",
+  "maps": [
+    {
+      "file": "01_h3_variables.html",
+      "bytes": 2338831,
+      "previous_bytes": 2338810
+    },
+    {
+      "file": "02_housing_suitability.html",
+      "bytes": 3098792,
+      "previous_bytes": 3098793
+    }
+  ]
+}

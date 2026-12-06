@@ -1,13 +1,23 @@
 # Task checklist
 
+## Current request: optimise interactive maps from saved outputs
+
+- [x] Review latest logs, executed notebooks, output schemas and existing map sizes.
+- [x] Move mapping into one simple script and select six EDA-informed explorer variables.
+- [x] Replace the two oversized maps using selected attributes and display-only coordinate rounding.
+- [x] Remove obsolete generated HTML only; keep source QA maps and analytical files.
+- [x] Check features, displayed values, exclusions, candidates, file sizes and browser behaviour.
+- [x] Update documentation, verify unchanged analytical outputs, commit and attempt push.
+- [ ] Publish map optimisation commit: blocked by missing HTTPS Git credentials.
+
 ## Current request: complete UPRN and prepare the EDA notebook
 
 - [x] Inspect current UPRN scripts, missing inputs, proximity and combined data.
 - [x] Obtain official Open UPRN, verify/filter points and produce distinct counts, flags and lookup.
 - [x] Add ordinary/road UPRN targets using the existing three proximity scripts.
 - [x] Audit all proximity fields and regenerate the final combined dataset with null percentages.
-- [ ] Resolve major unexplained missingness before executing a concise EDA notebook under `model/`.
-- [ ] Record validation, inspect, commit completed stages and attempt required pushes.
+- [x] Resolve major unexplained missingness; subsequent local work supplied the executed EDA notebook.
+- [x] Record validation and commit UPRN/data stages; pushes attempted but missing credentials.
 
 ## Current request: final data preparation before EDA
 
@@ -19,7 +29,7 @@
 - [x] Update concise documentation, inspect, commit each stage and attempt required pushes.
 - [ ] Publish completed local commits: HTTPS Git still lacks credentials.
 
-Stop after data preparation; EDA, feature selection and suitability modelling remain deferred.
+Historical stopping point: later local work supplied executed EDA and illustrative suitability modelling; see the current map task above.
 
 ## Current request: independent H3 proximity calculations
 

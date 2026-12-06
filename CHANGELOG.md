@@ -11,6 +11,12 @@
 
 ## 2026-12-06
 
+- Added a separate, validated map script: six-variable explorer reduced from
+  26.30 to 2.34 MB; suitability map from 28.39 to 3.10 MB, retaining saved results.
+- Removed map construction/full-HTML read-back from the modelling notebook and
+  deleted an obsolete generated QA HTML, preserving analytical files and source QA.
+- Recorded approved optional EDA/Jupyter packages and current executed model outputs.
+
 - Completed all four UPRN proximity measures, explained graph-unreachable routes,
   and rebuilt the 140-field combined dataset with per-field null percentages.
 

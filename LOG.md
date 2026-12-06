@@ -561,3 +561,59 @@
   missingness remains to block EDA; no values were imputed or source fields altered.
 - UPRN collection committed locally as `4133dbc`; required push failed because
   HTTPS Git has no username/credentials. Remote history was not overwritten.
+
+## 2026-12-06 - Catch up and optimise the interactive interview maps
+
+- Reviewed current instructions, logs, tracked files and local outputs afresh. New
+  local commit `78bc94b` supplied an executed EDA notebook, weighted suitability
+  notebook, saved scores/ranks, sensitivity scenarios and 22 candidate summaries.
+  Documentation still described a pre-EDA state; updated the current overview
+  without replacing the historical records. No analytical notebooks were rerun.
+- Diagnosed map size from the existing map-generation cells: explorer merged all
+  source attributes into every feature despite only using a subset on hover;
+  suitability merged the complete results table. Long coordinate precision and
+  unused grid/analytical properties added avoidable bytes. The original maps were
+  26,298,749 and 28,387,580 bytes, respectively.
+- Added one independent `outputs/maps/create_maps.py`, using existing GeoPandas,
+  Folium and pandas. Explorer embeds H3 ID plus exactly six values once, with one
+  dropdown-restyled geometry layer: Green Belt %, Flood Zone 3 %, ordinary >20-UPRN
+  steps, nearest-road steps, supermarket road-cell steps and age 20–34 %. Selection
+  follows the EDA's redundancy findings, avoids the paired flood/service signals,
+  and spans policy, hazard, settlement, access and demographic context. A small
+  six-field rank-association check found maximum absolute association about 0.47;
+  no EDA/model execution or change to factor selection/weights was involved.
+- Suitability uses only 11 properties including ID, score/rank, saved eligibility
+  flags, candidate ID, reasons and two explanatory coverage values. Reconstructed
+  candidate DISPLAY outlines from saved group membership and existing polygons;
+  did not regroup, score or rank cells. All 22 groups and 374 candidate cells match
+  saved summaries; 3,732 eligible and 873 excluded cells remain unchanged.
+- Both maps retain all 4,605 existing H3 features. Coordinate rounding affects only
+  display copies, at six decimal places; maximum H3 displacement checked at 0.065 m.
+  Attribute read-back from prepared feature objects matches the saved CSVs for
+  every field/row, including nulls. Colour tails alone are capped where labelled;
+  tooltip values are retained. Missing routes remain distinct from zero.
+- Replaced both generated maps: explorer about 2.34 MB (91% smaller), suitability
+  about 3.10 MB (89% smaller). Moved creation out of notebook map cells and removed
+  their old outputs/full-HTML read-back checks. The notebook prints the separate
+  script command and paths, with only existence/size checks when maps are present.
+  Analytical cells, EDA notebook, all CSVs and spatial inputs passed unchanged
+  comparisons. Notebook schema and edited Python syntax checks passed.
+- Removed only obsolete ignored `outputs/mapping_qa/processed_layers_map.html`
+  (19,014,164 bytes), superseded by the current source inspection map. Preserved
+  `outputs/data_layers.html` (119,904,347 bytes): useful detailed source QA, still
+  large and outside this demonstration-map optimisation. No analytical file removed.
+- **Browser QA:** Used Chrome headless to open each new `file://` map, without a
+  Python content server or rendering inside VS Code. Exercised all six dropdown
+  options, verified tooltips, the 252 grey unreachable supermarket cells and real
+  zeros, one visible H3 layer, score gradient, exclusions and 22 candidate groups.
+  Saved-score samples agree exactly; no page JavaScript exceptions. Inspected
+  screenshots and moved the boundary outline above cell fills. Final checks passed;
+  compact audits are in `outputs/maps/map_summary.json` and `browser_qa.json`.
+- Internet is still required for CDN assets/Esri tiles; these are local standalone
+  HTML files, not fully offline bundles. Large HTML stays Git-ignored and is
+  reproducible from the saved inputs. No new mapping dependencies were needed.
+  Recorded the previously approved Matplotlib/ipykernel/nbclient versions as an
+  optional EDA extra, matching the installed, successfully checked environment.
+- Completed changes committed locally. Required `git push` failed again with
+  `could not read Username for https://github.com`; HTTPS credentials are absent.
+  No successful push or remote overwrite is claimed.
