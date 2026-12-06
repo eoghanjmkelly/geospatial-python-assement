@@ -449,3 +449,33 @@
   results are saved in `outputs/data_preparation_qa/proximity_summary.csv`.
 - Source stages and proximity are committed locally. Required HTTPS pushes still
   fail because command-line Git has no credentials; no successful push is claimed.
+
+## 2026-12-06 - Final preparation, stage 3: TS007A ages
+
+- The ONS API used for TS001 returned 404 for TS007A; a Nomis mnemonic API lookup
+  did not return a dataset definition. Used the official Nomis bulk download
+  instead: a straightforward 5.7 MB archive, retained locally with SHA-256 and URL.
+  Selected the OA member (188,880 national rows), retaining all 488 matching OAs.
+  Year/geography, duplicate/missing identifiers and numeric nonnegative whole counts passed.
+- Preserved all 18 original five-year bands (0–4 to 80–84, plus 85+) and their
+  published total. The age-band sum equals the TS007A total for every selected OA.
+  TS001 totals differ in 392 OAs, with signed differences −8 to +7; five exceed
+  the initial 5-person/2% review threshold. Reviewed those IDs and the matching
+  source year. Both tables are published independently with disclosure control;
+  the difference is consistent with that documented limitation, not proof of a
+  specific per-OA mechanism. Reported all differences without altering either table.
+  Removed the unjustified requirement that independent tables satisfy that hard
+  equality tolerance; retained the audit/review flags and within-table checks.
+- Reused existing OA/H3 fractions with full OA denominators. Saved 48 age variables
+  for all 4,605 cells: estimated total, every original band count/percentage, six
+  mutually exclusive requested summaries (including 20–34) and coverage. The 15–19
+  original band and summary share one field. Percentages divide estimated counts
+  by the TS007A estimated total, not TS001 or averaged OA percentages.
+- **QA:** No missing real-data totals or percentages; nonnegative estimates and
+  0–100% checks passed. Temporary fixtures independently checked counts-first ratios,
+  mutually exclusive summaries, zero-population null percentages and incomplete-
+  coverage null estimates. Checked geographic files/read-backs passed and were
+  copied into the existing inspection workflow.
+- These are 21 March 2021 area-weighted contextual estimates, with uniform density
+  assumed inside each OA. They are not observed H3 or UPRN ages and are not a
+  housing-need or suitability measure. No demographic proximity was introduced.

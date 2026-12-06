@@ -62,3 +62,5 @@ Thumbs.db
 # Retain new OSM XML snapshots locally; scripts and provenance reproduce them.
 /sources/openstreetmap/*/raw/*.osm
 /sources/openstreetmap/amenities/collected.geojson
+/sources/ons/age_demographics/raw/*.zip
+/sources/ons/age_demographics/*_checked.gpkg

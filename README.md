@@ -189,6 +189,7 @@ legal/physical site access. Source: © [OpenStreetMap contributors](https://www.
 | `openstreetmap/roads` | Complete: length/distance measures for all 4,605 cells |
 | `ons/output_areas` | Complete: 488 checked OAs and 8,017 OA/H3 overlap records |
 | `ons/census_statistics` | Complete: area-weighted 2021 estimates for all 4,605 cells |
+| `ons/age_demographics` | Complete: all 18 TS007A age bands, totals and six summary groups |
 | `openstreetmap/railway_stations` | Complete: 14 passenger stations, including five in the study area |
 | `openstreetmap/amenities` | Complete: 1,468 facilities across the collection context |
 | `ordnance_survey/open_uprn` | Pending: manual CSV input; scripts not yet validated on real data |
@@ -275,6 +276,30 @@ rule (243 for convenience stores; 220 for parks). Keep those nulls. Diagnostics,
 including component membership, unreachable origins and valid/null/min/median/max
 step summaries, are in `outputs/data_preparation_qa/`. UPRN proximity still requires
 its missing source counts.
+
+## Census age demographics
+
+Run the three scripts in `sources/ons/age_demographics/` in numerical order.
+They use the official [Nomis TS007A bulk CSV](https://www.nomisweb.co.uk/sources/census_2021_bulk)
+because that table was not exposed by the ONS API used for TS001. The 5.7 MB
+original archive is retained locally; provenance includes its URL and hash.
+All 488 required Census 2021 OAs are matched, with every five-year band from
+0–4 through 80–84 and the open-ended 85+ band, plus the published total.
+
+The existing full-OA overlap fractions estimate counts inside each full H3 cell.
+`age_*_estimate` fields retain fractional counts; `age_*_pct` divides each count by
+`age_total_population_estimate`, rather than averaging OA percentages. Summary
+groups are 0–14, 15–19, 20–34, 35–49, 50–64 and 65+, with no overlapping age bands.
+Zero estimated population leaves percentages null. All original five-year bands
+are retained; the 15–19 summary uses the same field as that original age band.
+
+TS007A bands reconcile exactly with their own totals. Differences from the
+separately published TS001 totals range from −8 to +7 people per OA, recorded in
+`population_reconciliation.csv`; five OAs trigger the documented review threshold.
+IDs/year match and original values are retained. Disclosure control can produce
+cross-table differences, so the two totals are not forced equal. These uniform-area
+estimates are contextual 2021 indicators, not observed H3/UPRN demographics or
+evidence that young-adult concentration implies housing need.
 
 ## Licence and interpretation
 

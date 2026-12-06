@@ -5,7 +5,7 @@
 - [x] Diagnose missing station/amenity outputs from the latest local files.
 - [x] Complete OSM collection, geometry/facility QA, H3 counts and inspection-map layers.
 - [x] Rerun and audit ordinary and road-based proximity, retaining genuine nulls.
-- [ ] Collect and validate TS007A age bands and allocate counts/percentages to H3.
+- [x] Collect and validate TS007A age bands and allocate counts/percentages to H3.
 - [ ] Left-join available inputs into `model/outputs/h3_modelling_dataset.csv`; record integrity and missingness.
 - [ ] Update concise documentation, inspect, commit each stage and attempt required pushes.
 

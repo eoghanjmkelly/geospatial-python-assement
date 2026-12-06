@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added official TS007A age counts, reconciliation audits and area-weighted H3
+  age estimates/percentages, including the six requested summary age groups.
 - Populated station/amenity H3 accessibility, added unrestricted comparison steps,
   collection-edge flags and disconnected-component/unreachable-origin audits.
 - Completed the missing amenity and passenger-station sources, with real footprints,

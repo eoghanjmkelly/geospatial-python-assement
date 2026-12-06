@@ -1,0 +1,19 @@
+field,source_label,lower_age,upper_age
+age_0_4,Age: Aged 4 years and under,0,4.0
+age_5_9,Age: Aged 5 to 9 years,5,9.0
+age_10_14,Age: Aged 10 to 14 years,10,14.0
+age_15_19,Age: Aged 15 to 19 years,15,19.0
+age_20_24,Age: Aged 20 to 24 years,20,24.0
+age_25_29,Age: Aged 25 to 29 years,25,29.0
+age_30_34,Age: Aged 30 to 34 years,30,34.0
+age_35_39,Age: Aged 35 to 39 years,35,39.0
+age_40_44,Age: Aged 40 to 44 years,40,44.0
+age_45_49,Age: Aged 45 to 49 years,45,49.0
+age_50_54,Age: Aged 50 to 54 years,50,54.0
+age_55_59,Age: Aged 55 to 59 years,55,59.0
+age_60_64,Age: Aged 60 to 64 years,60,64.0
+age_65_69,Age: Aged 65 to 69 years,65,69.0
+age_70_74,Age: Aged 70 to 74 years,70,74.0
+age_75_79,Age: Aged 75 to 79 years,75,79.0
+age_80_84,Age: Aged 80 to 84 years,80,84.0
+age_85_plus,Age: Aged 85 years and over,85,

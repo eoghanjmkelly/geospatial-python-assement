@@ -1,0 +1,15 @@
+{
+  "processed_utc": "2026-12-06T17:53:48.697806+00:00",
+  "dataset": "TS007A",
+  "dataset_page": "https://www.nomisweb.co.uk/datasets/c2021ts007a",
+  "download_page": "https://www.nomisweb.co.uk/sources/census_2021_bulk",
+  "source_url": "https://www.nomisweb.co.uk/output/census/2021/census2021-ts007a.zip",
+  "archive_sha256": "041e57fa6d3243fd622772767bba08ea64dece3d57de909f1fbcf675f888cad7",
+  "member": "census2021-ts007a-oa.csv",
+  "national_oa_rows": 188880,
+  "selected_oa_rows": 488,
+  "reference_date": "2021-03-21",
+  "geography": "Census 2021 Output Areas",
+  "licence": "Open Government Licence v3.0; Office for National Statistics, via Nomis",
+  "limitation": "Published aggregate counts with disclosure control; no individual or UPRN age observations."
+}
