@@ -156,7 +156,7 @@ for source, variables in destination_sources:
 
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
 assert result.drop(columns="h3_id").stack().ge(0).all()
-output = Path("outputs/road_network_proximity.csv")
+output = Path("proximity_calculations/road_network_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()

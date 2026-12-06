@@ -88,7 +88,7 @@ for name, relative_folder, coverage_field, checked_filename in constraints:
           f"{result[column].isna().sum():,} null/unreachable; maximum {result[column].max()} steps.")
 
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
-output = Path("outputs/spatial_proximity.csv")
+output = Path("proximity_calculations/spatial_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()

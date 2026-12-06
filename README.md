@@ -216,7 +216,7 @@ python proximity_calculations/02_uprn_proximity.py
 python proximity_calculations/03_road_network_proximity.py
 ```
 
-Each script writes its own CSV under `outputs/`, retaining all **4,605 original
+Each script writes its own CSV beside the scripts in `proximity_calculations/`, retaining all **4,605 original
 resolution-9 H3 IDs in their original order**. All new measures end in `_steps`.
 Zero means presence/destination reached; a blank means unavailable data or no
 reachable known destination. Original coverage/count variables remain unchanged.

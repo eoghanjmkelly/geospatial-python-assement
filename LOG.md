@@ -377,3 +377,9 @@
   rejection of duplicate/missing IDs and negative counts, initial+road+final cost,
   destination zero, weighted exits, tied entrances and disconnected adjacent roads.
   Fixtures were removed and did not replace repository inputs or real outputs.
+
+## 2026-12-06 - Proximity output location
+
+- Moved the three proximity CSVs into `proximity_calculations/` beside their scripts.
+  Updated script destinations and README. Verified byte-for-byte preservation of
+  the CSVs and valid Python syntax; no analytical calculations were rerun.

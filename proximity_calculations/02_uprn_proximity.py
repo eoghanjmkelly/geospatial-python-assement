@@ -53,7 +53,7 @@ if counts is not None:
     comparable = result.nearest_uprn_steps.notna() & result[f"uprn_over_{DEVELOPMENT_THRESHOLD}_steps"].notna()
     assert (result.loc[comparable, f"uprn_over_{DEVELOPMENT_THRESHOLD}_steps"] >= result.loc[comparable, "nearest_uprn_steps"]).all()
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
-output = Path("outputs/uprn_proximity.csv")
+output = Path("proximity_calculations/uprn_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()
