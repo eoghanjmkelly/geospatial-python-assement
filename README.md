@@ -254,11 +254,14 @@ There are no new dependencies, scores, statistical proximity variables or saved 
   stations/amenities to their nearest roads, then expand the lowest total cost
   first using multi-source Dijkstra search. Every road edge costs one step;
   initial access and final exit steps are included. A destination in the starting
-  cell is zero. The five destination columns (`railway_station_road_steps`,
-  `school_road_steps`, `doctors_road_steps`, `hospital_road_steps`,
-  `supermarket_road_steps`) are currently null because these source counts are
-  missing. Geometry-free reruns can use road coverage with a labelled, weaker
-  occupied-cell adjacency fallback.
+  cell is zero. Stations, schools, doctors, hospitals, combined healthcare,
+  pharmacies, supermarkets, convenience stores and parks each have ordinary
+  `*_steps` and approximate `*_road_steps` fields. Seeds use whole-geometry presence
+  from the context table, including external facilities. `collection_edge_steps`
+  measures steps to the edge of that context. `*_ordinary_boundary_limited` and
+  `*_road_boundary_limited` flag values that uncollected exterior data could shorten;
+  these are uncertainty flags, not corrections. Geometry-free reruns can use road
+  coverage with a labelled, weaker occupied-cell adjacency fallback.
 
 These measure proximity to **known mapped features**, not necessarily the nearest
 feature outside the collected extent. Whole cells can contain disconnected or
@@ -266,8 +269,12 @@ grade-separated roads; one-way restrictions, junctions, entrances and travel tim
 are not modelled. Null road results mean no path under the nearest-road attachment
 rule within the available graph, not proof of real-world isolation. Temporary-fixture
 checks cover external seeds, the strict threshold, both off-road legs, tied
-entrances and disconnected adjacent roads. Real station/UPRN results still require
-their missing source inputs.
+entrances and disconnected adjacent roads. The road graph has 96 components;
+252 origins lack routes to most destinations under the nearest-road attachment
+rule (243 for convenience stores; 220 for parks). Keep those nulls. Diagnostics,
+including component membership, unreachable origins and valid/null/min/median/max
+step summaries, are in `outputs/data_preparation_qa/`. UPRN proximity still requires
+its missing source counts.
 
 ## Licence and interpretation
 

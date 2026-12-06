@@ -84,6 +84,43 @@ if road_csv.exists():
 assert all(other in neighbours[cell] and cell in road_graph[other]
            for cell, connected in road_graph.items() for other in connected)
 
+# Record disconnected regions; no artificial links are added to fill missing routes.
+component_ids = {}
+components = []
+for start in sorted(road_cells):
+    if start in component_ids:
+        continue
+    number = len(components)
+    members = {start}
+    component_ids[start] = number
+    queue = deque([start])
+    while queue:
+        cell = queue.popleft()
+        for other in road_graph[cell]:
+            if other not in component_ids:
+                component_ids[other] = number
+                members.add(other)
+                queue.append(other)
+    components.append({"component": number, "example_h3_id": start,
+                       "road_cells": len(members), "original_road_cells": len(members & original_ids)})
+qa_folder = Path("outputs/data_preparation_qa")
+qa_folder.mkdir(parents=True, exist_ok=True)
+pd.DataFrame(components).to_csv(qa_folder / "road_components.csv", index=False)
+pd.DataFrame({"h3_id": list(component_ids), "component": list(component_ids.values())}).to_csv(qa_folder / "road_component_cells.csv", index=False)
+print(f"Disconnected road regions: {len(components)}; isolated road cells: {sum(len(v) == 0 for v in road_graph.values())}.")
+
+# A boundary cell can contain uncollected exterior features. Zero here means the edge is reached.
+edge_cells = {cell for cell in context_ids if not set(h3.grid_disk(cell, 1)).issubset(context_ids)}
+edge_steps = dict.fromkeys(edge_cells, 0)
+queue = deque(edge_cells)
+while queue:
+    cell = queue.popleft()
+    for other in neighbours[cell]:
+        if other not in edge_steps:
+            edge_steps[other] = edge_steps[cell] + 1
+            queue.append(other)
+result["collection_edge_steps"] = result.h3_id.map(edge_steps).astype("Int64")
+
 # One multi-source BFS attaches each cell to ALL equally nearest road cells.
 # Keeping ties avoids an arbitrary choice of a disconnected road component.
 access_steps = dict.fromkeys(road_cells, 0)
@@ -107,9 +144,15 @@ print(f"Road graph: {len(context_ids):,} context cells ({len(outside_ids):,} out
 destination_sources = [
     (Path("sources/openstreetmap/railway_stations/h3_features.csv"), [("railway_station", "station_osm_object_count")]),
     (Path("sources/openstreetmap/amenities/h3_features.csv"),
-     [(category, f"{category}_osm_object_count") for category in ("school", "doctors", "hospital", "supermarket")]),
+     [(category, f"{category}_osm_object_count") for category in
+      ("school", "doctors", "hospital", "healthcare", "pharmacy", "supermarket", "convenience", "park")]),
 ]
+available_road_columns = []
 for source, variables in destination_sources:
+    # This complete context table includes nearby stations/facilities outside the original cells.
+    context_source = source.with_name("h3_context_features.csv")
+    if context_source.exists():
+        source = context_source
     counts = pd.read_csv(source, dtype={"h3_id": str}) if source.exists() else None
     if counts is not None:
         assert counts.h3_id.notna().all() and counts.h3_id.is_unique
@@ -117,14 +160,39 @@ for source, variables in destination_sources:
         assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in counts.h3_id)
     for name, count_field in variables:
         column = f"{name}_road_steps"
+        ordinary_column = f"{name}_steps"
         result[column] = pd.Series(pd.NA, index=result.index, dtype="Int64")
+        result[ordinary_column] = pd.Series(pd.NA, index=result.index, dtype="Int64")
+        result[f"{name}_ordinary_boundary_limited"] = pd.Series(pd.NA, index=result.index, dtype="boolean")
+        result[f"{name}_road_boundary_limited"] = pd.Series(pd.NA, index=result.index, dtype="boolean")
         if counts is None or count_field not in counts:
             print(f"{column}: destination data unavailable; {len(grid):,} nulls.")
             continue
         assert counts[count_field].notna().all() and counts[count_field].ge(0).all()
         assert counts[count_field].mod(1).eq(0).all()
-        destinations = set(counts.loc[counts[count_field].gt(0), "h3_id"])
+        presence_field = f"{name}_present"
+        if presence_field in counts:
+            assert counts[presence_field].notna().all() and counts[presence_field].isin([True, False]).all()
+            destinations = set(counts.loc[counts[presence_field], "h3_id"])
+        else:
+            destinations = set(counts.loc[counts[count_field].gt(0), "h3_id"])
         assert destinations.issubset(context_ids), "Destination cells extend beyond the collected road context."
+        if destinations:
+            available_road_columns.append(column)
+
+        # Ordinary unrestricted H3 distance is a useful comparison with the road approximation.
+        ordinary_steps = dict.fromkeys(destinations, 0)
+        queue = deque(sorted(destinations))
+        remaining = original_ids - destinations
+        while queue and remaining:
+            cell = queue.popleft()
+            for other in h3.grid_disk(cell, 1):
+                if other not in ordinary_steps:
+                    ordinary_steps[other] = ordinary_steps[cell] + 1
+                    queue.append(other)
+                    remaining.discard(other)
+        result[ordinary_column] = result.h3_id.map(ordinary_steps).astype("Int64")
+        assert set(result.loc[result[ordinary_column].eq(0), "h3_id"]) == destinations & original_ids
 
         # Attach destinations to their nearest roads, retaining the FINAL off-road step cost.
         route_steps = {}
@@ -152,10 +220,27 @@ for source, variables in destination_sources:
                     distances[cell] = access_steps[cell] + min(reachable)  # Include the INITIAL access leg.
         result[column] = result.h3_id.map(distances).astype("Int64")
         assert set(result.loc[result[column].eq(0), "h3_id"]) == destinations & original_ids
+        comparable = result[column].notna()
+        assert (result.loc[comparable, column] >= result.loc[comparable, ordinary_column]).all()
+        result[f"{name}_ordinary_boundary_limited"] = (result[ordinary_column] > result.collection_edge_steps).astype("boolean")
+        result[f"{name}_road_boundary_limited"] = (result[column] > result.collection_edge_steps).astype("boolean")
         print(f"{column}: {len(destinations)} destination cells; {result[column].isna().sum()} null/unreachable cells.")
 
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
-assert result.drop(columns="h3_id").stack().ge(0).all()
+if available_road_columns:
+    unreachable = result.loc[result[available_road_columns].isna().any(axis=1), ["h3_id", "road_access_steps"]].copy()
+    unreachable["nearest_road_components"] = unreachable.h3_id.map(
+        lambda cell: ";".join(str(number) for number in sorted({component_ids[road] for road in entrances.get(cell, set())}))
+    )
+    for column in available_road_columns:
+        unreachable[column + "_unreachable"] = result.loc[unreachable.index, column].isna()
+    unreachable.to_csv(qa_folder / "unreachable_origins.csv", index=False)
+step_columns = [column for column in result if column.endswith("_steps")]
+assert result[step_columns].stack().ge(0).all()
+for column in step_columns:
+    values = result[column].dropna()
+    print(f"{column}: valid={len(values)}, null={result[column].isna().sum()}, "
+          f"min={values.min()}, median={values.median()}, max={values.max()}")
 output = Path("proximity_calculations/road_network_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 result.to_csv(output, index=False)

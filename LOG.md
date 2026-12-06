@@ -419,3 +419,33 @@
   reconcile with retained facilities. Source and map GeoPackages pass read-back QA.
 - Collection remains volunteered mapping, not confirmed capacity or an exhaustive
   register. Duplicate matching is conservative and cannot resolve every representation.
+
+## 2026-12-06 - Final preparation, stage 2: proximity rerun
+
+- Reran all three existing scripts. Spatial constraints remain unchanged, with every
+  original ID retained and all known-presence cells at zero. UPRN columns remain
+  null because counts are absent. No demographic proximity is calculated.
+- Road accessibility now uses the full station/amenity context tables and their
+  whole-geometry presence flags, not only representative-point counts inside the
+  original grid. Added ordinary unrestricted BFS distances for each destination
+  category as a comparison; initial and final road-access costs remain included.
+- All nine station/amenity ordinary proximity fields have 4,605 valid values.
+  Approximate road accessibility has 4,353 valid / 252 null values for stations,
+  schools, doctors, hospitals, healthcare, pharmacies and supermarkets; convenience
+  has 4,362 / 243 and parks 4,385 / 220. All have measured destinations: remaining
+  nulls are disconnected nearest-road attachments in this approximation, not missing
+  collections. No values were filled with zero to conceal these gaps.
+- The existing graph has 96 road components and 50 isolated road cells. Saved
+  component sizes, cell membership and affected original origins for diagnosis.
+  Closest-road attachment can prevent reaching a different component; omitted
+  trunk/motorway roads and collection bounds may also overstate isolation. These
+  are graph limitations, not a real-world routing or access assessment.
+- Added H3 steps to the collection-context edge and per-destination boolean flags
+  where outside data could shorten measured distances. Null routes retain null
+  flags rather than being labelled safe from edge effects.
+- **QA:** All original IDs/order preserved, zero ordinary proximity matches actual
+  point/footprint presence, no negative/fractional steps, and every measured road
+  distance is at least its ordinary H3 counterpart. Valid/null and min/median/max
+  results are saved in `outputs/data_preparation_qa/proximity_summary.csv`.
+- Source stages and proximity are committed locally. Required HTTPS pushes still
+  fail because command-line Git has no credentials; no successful push is claimed.
