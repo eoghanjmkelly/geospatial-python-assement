@@ -383,3 +383,39 @@
 - Moved the three proximity CSVs into `proximity_calculations/` beside their scripts.
   Updated script destinations and README. Verified byte-for-byte preservation of
   the CSVs and valid Python syntax; no analytical calculations were rerun.
+
+## 2026-12-06 - Final preparation, stage 1: OSM source diagnosis and repair
+
+- Initial diagnosis (`outputs/data_preparation_qa/initial_collection_diagnosis.csv`)
+  confirmed no successful station/amenity collection, checked files or H3 counts.
+  Existing destination columns were entirely null (4,605 rows); new categories had
+  no fields. The cause was missing source data, not a demonstrated routing failure.
+  UPRN counts remain absent; no new UPRN measurements are invented.
+- Added user-approved OSMnx 2.1.2 for standard node/way/relation geometry handling.
+  The first attempted 2.2.0 installation correctly refused Python 3.11; used the
+  compatible version without changing Python or other existing pinned packages.
+- Collected amenity OSM XML in one enclosing-area query derived from the dissolved
+  API boundary: 1,475 point/polygon/multipolygon features. Complete XML and collected
+  attributes are retained locally; checked files retain useful tags and full geometry.
+  OSMnx constructs real polygons rather than the old bounding-box centre substitutes.
+- Station XML requests returned HTTP 502. A genuine successful diagnostic JSON
+  response had already been retained, so reused that exact response (19 station/halt
+  nodes). Five tourism nodes were excluded by recorded tag rules. Retained 14 regular
+  passenger station nodes, including all five expected Rushcliffe names and nine
+  external context stations. This node-only fallback can miss area-only stations.
+- Geometry/null/empty/ID checks passed. Deduplication requires a shared specific
+  category, matching non-empty name/stable identifier, and geometry within 25 m in
+  EPSG:27700; prefers footprints over nodes. Seven removals (five school and two park
+  representations) are recorded in `duplicate_facilities.csv`, with merged category
+  flags. Unnamed features are retained. No uncertain identity is merged by location alone.
+- Retained 1,468 amenity facilities: 292 schools, 106 doctors, 15 hospitals,
+  51 clinics, 171 healthcare facilities in the combined non-additive union, 122
+  pharmacies, 111 supermarkets, 461 convenience stores and 311 parks. Broad healthcare
+  intentionally overlaps its subcategories; it is never added to them as a total.
+- Facility counts use one representative point of the study-area part (or collection
+  box part for external features). Whole-geometry boolean presence identifies all
+  touched cells without counting a large facility several times. Saved all 4,605
+  original H3 rows plus a separate 9,604-cell context table for each dataset; assignments
+  reconcile with retained facilities. Source and map GeoPackages pass read-back QA.
+- Collection remains volunteered mapping, not confirmed capacity or an exhaustive
+  register. Duplicate matching is conservative and cannot resolve every representation.

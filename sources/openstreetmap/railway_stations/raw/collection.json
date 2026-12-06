@@ -1,0 +1,13 @@
+{
+  "processed_utc": "2026-12-06T17:40:46.997104+00:00",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:json][timeout:30];node[\"railway\"~\"^(station|halt)$\"](52.787199,-1.278690,53.037830,-0.810444);out tags center;",
+  "source_file": "sources/openstreetmap/railway_stations/raw/response.json",
+  "returned_count": 19,
+  "complete_response": true,
+  "osm_timestamp": "2026-12-06T17:28:20Z",
+  "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "method": "Station/halt nodes only; actual node coordinates; full enclosing collection box retained.",
+  "limitation": "Area-only station representations can be missed. XML node/way/relation requests failed with HTTP 502."
+}

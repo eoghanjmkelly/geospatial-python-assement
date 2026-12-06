@@ -59,3 +59,6 @@ Thumbs.db
 /sources/openstreetmap/roads/collected.geojson
 /sources/openstreetmap/roads/*_checked.gpkg
 /sources/processed_layers/openstreetmap_roads.gpkg
+# Retain new OSM XML snapshots locally; scripts and provenance reproduce them.
+/sources/openstreetmap/*/raw/*.osm
+/sources/openstreetmap/amenities/collected.geojson

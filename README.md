@@ -24,14 +24,14 @@ classes, separate tests or processing configuration files.
 
 ## Setup and processing commands
 
-Use Python 3.11. GeoPandas, Shapely, Folium, `polygon-geohasher`, `h3` and `requests` are the
+Use Python 3.11. GeoPandas, Shapely, Folium, `polygon-geohasher`, `h3`, `requests` and OSMnx are the
 direct dependencies. Supporting libraries are installed automatically. The
 versions below were used for validation and are recorded in `pyproject.toml`.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install geopandas==1.2.1 shapely==2.2.0 folium==0.20.0 polygon-geohasher==0.0.2 h3==4.5.1 requests==2.34.2
+python -m pip install geopandas==1.2.1 shapely==2.2.0 folium==0.20.0 polygon-geohasher==0.0.2 h3==4.5.1 requests==2.34.2 osmnx==2.1.2
 python Study_Area/rushcliffe/rushcliffe_boundary_qa.py
 python Study_Area/rushcliffe_grid/01_generate_grids.py
 python Study_Area/rushcliffe_hex/01_create_rushcliffe_hex.py
@@ -189,18 +189,27 @@ legal/physical site access. Source: © [OpenStreetMap contributors](https://www.
 | `openstreetmap/roads` | Complete: length/distance measures for all 4,605 cells |
 | `ons/output_areas` | Complete: 488 checked OAs and 8,017 OA/H3 overlap records |
 | `ons/census_statistics` | Complete: area-weighted 2021 estimates for all 4,605 cells |
-| `openstreetmap/railway_stations` | Pending: main API gateway error; mirror database errors |
-| `openstreetmap/amenities` | Pending: API gateway error |
+| `openstreetmap/railway_stations` | Complete: 14 passenger stations, including five in the study area |
+| `openstreetmap/amenities` | Complete: 1,468 facilities across the collection context |
 | `ordnance_survey/open_uprn` | Pending: manual CSV input; scripts not yet validated on real data |
 
-Station and amenity scripts are prepared but have no successful source response,
-checked layer or H3 CSV. Rerun their collection scripts when the service is available,
-then validate QA/aggregation before using results. Station counts are mapped
-station/halt nodes, with explicit heritage/subway/industrial tags excluded. Amenity
-counts refer to OSM objects; non-node objects use API bounding-box centres, not
-entrances. These should not be treated as confirmed establishment counts or routes.
+Run the three existing scripts in each OSM dataset folder in numerical order.
+Collections reuse retained raw snapshots. Amenities use OSMnx to reconstruct real
+point/area geometry from OSM XML; stations use a successful retained station-node
+response after intermittent XML/API failures. Tourism stations are excluded and
+all five named Rushcliffe passenger stations pass plausibility checks. Area-only
+station representations can be missed by this fallback.
 
-The shared map contains ten checked layers. It initially shows the district and
+QA audits duplicate representations using a shared category, matching name/stable
+ID and geometry within 25 m, preferring footprints. Facility counts assign each
+facility once. Separate `*_present` booleans mark every cell touched by a footprint,
+so a campus or park can be present in several cells without multiplying its count.
+`h3_context_features.csv` retains external destinations across the collection box;
+`h3_features.csv` retains the original 4,605 IDs. The broad `healthcare` group is a
+non-additive union of doctors, hospitals and clinics. These remain mapped facilities,
+not a verified exhaustive register, service capacity or travel routes.
+
+The shared map includes the checked station and amenity layers. It initially shows the district and
 H3 grid; enable other layers individually. Flood display copies alone are clipped
 to the API bounds and simplified by 1 m, clearly labelled on the map. Full-detail
 checked data and all measurement outputs remain intact. The local HTML is about

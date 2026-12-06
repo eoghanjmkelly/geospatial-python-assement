@@ -1,0 +1,377 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-06T17:28:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 27410438,
+  "lat": 52.9521534,
+  "lon": -0.8554051,
+  "tags": {
+    "name": "Elton and Orston",
+    "naptan:AtcoCode": "9100ELTON",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/elo/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "ELO",
+    "source": "NPE",
+    "train": "yes",
+    "wikidata": "Q2585835",
+    "wikipedia": "en:Elton and Orston railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 32671928,
+  "lat": 52.8438171,
+  "lon": -1.1822374,
+  "tags": {
+    "name": "Rushcliffe Halt",
+    "operator": "Great Central Railway (Nottingham)",
+    "operator:wikidata": "Q5598945",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "usage": "tourism",
+    "wikidata": "Q7380777",
+    "wikipedia": "en:Rushcliffe Halt railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 324257221,
+  "lat": 52.8845732,
+  "lon": -1.1479442,
+  "tags": {
+    "name": "Ruddington Fields",
+    "operator": "Great Central Railway (Nottingham)",
+    "operator:wikidata": "Q5598945",
+    "public_transport": "station",
+    "railway": "station",
+    "train": "yes",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 324650068,
+  "lat": 52.9473037,
+  "lon": -1.1449555,
+  "tags": {
+    "addr:city": "Nottingham",
+    "addr:postcode": "NG2 3AQ",
+    "addr:street": "Carrington Street",
+    "alt_name": "Nottingham Midland",
+    "fhrs:id": "218710",
+    "name": "Nottingham",
+    "naptan:AtcoCode": "9100NTNG",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/not/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "NOT",
+    "source": "Local Knowledge",
+    "source:addr": "NCC Open Data planning",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q1988621",
+    "wikipedia": "en:Nottingham station"
+  }
+},
+{
+  "type": "node",
+  "id": 2136826434,
+  "lat": 52.8622750,
+  "lon": -1.2628830,
+  "tags": {
+    "addr:city": "Nottingham",
+    "addr:country": "GB",
+    "addr:postcode": "NG11 0EE",
+    "addr:suburb": "Ratcliffe on Soar",
+    "name": "East Midlands Parkway",
+    "naptan:AtcoCode": "9100EMPKWAY",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/emd/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "EMD",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q5328988",
+    "wikipedia": "en:East Midlands Parkway railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 3170037835,
+  "lat": 52.9515525,
+  "lon": -0.8984194,
+  "tags": {
+    "name": "Aslockton",
+    "naptan:AtcoCode": "9100ASLCKTN",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/alk/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "ALK",
+    "source": "NPE",
+    "train": "yes",
+    "wikidata": "Q2261645",
+    "wikipedia": "en:Aslockton railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 3170037836,
+  "lat": 52.9542194,
+  "lon": -0.9512851,
+  "tags": {
+    "name": "Bingham",
+    "naptan:AtcoCode": "9100BINGHAM",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/bin/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "BIN",
+    "train": "yes",
+    "wikidata": "Q4914224",
+    "wikipedia": "en:Bingham railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 4292892169,
+  "lat": 52.9207938,
+  "lon": -1.2075065,
+  "tags": {
+    "is_in:county": "Nottinghamshire",
+    "layer": "2",
+    "name": "Beeston",
+    "naptan:AtcoCode": "9100BESTON",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/bee/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "BEE",
+    "wheelchair": "yes",
+    "wikidata": "Q3299120",
+    "wikipedia": "en:Beeston railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6414872012,
+  "lat": 52.9614057,
+  "lon": -1.0793598,
+  "tags": {
+    "name": "Netherfield",
+    "naptan:AtcoCode": "9100NTHRFLD",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/net/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "postal_code": "NG4 2JB",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "NET",
+    "train": "yes",
+    "wikidata": "Q3308001",
+    "wikipedia": "en:Netherfield railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6415345175,
+  "lat": 53.0289716,
+  "lon": -0.9622591,
+  "tags": {
+    "name": "Thurgarton",
+    "naptan:AtcoCode": "9100THRGRTN",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/thu/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "THU",
+    "source": "NPE",
+    "wikidata": "Q2333610",
+    "wikipedia": "en:Thurgarton railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6415345177,
+  "lat": 53.0064332,
+  "lon": -0.9982248,
+  "tags": {
+    "name": "Lowdham",
+    "naptan:AtcoCode": "9100LOWDHAM",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/low/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "LOW",
+    "source": "NPE",
+    "wikidata": "Q6693095",
+    "wikipedia": "en:Lowdham railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6415345178,
+  "lat": 52.9650524,
+  "lon": -1.0787671,
+  "tags": {
+    "name": "Carlton",
+    "naptan:AtcoCode": "9100CRTN",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/cto/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "postal_code": "NG4 2FD",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "CTO",
+    "train": "yes",
+    "wikidata": "Q2051170",
+    "wikipedia": "en:Carlton railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6415345179,
+  "lat": 52.9832944,
+  "lon": -1.0412134,
+  "tags": {
+    "name": "Burton Joyce",
+    "naptan:AtcoCode": "9100BRTJYC",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/buj/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "BUJ",
+    "train": "yes",
+    "wikidata": "Q2608297",
+    "wikipedia": "en:Burton Joyce railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 6415345182,
+  "lat": 52.9064132,
+  "lon": -1.2311523,
+  "tags": {
+    "name": "Attenborough",
+    "naptan:AtcoCode": "9100ATNBRO",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/atb/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "ATB",
+    "wikidata": "Q2098552",
+    "wikipedia": "en:Attenborough railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 7026744678,
+  "lat": 52.9487898,
+  "lon": -1.0369716,
+  "tags": {
+    "alt_name": "Radcliffe-on-Trent",
+    "name": "Radcliffe",
+    "naptan:AtcoCode": "9100RADNOT",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/rdf/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "RDF",
+    "source": "NPE",
+    "wikidata": "Q1882427",
+    "wikipedia": "en:Radcliffe railway station"
+  }
+},
+{
+  "type": "node",
+  "id": 7172258460,
+  "lat": 52.9993437,
+  "lon": -1.1953957,
+  "tags": {
+    "name": "Bulwell",
+    "naptan:AtcoCode": "9100BULWELL",
+    "network": "National Rail",
+    "network:website": "https://www.nationalrail.co.uk/stations/blw/",
+    "network:wikidata": "Q26334",
+    "operator": "East Midlands Railway",
+    "public_transport": "station",
+    "railway": "station",
+    "ref:crs": "BLW",
+    "train": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q1828548",
+    "wikipedia": "en:Bulwell station"
+  }
+},
+{
+  "type": "node",
+  "id": 11019787189,
+  "lat": 52.8856030,
+  "lon": -1.1487445,
+  "tags": {
+    "name": "Little Ruddington",
+    "railway": "station",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 12797189685,
+  "lat": 52.8845973,
+  "lon": -1.1457230,
+  "tags": {
+    "name": "Park Gate",
+    "railway": "station",
+    "usage": "tourism"
+  }
+},
+{
+  "type": "node",
+  "id": 13025159842,
+  "lat": 52.9877899,
+  "lon": -0.9848226,
+  "tags": {
+    "public_transport": "station",
+    "railway": "station",
+    "usage": "tourism"
+  }
+}
+
+  ]
+}

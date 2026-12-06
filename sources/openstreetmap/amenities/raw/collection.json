@@ -1,0 +1,18 @@
+{
+  "processed_utc": "2026-12-06T17:34:20.495203+00:00",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "query": "[out:xml][timeout:90];(nwr[\"amenity\"~\"^(school|doctors|hospital|clinic|pharmacy)$\"](52.787199144475665,-1.278689252503702,53.03782921404351,-0.810444658975494);nwr[\"healthcare\"~\"^(hospital|clinic|doctor|centre)$\"](52.787199144475665,-1.278689252503702,53.03782921404351,-0.810444658975494);nwr[\"shop\"~\"^(supermarket|convenience)$\"](52.787199144475665,-1.278689252503702,53.03782921404351,-0.810444658975494);nwr[\"leisure\"=\"park\"](52.787199144475665,-1.278689252503702,53.03782921404351,-0.810444658975494););out body;>;out skel qt;",
+  "source_file": "sources/openstreetmap/amenities/raw/features.osm",
+  "osmnx_version": "2.1.2",
+  "returned_count": 1475,
+  "complete_response": true,
+  "geometry_types": {
+    "Polygon": 1079,
+    "Point": 384,
+    "MultiPolygon": 12
+  },
+  "collection_extent": "Envelope of the full dissolved H3 API boundary, including external context",
+  "licence": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "\u00a9 OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+  "method": "Original XML retained; OSMnx converts node/way/relation geometry; no per-hexagon requests."
+}

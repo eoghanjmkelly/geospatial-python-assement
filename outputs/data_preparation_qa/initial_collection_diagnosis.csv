@@ -1,0 +1,9 @@
+category,successful_collection,raw_features,checked_file_present,h3_counts_present,proximity_field_exists,valid_proximity,null_proximity
+school,False,0,False,False,True,0,4605
+doctors,False,0,False,False,True,0,4605
+hospital,False,0,False,False,True,0,4605
+pharmacy,False,0,False,False,False,0,4605
+supermarket,False,0,False,False,True,0,4605
+convenience,False,0,False,False,False,0,4605
+park,False,0,False,False,False,0,4605
+railway_station,False,0,False,False,True,0,4605

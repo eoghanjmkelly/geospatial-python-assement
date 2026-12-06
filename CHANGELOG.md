@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Completed the missing amenity and passenger-station sources, with real footprints,
+  audited facility deduplication, external context, unique counts and cell presence.
 - Added three independent H3 proximity scripts and CSV outputs, retaining the
   original grid and source measurements. Included external context, simple graph
   checks and explicit null outputs for unavailable UPRN and destination inputs.

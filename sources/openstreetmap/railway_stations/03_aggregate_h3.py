@@ -1,36 +1,65 @@
-"""Count mapped railway station nodes and measure straight-line cell-centre distances."""
+"""Count facilities once, and separately mark every H3 cell touched by their real geometry."""
 
 from pathlib import Path
 
 import geopandas as gpd
+import h3
 import pandas as pd
+from shapely.geometry import Polygon
 
 
 folder = Path("sources/openstreetmap/railway_stations")
-points = gpd.read_file(folder / "railway_stations_checked.gpkg").to_crs(27700)
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
+facilities = gpd.read_file(folder / "railway_stations_checked.gpkg").to_crs(27700)
+grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
 boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
-assert points.osm_id.is_unique and grid.h3_id.is_unique
-assert points.is_valid.all() and grid.is_valid.all()
-joined = gpd.sjoin(points[["osm_id", "geometry"]], grid[["h3_id", "geometry"]], how="left", predicate="intersects")
-assert joined.h3_id.notna().all()
-ties = joined.loc[joined.osm_id.duplicated(keep=False), ["osm_id", "h3_id"]]
-ties.to_csv(folder / "boundary_assignments.csv", index=False)
-# Resolve a point exactly on a shared edge once, with a reproducible native-ID tie break.
-lookup = joined.sort_values("h3_id").drop_duplicates("osm_id")[["osm_id", "h3_id"]]
+bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson").to_crs(4326)
+assert facilities.osm_id.is_unique and grid.h3_id.notna().all() and grid.h3_id.is_unique
+assert facilities.is_valid.all() and grid.is_valid.all()
+categories = ["railway_station"]
+context_ids = set(h3.h3shape_to_cells_experimental(h3.geo_to_h3shape(bbox.geometry.iloc[0]), res=9, contain="overlap"))
+original_ids = set(grid.h3_id)
+assert original_ids.issubset(context_ids)
+extra_ids = sorted(context_ids - original_ids)
+extra = gpd.GeoDataFrame({"h3_id": extra_ids}, geometry=[
+    Polygon([(longitude, latitude) for latitude, longitude in h3.cell_to_boundary(cell)]) for cell in extra_ids
+], crs=4326)
+context = pd.concat([grid[["h3_id", "geometry"]].to_crs(4326), extra], ignore_index=True).to_crs(27700)
+
+# One representative point per facility prevents duplicate counts across several hexagons.
+# Prefer its study-area part, otherwise its collection-box part; original footprints stay intact.
+inside = facilities.intersects_study_area
+anchor_shapes = facilities.geometry.copy()
+anchor_shapes.loc[inside] = facilities.loc[inside].geometry.intersection(boundary.geometry.iloc[0])
+anchor_shapes.loc[~inside] = facilities.loc[~inside].geometry.intersection(bbox.to_crs(27700).geometry.iloc[0])
+assert not anchor_shapes.is_empty.any()
+anchors = anchor_shapes.representative_point().to_crs(4326)
+lookup = facilities[["osm_id"] + ["is_" + category for category in categories]].copy()
+lookup["h3_id"] = [h3.latlng_to_cell(latitude, longitude, 9) for latitude, longitude in zip(anchors.y, anchors.x)]
+assert set(lookup.h3_id).issubset(context_ids)
 lookup.to_csv(folder / "point_h3_lookup.csv", index=False)
-features = grid[["h3_id"]].copy()
-features["station_osm_object_count"] = features.h3_id.map(lookup.groupby("h3_id").size()).fillna(0).astype(int)
-centres = gpd.GeoDataFrame(grid[["h3_id"]], geometry=grid.geometry.centroid, crs=27700)
-nearest = gpd.sjoin_nearest(centres, points[["geometry"]], how="left", distance_col="distance_m")
-features["distance_to_station_m"] = features.h3_id.map(nearest.groupby("h3_id").distance_m.min())
-features["station_distance_edge_limited"] = features.distance_to_station_m > centres.distance(boundary.geometry.iloc[0].boundary)
-assert features.station_osm_object_count.sum() == len(points)
-assert features.distance_to_station_m.ge(0).all() and not features.isna().any().any()
-features.to_csv(folder / "h3_features.csv", index=False)
-saved = pd.read_csv(folder / "h3_features.csv")
-assert saved.h3_id.tolist() == grid.h3_id.tolist() and not saved.isna().any().any()
-print(f"Saved {len(saved):,} H3 rows and {len(lookup)} station assignments; {len(ties)} boundary-tie rows.")
-print(f"Station distances {saved.distance_to_station_m.min():.2f}–{saved.distance_to_station_m.max():.2f} m; "
-      f"{saved.station_distance_edge_limited.sum()} cells potentially limited by collection edges.")
-print("Distances are from full-cell centres to mapped station nodes inside the collection area, not walking routes.")
+
+# Presence uses the whole point/polygon geometry: a park or campus can occupy several cells.
+# Presence is a boolean, never a duplicated facility count.
+hits = gpd.sjoin(context, facilities[["geometry"]], predicate="intersects")
+features = context[["h3_id"]].copy()
+summary = pd.read_csv(folder / "feature_summary.csv").set_index("category")
+for category in categories:
+    mask = lookup["is_" + category]
+    counts = lookup.loc[mask].groupby("h3_id").size()
+    count_field = "station_osm_object_count" if category == "railway_station" else category + "_osm_object_count"
+    features[count_field] = features.h3_id.map(counts).fillna(0).astype(int)
+    matching_ids = set(facilities.index[facilities["is_" + category]])
+    presence = set(hits.loc[hits.index_right.isin(matching_ids), "h3_id"])
+    features[category + "_present"] = features.h3_id.isin(presence)
+    assert features[count_field].sum() == int(mask.sum())
+    assert features.loc[features[count_field].gt(0), category + "_present"].all()
+    summary.loc[category, "assigned_original"] = int(lookup.loc[mask, "h3_id"].isin(original_ids).sum())
+    summary.loc[category, "assigned_context"] = int(mask.sum())
+    summary.loc[category, "original_presence_cells"] = len(presence & original_ids)
+features.to_csv(folder / "h3_context_features.csv", index=False)
+original = features.set_index("h3_id").loc[grid.h3_id].reset_index()
+assert original.h3_id.tolist() == grid.h3_id.tolist() and not original.isna().any().any()
+original.to_csv(folder / "h3_features.csv", index=False)
+summary.reset_index().to_csv(folder / "feature_summary.csv", index=False)
+print(summary.to_string())
+print(f"Saved {len(original):,} original H3 rows and {len(features):,} context rows; {len(lookup)} unique facility assignments.")

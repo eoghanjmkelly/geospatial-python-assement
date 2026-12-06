@@ -1,0 +1,8 @@
+removed_osm_id,retained_osm_id,reason
+way/295579041,relation/10980104,"same name/identifier, shared category and geometry within 25 m"
+way/295153760,relation/10980104,"same name/identifier, shared category and geometry within 25 m"
+way/295153759,relation/10980104,"same name/identifier, shared category and geometry within 25 m"
+way/1122611271,way/1122611268,"same name/identifier, shared category and geometry within 25 m"
+way/1122615091,way/1122611268,"same name/identifier, shared category and geometry within 25 m"
+way/34323853,way/30804573,"same name/identifier, shared category and geometry within 25 m"
+way/58926462,way/46578540,"same name/identifier, shared category and geometry within 25 m"
