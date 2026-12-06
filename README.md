@@ -147,6 +147,28 @@ five retained records labelled `some`) are listed in `source_quality.csv`; cover
 is not independently confirmed against every local authority's current records.
 Source: [Planning Data conservation areas](https://www.planning.data.gov.uk/dataset/conservation-area).
 
+ONS runs in this order: the three `sources/ons/output_areas/` scripts, then the
+three `sources/ons/census_statistics/` scripts. The boundary collector uses the
+[current ONS full-resolution BFC service](https://www.arcgis.com/home/item.html?id=2a9066801de24e919fa4071792d2f8cc)
+because the older service required a token. The current portal is Alpha; this is
+recorded in provenance. QA verifies complete full-cell OA coverage before estimation.
+The geography workflow saves `h3_oa_intersections.csv` and its own `h3_features.csv`.
+
+The Census workflow queries official [ONS Census 2021 observations](https://developer.ons.gov.uk/censusobservations/)
+for TS001 usual residents and TS003 household composition. It allocates counts in
+proportion to each full Output Area's overlap with each H3 cell. Its CSV contains
+`population_estimate`, `households_estimate`, `population_density_per_km2` and
+`census_area_coverage_pct`. The method assumes uniform density within an OA, which
+is often unrealistic in rural areas. These are fractional estimates for 21 March
+2021, with statistical disclosure control, rather than observed cell or UPRN counts.
+Border OAs contribute only their overlapping share; incomplete coverage leaves
+estimates missing. No UPRN weighting is applied.
+
+For OS Open UPRN, follow the [manual download instructions](sources/ordnance_survey/open_uprn/README.md).
+The required national CSV is not present, so no UPRN lookup or counts exist yet.
+OS Open Roads was [investigated but not collected](sources/ordnance_survey/open_roads/README.md)
+to avoid duplicating the current road measurements.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)

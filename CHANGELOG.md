@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added verified 2021 Output Area/H3 overlap fractions and Census population,
+  household and density estimates with explicit area-allocation limitations.
 - Added conservation-area collection, source-quality records and unique H3 area coverage.
 - Added validated Flood Zone 3 H3 coverage, with source topology and exclusion audits.
 - Added current Flood Zone 2 collection, audited geometry corrections and verified

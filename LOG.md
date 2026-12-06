@@ -227,3 +227,37 @@
 - **Publishing:** The authenticated GitHub plugin rejected repository writes with
   HTTP 403 `Resource not accessible by integration`. Command-line HTTPS Git also
   lacks credentials. Local commits are retained; publishing requires GitHub write access.
+
+## 2026-12-06 - ONS Output Areas and Census 2021
+
+- The older ONS BFC V8 item/service returned permission/token errors. Used the
+  current ONSGeography-owned public `2021_OA_Boundary` service, layer 0 (full-resolution
+  BFC). Its portal is Alpha and metadata recommends the older portal until March
+  2027; this limitation and the actual replacement item/service are retained in provenance.
+- Collected all 2,335 bounding-box matches in three pages, checked against the
+  service's count query and unique object IDs. Retained 488 full Output Areas;
+  1,847 false positives are recorded. No missing/empty/invalid geometry, duplicate
+  codes or missing area attributes. Calculated areas agree with source attributes
+  within 1 m². The OA union covers the full H3 extent with no measured gap and
+  negligible numerical overlap. GeoPackage promotes Polygon rows to MultiPolygon;
+  QA verifies topological equality and unchanged attributes rather than wrapper type.
+- Saved 8,017 OA/H3 intersections with full-OA area denominators and overlap
+  fractions. Every one of the 4,605 full H3 cells has 100% OA coverage to six decimals;
+  summed overlap area reconciles with grid area within 1 m².
+- Queried official ONS Census 2021 API TS001 (usual residents by residence type)
+  and TS003 (household composition), edition 2021/version 1, for all 488 OAs in
+  batches of 50. All 20 responses are retained; no blocked/suppressed areas or
+  incomplete batches. QA checked 976 TS001 and 7,320 TS003 category observations,
+  unique area/category combinations and non-negative, non-missing values. TS003's
+  `-8` does-not-apply category totals zero and is excluded from household totals.
+- **Aggregation:** Simple area-weighted allocation assumes uniform population and
+  households inside each OA, retaining fractional estimates. All 4,605 H3 rows
+  have estimates: total allocated population 127,522.98 and households 53,633.12.
+  Border OAs contribute only their overlapping share. Population density uses full
+  cell area in km². Checked statistical GeoPackages passed read-back after matching
+  column order; no geometries or source values were changed.
+- **Limitations:** Figures refer to 21 March 2021 and include statistical disclosure
+  control. Uniform density is especially weak for rural OAs; estimates are not
+  observed H3 or UPRN counts and are not current population. No UPRN weighting is
+  used because the OS input has not been supplied. Large OA geometry stays local;
+  scripts, source metadata, lookups, source statistics and H3 CSVs are versioned.
