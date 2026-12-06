@@ -1,4 +1,8 @@
-"""Dissolve the existing full H3 cells into one reusable API search boundary."""
+"""Dissolve the existing full H3 cells into one reusable API search boundary.
+
+Inputs: unchanged saved resolution-9 H3 GeoPackage.
+Outputs: reusable EPSG:4326 search geometry in 01_study_area/outputs/.
+"""
 
 from pathlib import Path
 
@@ -6,7 +10,9 @@ import geopandas as gpd
 
 
 # Use the saved cells, including the parts outside the administrative boundary.
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 2. Validate the original IDs and inputs before calculating measures.
 assert grid.crs is not None
 assert len(grid) > 0 and grid["h3_id"].notna().all() and grid["h3_id"].is_unique
 assert not grid.geometry.isna().any() and not grid.geometry.is_empty.any()
@@ -23,7 +29,8 @@ api_boundary = gpd.GeoDataFrame(
     geometry=[full_extent], crs="EPSG:4326",
 )
 
-output = Path("Study_Area/rushcliffe_hex/api_call_boundary.geojson")
+output = Path("01_study_area/outputs/api_call_boundary.geojson")
+# 3. Save results and retain the existing read-back/consistency checks.
 api_boundary.to_file(output, driver="GeoJSON", index=False)
 saved = gpd.read_file(output)
 assert saved.crs.to_epsg() == 4326 and len(saved) == 1

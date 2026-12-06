@@ -1,4 +1,9 @@
-"""Collect Flood Zone 3 from the current Environment Agency Flood Zones service."""
+"""Collect Flood Zone 3 from the current Environment Agency Flood Zones service.
+
+Inputs: shared study-area search geometry and the documented provider endpoint/snapshot.
+Outputs: retained source responses, collected features and provenance in this dataset
+folder.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -9,9 +14,10 @@ import geopandas as gpd
 import requests
 
 
-folder = Path("sources/environment_agency/flood_zone_3/raw")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/environment_agency/flood_zone_3/raw")
 assert not list(folder.glob("page_*.geojson")), "Retain/rename existing raw responses before recollecting."
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson")
 assert bbox.crs.to_epsg() == 4326 and len(bbox) == 1
 folder.mkdir(parents=True, exist_ok=True)
 catalogue_url = "https://environment.data.gov.uk/dataset/04532375-a198-476e-985e-0579a0a11b47"
@@ -24,6 +30,7 @@ parameters = {"f": "json", "bbox": ",".join(str(value) for value in bbox.total_b
               "limit": 1000, "filter-lang": "cql-text", "filter": "flood_zone = 'FZ3'"}
 pages = []
 identifiers = []
+# 2. Read or collect source records while preserving the retained snapshot.
 while url:
     response = requests.get(url, params=parameters, timeout=90)
     response.raise_for_status()
@@ -50,5 +57,6 @@ provenance = {
     "definition": "FZ3 in the current combined service; overlaps with FZ2 are checked separately.",
     "limitation": "Present-day rivers/sea hazard ignoring defences; not a property-level flood assessment.",
 }
+# 3. Save results and retain the existing read-back/consistency checks.
 (folder / "collection.json").write_text(json.dumps(provenance, indent=2) + "\n")
 print(f"Complete Flood Zone 3 response: {expected_count} original features retained.")

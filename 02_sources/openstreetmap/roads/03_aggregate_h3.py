@@ -1,4 +1,9 @@
-"""Measure mapped eligible road lengths and straight-line centre-to-road distances."""
+"""Measure mapped eligible road lengths and straight-line centre-to-road distances.
+
+Inputs: checked eligible road geometries and original full H3 cells.
+Outputs: within-cell road length and existing straight-line centre-to-road distance,
+both metres.
+"""
 
 from pathlib import Path
 
@@ -6,10 +11,12 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/openstreetmap/roads")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/openstreetmap/roads")
 roads = gpd.read_file(folder / "roads_checked.gpkg").to_crs(27700)
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(27700)
+# 2. Validate the original IDs and inputs before calculating measures.
 assert roads.osm_id.is_unique and grid.h3_id.is_unique
 assert roads.is_valid.all() and grid.is_valid.all()
 assert roads.geometry.length.gt(0).all()
@@ -29,6 +36,7 @@ assert features.road_length_m.ge(0).all() and features.distance_to_road_m.ge(0).
 assert not features.isna().any().any()
 expected_length = roads.geometry.union_all().intersection(grid.geometry.union_all()).length
 assert abs(features.road_length_m.sum() - expected_length) < 0.1
+# 3. Save results and retain the existing read-back/consistency checks.
 features.to_csv(folder / "h3_features.csv", index=False)
 saved = pd.read_csv(folder / "h3_features.csv")
 assert saved.h3_id.tolist() == grid.h3_id.tolist() and not saved.isna().any().any()

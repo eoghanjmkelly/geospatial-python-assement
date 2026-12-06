@@ -1,4 +1,9 @@
-"""Left-join measured/estimated H3 features into one checked dataset before EDA."""
+"""Left-join measured/estimated H3 features into one checked dataset before EDA.
+
+Inputs: original H3 IDs, source H3 CSVs and the three proximity outputs.
+Outputs: numeric combined data, dictionary and join/missingness audits in
+04_model/outputs/.
+"""
 
 from pathlib import Path
 
@@ -7,15 +12,17 @@ import h3
 import pandas as pd
 
 
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 2. Validate the original IDs and inputs before calculating measures.
 assert grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in grid.h3_id)
 original_ids = grid.h3_id.tolist()
 # Keep the saved full-cell area; geometry can be rejoined from the unchanged GeoPackage.
 combined = pd.DataFrame(grid[["h3_id", "cell_area_m2"]]).copy()
 sources = {"h3_id": "saved H3 grid", "cell_area_m2": "saved H3 grid"}
-files = sorted(Path("sources").rglob("h3_features.csv"))
-files += sorted(Path("proximity_calculations").glob("*proximity.csv"))
+files = sorted(Path("02_sources").rglob("h3_features.csv"))
+files += sorted(Path("03_proximity_calculations/outputs").glob("*proximity.csv"))
 assert files
 join_summary = []
 for path in files:
@@ -40,7 +47,7 @@ for path in files:
     join_summary.append({"dataset": str(path), "input_rows": len(data), "matched_ids": matched, "variables": len(columns)})
     print(f"Joined {path}: {matched:,}/{len(grid):,} IDs; {len(columns)} variables.")
 
-uprn_source = Path("sources/ordnance_survey/open_uprn/h3_features.csv")
+uprn_source = Path("02_sources/ordnance_survey/open_uprn/h3_features.csv")
 if not uprn_source.exists():
     assert "uprn_count" not in combined
     print("UPRN source counts unavailable: no count measurement invented; existing UPRN proximity nulls retained.")
@@ -56,9 +63,10 @@ for column in combined.columns.drop("h3_id"):
     if column.endswith(("_steps", "_count")):
         assert values.mod(1).eq(0).all(), f"Fractional steps/counts: {column}"
 
-output_folder = Path("model/outputs")
+output_folder = Path("04_model/outputs")
 output_folder.mkdir(parents=True, exist_ok=True)
 output = output_folder / "h3_modelling_dataset.csv"
+# 3. Save results and retain the existing read-back/consistency checks.
 combined.to_csv(output, index=False)
 saved = pd.read_csv(output, dtype={"h3_id": str})
 assert saved.h3_id.tolist() == original_ids and saved.h3_id.is_unique
@@ -138,7 +146,7 @@ for column in combined:
                                   "null_pct": 100 * (len(combined) - len(values)) / len(combined),
                                   "minimum": values.min(), "median": values.median(), "maximum": values.max(),
                                   "source": sources[column]})
-qa_folder = Path("outputs/data_preparation_qa")
+qa_folder = Path("03_proximity_calculations/outputs/qa")
 qa_folder.mkdir(parents=True, exist_ok=True)
 pd.DataFrame(proximity_summary).to_csv(qa_folder / "proximity_summary.csv", index=False)
 print(f"Saved {output}: {len(saved):,} rows, {len(saved.columns)} columns, {int(saved.isna().sum().sum()):,} null entries.")

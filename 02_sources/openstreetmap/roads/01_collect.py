@@ -1,4 +1,9 @@
-"""Collect roads from OpenStreetMap using one Overpass bounding-box query."""
+"""Collect roads from OpenStreetMap using one Overpass bounding-box query.
+
+Inputs: shared study-area search geometry and the documented provider endpoint/snapshot.
+Outputs: retained source responses, collected features and provenance in this dataset
+folder.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -9,11 +14,12 @@ import requests
 from shapely.geometry import LineString
 
 
-folder = Path("sources/openstreetmap/roads")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/openstreetmap/roads")
 raw_folder = folder / "raw"
 assert not (raw_folder / "response.json").exists(), "Retain/rename the existing raw response before recollecting."
 raw_folder.mkdir(parents=True, exist_ok=True)
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson")
 assert bbox.crs.to_epsg() == 4326 and len(bbox) == 1
 west, south, east, north = bbox.total_bounds
 # Overpass bbox order is south, west, north, east, unlike GeoPandas total_bounds.
@@ -28,6 +34,7 @@ payload = response.json()
 assert not payload.get("remark"), f"Overpass reported incomplete/error response: {payload.get('remark')}"
 assert payload["elements"], "No features returned: investigate before treating this as zero coverage."
 records = []
+# 2. Read or collect source records while preserving the retained snapshot.
 for element in payload["elements"]:
     tags = element.get("tags", {})
     geometry = LineString([(point["lon"], point["lat"]) for point in element["geometry"]])
@@ -42,6 +49,7 @@ for element in payload["elements"]:
 data = gpd.GeoDataFrame(records, crs=4326)
 assert data.osm_id.is_unique
 # Full original tags remain in tags_json and in the untouched API response.
+# 3. Save results and retain the existing read-back/consistency checks.
 data.to_file(folder / "collected.geojson", driver="GeoJSON", index=False)
 provenance = {
     "accessed_utc": datetime.now(timezone.utc).isoformat(), "endpoint": url, "query": query,

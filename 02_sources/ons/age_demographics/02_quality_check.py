@@ -1,4 +1,9 @@
-"""Check all TS007A five-year counts and their match to existing Output Areas."""
+"""Check all TS007A five-year counts and their match to existing Output Areas.
+
+Inputs: this dataset's retained source records and the saved study-area footprint.
+Outputs: checked GeoPackage, explicit QA/exclusion evidence and verified source-map
+copy.
+"""
 
 from pathlib import Path
 from shutil import copy2
@@ -7,9 +12,11 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/ons/age_demographics")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/age_demographics")
 data = pd.read_csv(folder / "oa_age_collected.csv", dtype={"geography code": str})
-areas = gpd.read_file("sources/ons/output_areas/output_areas_checked.gpkg")
+areas = gpd.read_file("02_sources/ons/output_areas/output_areas_checked.gpkg")
+# 2. Check records before accepting geometry or interpreting missing values.
 assert data["geography code"].notna().all() and data["geography code"].is_unique
 assert data.date.eq(2021).all() and data.geography.eq(data["geography code"]).all()
 assert set(data["geography code"]) == set(areas.CODE)
@@ -26,10 +33,11 @@ assert data[numeric_columns].mod(1).eq(0).all().all()
 audit = data[["geography code", "Age: Total"]].rename(columns={"geography code": "CODE", "Age: Total": "ts007a_total"})
 audit["sum_age_bands"] = data[[band[1] for band in bands]].sum(axis=1)
 audit["band_total_difference"] = audit.sum_age_bands - audit.ts007a_total
-population = pd.read_csv("sources/ons/census_statistics/oa_census.csv")
+population = pd.read_csv("02_sources/ons/census_statistics/oa_census.csv")
 audit = audit.merge(population[["CODE", "population_2021"]], on="CODE", how="left", validate="one_to_one")
 assert audit.population_2021.notna().all()
 audit["ts001_difference"] = audit.ts007a_total - audit.population_2021
+# 3. Save results and retain the existing read-back/consistency checks.
 audit.to_csv(folder / "population_reconciliation.csv", index=False)
 print("Largest absolute age-band / total difference:", audit.band_total_difference.abs().max())
 print("Largest absolute TS007A / TS001 difference:", audit.ts001_difference.abs().max())
@@ -56,7 +64,7 @@ checked.to_file(output, layer="age_demographics", driver="GPKG", index=False)
 saved = gpd.read_file(output)
 assert saved.drop(columns="geometry").equals(checked.drop(columns="geometry"))
 assert saved.crs == checked.crs and saved.geometry.geom_equals(checked.geometry).all()
-map_copy = Path("sources/processed_layers/ons_age_demographics.gpkg")
+map_copy = Path("02_sources/processed_layers/ons_age_demographics.gpkg")
 copy2(output, map_copy)
 assert gpd.read_file(map_copy).equals(saved)
 print(f"QA passed: {len(checked)} matched OAs; all {len(bands)} age bands and the published total retained.")

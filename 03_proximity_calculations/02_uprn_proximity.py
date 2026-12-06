@@ -1,4 +1,9 @@
-"""Find H3 steps to recorded UPRNs and to cells above an adjustable UPRN threshold."""
+"""Find H3 steps to recorded UPRNs and to cells above an adjustable UPRN threshold.
+
+Inputs: existing H3 IDs, source coverage/counts and available external context.
+Outputs: one CSV in 03_proximity_calculations/outputs/; distances are H3 steps, not
+metres or time.
+"""
 
 from collections import deque
 from pathlib import Path
@@ -8,14 +13,16 @@ import h3
 import pandas as pd
 
 
+# 1. Load the shared inputs; run Python scripts from the repository root.
 DEVELOPMENT_THRESHOLD = 20  # Strictly more than this count, rather than at least this count.
+# 2. Validate the original IDs and inputs before calculating measures.
 assert isinstance(DEVELOPMENT_THRESHOLD, int) and DEVELOPMENT_THRESHOLD >= 1
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
 assert grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in grid.h3_id)
 original_ids = set(grid.h3_id)
 result = grid[["h3_id"]].copy()
-source = Path("sources/ordnance_survey/open_uprn/h3_features.csv")
+source = Path("02_sources/ordnance_survey/open_uprn/h3_features.csv")
 context_source = source.with_name("h3_context_features.csv")
 if context_source.exists():
     source = context_source
@@ -56,8 +63,9 @@ if counts is not None:
     comparable = result.nearest_uprn_steps.notna() & result[f"uprn_over_{DEVELOPMENT_THRESHOLD}_steps"].notna()
     assert (result.loc[comparable, f"uprn_over_{DEVELOPMENT_THRESHOLD}_steps"] >= result.loc[comparable, "nearest_uprn_steps"]).all()
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
-output = Path("proximity_calculations/uprn_proximity.csv")
+output = Path("03_proximity_calculations/outputs/uprn_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
+# 3. Save results and retain the existing read-back/consistency checks.
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()
 print(f"Saved {len(result):,} cells and two variables to {output}.")

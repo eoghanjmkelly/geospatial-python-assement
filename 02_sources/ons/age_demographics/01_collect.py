@@ -1,4 +1,8 @@
-"""Load the official Nomis TS007A bulk CSV for the existing checked Output Areas."""
+"""Load the official Nomis TS007A bulk CSV for the existing checked Output Areas.
+
+Inputs: checked Output Area IDs and the official national TS007A archive.
+Outputs: matching 2021 age counts, retained archive and source/checksum metadata.
+"""
 
 import hashlib
 import json
@@ -11,18 +15,20 @@ import pandas as pd
 import requests
 
 
-folder = Path("sources/ons/age_demographics")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/age_demographics")
 raw = folder / "raw"
 raw.mkdir(parents=True, exist_ok=True)
 source = raw / "census2021-ts007a.zip"
 url = "https://www.nomisweb.co.uk/output/census/2021/census2021-ts007a.zip"
 # This table was not exposed by the ONS API used for TS001. Its official 5.7 MB
 # bulk archive is a simpler alternative to building another API integration.
+# 2. Read or collect source records while preserving the retained snapshot.
 if not source.exists():
     response = requests.get(url, timeout=120)
     response.raise_for_status()
     source.write_bytes(response.content)
-areas = gpd.read_file("sources/ons/output_areas/output_areas_checked.gpkg")
+areas = gpd.read_file("02_sources/ons/output_areas/output_areas_checked.gpkg")
 assert areas.CODE.notna().all() and areas.CODE.is_unique
 with ZipFile(source) as archive:
     members = [name for name in archive.namelist() if name.endswith("-oa.csv")]
@@ -33,6 +39,7 @@ assert national["geography code"].notna().all() and national["geography code"].i
 selected = national.loc[national["geography code"].isin(areas.CODE)].copy()
 assert set(selected["geography code"]) == set(areas.CODE)
 assert selected.date.eq(2021).all()
+# 3. Save results and retain the existing read-back/consistency checks.
 selected.to_csv(folder / "oa_age_collected.csv", index=False)
 provenance = {
     "processed_utc": datetime.now(timezone.utc).isoformat(), "dataset": "TS007A",

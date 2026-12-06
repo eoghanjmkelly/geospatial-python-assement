@@ -1,4 +1,9 @@
-"""Check Flood Zone 3, explicitly audit small topology corrections, and save polygons."""
+"""Check Flood Zone 3, explicitly audit small topology corrections, and save polygons.
+
+Inputs: this dataset's retained source records and the saved study-area footprint.
+Outputs: checked GeoPackage, explicit QA/exclusion evidence and verified source-map
+copy.
+"""
 
 import json
 from pathlib import Path
@@ -9,8 +14,10 @@ import pandas as pd
 from shapely import is_valid_reason
 
 
-folder = Path("sources/environment_agency/flood_zone_3")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/environment_agency/flood_zone_3")
 provenance = json.loads((folder / "raw/collection.json").read_text())
+# 2. Check records before accepting geometry or interpreting missing values.
 assert provenance["pagination_complete"]
 pages = [gpd.read_file(folder / "raw" / page["file"]) for page in provenance["pages"]]
 assert all(page.crs.to_epsg() == 4326 for page in pages)
@@ -41,13 +48,14 @@ data.loc[needs_review, "geometry"] = data.loc[needs_review].geometry.make_valid(
 )
 area_change = data.geometry.area - original_area
 audit["area_change_m2"] = area_change.loc[needs_review]
+# 3. Save results and retain the existing read-back/consistency checks.
 audit.to_csv(folder / "geometry_corrections.csv", index=False)
 print(f"Topology audit: {len(audit)} features; absolute area change {area_change.abs().sum():.6f} m².")
 assert area_change.abs().max() < 1 and area_change.abs().sum() < 5, "Review substantial topology changes."
 assert data.is_valid.all() and not data.geometry.is_empty.any()
 assert data.geom_type.isin(["Polygon", "MultiPolygon"]).all()
 
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(27700)
 intersects = data.intersects(boundary.geometry.iloc[0])
 data.loc[~intersects, ["id"]].to_csv(folder / "outside_study_area.csv", index=False)
 checked = data.loc[intersects].copy().reset_index(drop=True)
@@ -58,7 +66,7 @@ print(f"Retained {len(checked)}; excluded {(~intersects).sum()} bounding-box fal
 output = folder / "flood_zone_3_checked.gpkg"
 checked.to_file(output, layer="flood_zone_3", driver="GPKG", index=False)
 assert gpd.read_file(output).equals(checked)
-map_copy = Path("sources/processed_layers/environment_agency_flood_zone_3.gpkg")
+map_copy = Path("02_sources/processed_layers/environment_agency_flood_zone_3.gpkg")
 copy2(output, map_copy)
 assert gpd.read_file(map_copy).equals(checked)
 print(f"Verified {output} and {map_copy}.")

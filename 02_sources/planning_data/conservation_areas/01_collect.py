@@ -1,4 +1,9 @@
-"""Collect current conservation area polygons from the official Planning Data API."""
+"""Collect current conservation area polygons from the official Planning Data API.
+
+Inputs: shared study-area search geometry and the documented provider endpoint/snapshot.
+Outputs: retained source responses, collected features and provenance in this dataset
+folder.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -8,10 +13,11 @@ import geopandas as gpd
 import requests
 
 
-folder = Path("sources/planning_data/conservation_areas/raw")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/planning_data/conservation_areas/raw")
 # Preserve original responses; rename an existing raw folder before refreshing.
 assert not list(folder.glob("page_*.geojson")), "Retain/rename existing raw responses before recollecting."
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson")
 assert len(bbox) == 1 and bbox.crs.to_epsg() == 4326
 assert bbox.geometry.is_valid.all() and not bbox.geometry.is_empty.any()
 folder.mkdir(parents=True, exist_ok=True)
@@ -26,6 +32,7 @@ parameters = {
 }
 pages = []
 entity_ids = []
+# 2. Read or collect source records while preserving the retained snapshot.
 while True:
     response = requests.get("https://www.planning.data.gov.uk/entity.geojson",
                             params=parameters, timeout=90)
@@ -51,10 +58,11 @@ assert len(entity_ids) == expected_count and expected_count > 0
 provenance = {
     "accessed_utc": datetime.now(timezone.utc).isoformat(),
     "dataset_page": "https://www.planning.data.gov.uk/dataset/conservation-area",
-    "bbox": "Study_Area/rushcliffe_hex/api_call_bbox.geojson",
+    "bbox": "01_study_area/outputs/api_call_bbox.geojson",
     "returned_count": expected_count, "pagination_complete": True, "pages": pages,
     "licence": metadata.json()["licence-text"], "attribution": metadata.json()["attribution-text"],
     "limitation": "Coverage varies by authority; no mapped coverage is not proof of no designation.",
 }
+# 3. Save results and retain the existing read-back/consistency checks.
 (folder / "collection.json").write_text(json.dumps(provenance, indent=2) + "\n")
 print(f"Complete API response: {expected_count} original features retained in {folder}.")

@@ -1,4 +1,10 @@
-"""Check real facility geometries, retain external context and audit duplicate representations."""
+"""Check real facility geometries, retain external context and audit duplicate
+representations.
+
+Inputs: this dataset's retained source records and the saved study-area footprint.
+Outputs: checked GeoPackage, explicit QA/exclusion evidence and verified source-map
+copy.
+"""
 
 import json
 from pathlib import Path
@@ -8,8 +14,10 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/openstreetmap/railway_stations")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/openstreetmap/railway_stations")
 provenance = json.loads((folder / "raw/collection.json").read_text())
+# 2. Check records before accepting geometry or interpreting missing values.
 assert provenance["complete_response"]
 data = gpd.read_file(folder / "collected.geojson")
 assert len(data) == provenance["returned_count"] and data.crs.to_epsg() == 4326
@@ -30,6 +38,7 @@ collected_counts = data[flag_columns].sum()
 usable = data.geom_type.isin(["Point", "Polygon", "MultiPolygon"]) & data[flag_columns].any(axis=1)
 excluded = data.loc[~usable, ["osm_id"]].copy()
 excluded["reason"] = "unsupported geometry or ineligible facility/passenger-station tags"
+# 3. Save results and retain the existing read-back/consistency checks.
 excluded.to_csv(folder / "excluded_records.csv", index=False)
 data = data.loc[usable].copy()
 assert len(data) > 0
@@ -65,7 +74,7 @@ for index in order:
                           "reason": "same name/identifier, shared category and geometry within 25 m"})
 pd.DataFrame(audit, columns=["removed_osm_id", "retained_osm_id", "reason"]).to_csv(folder / "duplicate_facilities.csv", index=False)
 checked = data.drop(index=list(removed)).reset_index(drop=True)
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(27700)
 checked["intersects_study_area"] = checked.intersects(boundary.geometry.iloc[0])
 # Retain useful source tags and the full geometry; complete original attributes remain in raw data.
 useful = ["osm_id", "osm_type", "osm_numeric_id", "name", "amenity", "healthcare", "shop", "leisure",
@@ -80,7 +89,7 @@ checked.to_file(output, layer="railway_stations", driver="GPKG", index=False)
 saved = gpd.read_file(output)
 pd.testing.assert_frame_equal(saved.drop(columns="geometry"), checked.drop(columns="geometry"), check_dtype=False)
 assert saved.crs == checked.crs and saved.geometry.geom_equals(checked.geometry).all()
-map_copy = Path("sources/processed_layers/openstreetmap_railway_stations.gpkg")
+map_copy = Path("02_sources/processed_layers/openstreetmap_railway_stations.gpkg")
 copy2(output, map_copy)
 assert gpd.read_file(map_copy).equals(saved)
 summary = pd.DataFrame([{"category": category, "collected": int(tags.railway.isin(["station", "halt"]).sum()) if category == "railway_station" else int(collected_counts["is_" + category]),

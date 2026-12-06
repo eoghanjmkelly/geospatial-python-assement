@@ -1,10 +1,16 @@
-"""Save a WGS 84 bounding box around the existing full H3 grid for API calls."""
+"""Save a WGS 84 bounding box around the existing full H3 grid for API calls.
+
+Inputs: unchanged saved resolution-9 H3 GeoPackage.
+Outputs: reusable EPSG:4326 search geometry in 01_study_area/outputs/.
+"""
 
 import geopandas as gpd
 from shapely.geometry import box
 
 
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(4326)
+# 1. Load the shared inputs; run Python scripts from the repository root.
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(4326)
+# 2. Validate the original IDs and inputs before calculating measures.
 assert len(grid) > 0 and grid["h3_id"].is_unique
 assert grid.geometry.notna().all() and grid.geometry.is_valid.all()
 assert not grid.geometry.is_empty.any()
@@ -14,7 +20,8 @@ west, south, east, north = grid.total_bounds
 bbox = box(west, south, east, north)
 assert bbox.is_valid and not bbox.is_empty
 assert grid.geometry.covered_by(bbox).all()
-output = "Study_Area/rushcliffe_hex/api_call_bbox.geojson"
+output = "01_study_area/outputs/api_call_bbox.geojson"
+# 3. Save results and retain the existing read-back/consistency checks.
 gpd.GeoDataFrame({"name": ["Rushcliffe H3 API bounding box"]},
                  geometry=[bbox], crs=4326).to_file(output, driver="GeoJSON", index=False)
 saved = gpd.read_file(output)

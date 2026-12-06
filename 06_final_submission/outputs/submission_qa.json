@@ -6,13 +6,13 @@
     "bytes": 42033
   },
   "notebooks": {
-    "model/suitability_modelling/01_suitability_model.ipynb": {
+    "04_model/suitability_modelling/01_suitability_model.ipynb": {
       "executed_code_cells": 15,
       "errors": 0,
       "interactive_map_embedded": false,
       "bytes": 202908
     },
-    "model/interview_walkthrough/01_interview_walkthrough.ipynb": {
+    "06_final_submission/interview_walkthrough/01_interview_walkthrough.ipynb": {
       "executed_code_cells": 11,
       "errors": 0,
       "interactive_map_embedded": false,
@@ -74,14 +74,14 @@
   },
   "maps": [
     {
-      "file": "outputs/maps/01_h3_variables.html",
+      "file": "06_final_submission/maps/01_h3_variables.html",
       "bytes": 2338831,
       "browser_loaded_from_local_file": true,
       "h3_features": 4605,
       "properties_per_h3": 7
     },
     {
-      "file": "outputs/maps/02_housing_suitability.html",
+      "file": "06_final_submission/maps/02_housing_suitability.html",
       "bytes": 3098792,
       "browser_loaded_from_local_file": true,
       "h3_features": 4605,

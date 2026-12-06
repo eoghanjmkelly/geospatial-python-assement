@@ -1,4 +1,9 @@
-"""Estimate all age bands in H3 cells, then calculate percentages from estimated counts."""
+"""Estimate all age bands in H3 cells, then calculate percentages from estimated counts.
+
+Inputs: checked 2021 OA counts and shared OA-to-H3 overlap fractions.
+Outputs: fractional H3 population/household or age estimates; percentages are
+counts-first ratios.
+"""
 
 from pathlib import Path
 
@@ -6,12 +11,14 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/ons/age_demographics")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/age_demographics")
 counts = pd.read_csv(folder / "oa_age_checked.csv")
 bands = pd.read_csv(folder / "age_band_definitions.csv")
-overlaps = pd.read_csv("sources/ons/output_areas/h3_oa_intersections.csv")
-coverage = pd.read_csv("sources/ons/output_areas/h3_features.csv").set_index("h3_id").oa_coverage_pct
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+overlaps = pd.read_csv("02_sources/ons/output_areas/h3_oa_intersections.csv")
+coverage = pd.read_csv("02_sources/ons/output_areas/h3_features.csv").set_index("h3_id").oa_coverage_pct
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 2. Validate the original IDs and inputs before calculating measures.
 assert counts.CODE.is_unique and grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert overlaps.oa_fraction.between(0, 1 + 1e-8).all()
 assert overlaps.groupby("CODE").oa_fraction.sum().le(1 + 1e-8).all()
@@ -50,6 +57,7 @@ for column in estimate_columns:
     assert features.loc[features.age_total_population_estimate.eq(0), percentage].isna().all()
 assert features.filter(regex="_estimate$").stack().ge(0).all()
 assert features.h3_id.tolist() == grid.h3_id.tolist() and features.h3_id.is_unique
+# 3. Save results and retain the existing read-back/consistency checks.
 features.to_csv(folder / "h3_features.csv", index=False)
 saved = pd.read_csv(folder / "h3_features.csv")
 assert saved.h3_id.tolist() == grid.h3_id.tolist()

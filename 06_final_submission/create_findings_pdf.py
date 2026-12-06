@@ -1,9 +1,14 @@
-"""Render the short Markdown findings source as one readable A4 PDF."""
+"""Render the short Markdown findings source as one readable A4 PDF.
+
+Inputs: the editable findings Markdown beside this script.
+Outputs: one A4 PDF; layout assertions prevent text clipping.
+"""
 
 from pathlib import Path
 from textwrap import wrap
 
 import matplotlib
+# 1. Load the shared inputs; run Python scripts from the repository root.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -24,6 +29,7 @@ for paragraph in source.read_text().strip().split("\n\n"):
     artists.append(figure.text(0.075, y, "\n".join(lines), fontsize=size, weight=weight,
                                va="top", linespacing=1.2, family="DejaVu Sans"))
     y -= len(lines) * size * 1.2 / (11.6929 * 72) + 0.009
+# 2. Validate the original IDs and inputs before calculating measures.
 assert y > 0.065, "Content exceeds one A4 page: shorten the Markdown before exporting."
 figure.text(0.075, 0.035, "Corrected model outputs | Internal validation only | 6 December 2026", fontsize=8, color="#475569")
 # Check actual rendered bounds as well as the estimated line count.

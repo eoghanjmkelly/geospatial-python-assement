@@ -1,4 +1,9 @@
-"""Find the nearest mapped constraint in ordinary H3 neighbour steps."""
+"""Find the nearest mapped constraint in ordinary H3 neighbour steps.
+
+Inputs: existing H3 IDs, source coverage/counts and available external context.
+Outputs: one CSV in 03_proximity_calculations/outputs/; distances are H3 steps, not
+metres or time.
+"""
 
 from collections import deque
 from pathlib import Path
@@ -10,12 +15,14 @@ from shapely import relate_pattern
 from shapely.geometry import Polygon
 
 
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
+# 2. Validate the original IDs and inputs before calculating measures.
 assert grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in grid.h3_id)
 original_ids = set(grid.h3_id)
 result = grid[["h3_id"]].copy()
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson").to_crs(4326)
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson").to_crs(4326)
 assert len(bbox) == 1 and bbox.geometry.is_valid.all()
 outside_ids = sorted(set(h3.h3shape_to_cells_experimental(
     h3.geo_to_h3shape(bbox.geometry.iloc[0]), res=9, contain="overlap",
@@ -34,7 +41,7 @@ constraints = [
     ("conservation_area", "planning_data/conservation_areas", "conservation_area_area_m2", "conservation_area_checked.gpkg"),
 ]
 for name, relative_folder, coverage_field, checked_filename in constraints:
-    folder = Path("sources") / relative_folder
+    folder = Path("02_sources") / relative_folder
     column = f"{name}_steps"
     result[column] = pd.Series(pd.NA, index=result.index, dtype="Int64")
     if not (folder / "h3_features.csv").exists():
@@ -88,8 +95,9 @@ for name, relative_folder, coverage_field, checked_filename in constraints:
           f"{result[column].isna().sum():,} null/unreachable; maximum {result[column].max()} steps.")
 
 assert result.h3_id.tolist() == grid.h3_id.tolist() and result.h3_id.is_unique
-output = Path("proximity_calculations/spatial_proximity.csv")
+output = Path("03_proximity_calculations/outputs/spatial_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
+# 3. Save results and retain the existing read-back/consistency checks.
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()
 print(f"Saved {len(result):,} cells and {len(result.columns) - 1} variables to {output}.")

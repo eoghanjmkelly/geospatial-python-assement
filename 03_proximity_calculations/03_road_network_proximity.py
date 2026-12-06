@@ -1,4 +1,10 @@
-"""Approximate road accessibility in H3 steps, including access and destination legs."""
+"""Approximate road accessibility in H3 steps, including access and destination legs.
+Road-cell connectivity is an approximation, not physical routing.
+
+Inputs: existing H3 IDs, source coverage/counts and available external context.
+Outputs: one CSV in 03_proximity_calculations/outputs/; distances are H3 steps, not
+metres or time.
+"""
 
 from collections import deque
 from heapq import heapify, heappop, heappush
@@ -11,9 +17,11 @@ from shapely import intersection, length
 from shapely.geometry import LineString, Polygon
 
 
+# 1. Load the shared inputs; run Python scripts from the repository root.
 DEVELOPMENT_THRESHOLD = 20  # Match the UPRN aggregation and ordinary proximity threshold.
+# 2. Validate the original IDs and inputs before calculating measures.
 assert isinstance(DEVELOPMENT_THRESHOLD, int) and DEVELOPMENT_THRESHOLD >= 1
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
 assert grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in grid.h3_id)
 original_ids = set(grid.h3_id)
@@ -21,7 +29,7 @@ result = grid[["h3_id"]].copy()
 
 # Temporary neighbours cover the existing API box, so roads can leave/re-enter Rushcliffe.
 # Reuse every original polygon; only outside context cells need temporary geometry.
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson").to_crs(4326)
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson").to_crs(4326)
 assert len(bbox) == 1 and bbox.geometry.is_valid.all()
 context_ids = set(h3.h3shape_to_cells_experimental(h3.geo_to_h3shape(bbox.geometry.iloc[0]), res=9, contain="overlap")) | original_ids
 outside_ids = sorted(context_ids - original_ids)
@@ -34,7 +42,7 @@ neighbours = {cell: (set(h3.grid_disk(cell, 1)) & context_ids) - {cell} for cell
 
 # The collected snapshot retains roads excluded only for being outside the old study extent.
 # Apply the existing eligibility rules again, checking geometry before using these context roads.
-road_folder = Path("sources/openstreetmap/roads")
+road_folder = Path("02_sources/openstreetmap/roads")
 road_file = road_folder / "collected.geojson"
 if not road_file.exists():
     road_file = road_folder / "roads_checked.gpkg"
@@ -105,8 +113,9 @@ for start in sorted(road_cells):
                 queue.append(other)
     components.append({"component": number, "example_h3_id": start,
                        "road_cells": len(members), "original_road_cells": len(members & original_ids)})
-qa_folder = Path("outputs/data_preparation_qa")
+qa_folder = Path("03_proximity_calculations/outputs/qa")
 qa_folder.mkdir(parents=True, exist_ok=True)
+# 3. Save results and retain the existing read-back/consistency checks.
 pd.DataFrame(components).to_csv(qa_folder / "road_components.csv", index=False)
 component_cells = pd.DataFrame({"h3_id": list(component_ids), "component": list(component_ids.values())})
 component_cells.sort_values("h3_id").to_csv(qa_folder / "road_component_cells.csv", index=False)
@@ -145,10 +154,10 @@ print(f"Road graph: {len(context_ids):,} context cells ({len(outside_ids):,} out
       f"{len(road_cells):,} road cells, {sum(map(len, road_graph.values())) // 2:,} shared-edge links.")
 
 destination_sources = [
-    (Path("sources/ordnance_survey/open_uprn/h3_features.csv"),
+    (Path("02_sources/ordnance_survey/open_uprn/h3_features.csv"),
      [("uprn", "uprn_count"), (f"uprn_over_{DEVELOPMENT_THRESHOLD}", "uprn_count")]),
-    (Path("sources/openstreetmap/railway_stations/h3_features.csv"), [("railway_station", "station_osm_object_count")]),
-    (Path("sources/openstreetmap/amenities/h3_features.csv"),
+    (Path("02_sources/openstreetmap/railway_stations/h3_features.csv"), [("railway_station", "station_osm_object_count")]),
+    (Path("02_sources/openstreetmap/amenities/h3_features.csv"),
      [(category, f"{category}_osm_object_count") for category in
       ("school", "doctors", "hospital", "healthcare", "pharmacy", "supermarket", "convenience", "park")]),
 ]
@@ -258,7 +267,7 @@ for column in step_columns:
     values = result[column].dropna()
     print(f"{column}: valid={len(values)}, null={result[column].isna().sum()}, "
           f"min={values.min()}, median={values.median()}, max={values.max()}")
-output = Path("proximity_calculations/road_network_proximity.csv")
+output = Path("03_proximity_calculations/outputs/road_network_proximity.csv")
 output.parent.mkdir(parents=True, exist_ok=True)
 result.to_csv(output, index=False)
 assert pd.read_csv(output).h3_id.tolist() == grid.h3_id.tolist()

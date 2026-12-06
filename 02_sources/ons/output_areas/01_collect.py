@@ -1,4 +1,9 @@
-"""Collect full-resolution 2021 Output Area boundaries from the public ONS service."""
+"""Collect full-resolution 2021 Output Area boundaries from the public ONS service.
+
+Inputs: shared study-area search geometry and the documented provider endpoint/snapshot.
+Outputs: retained source responses, collected features and provenance in this dataset
+folder.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -8,10 +13,11 @@ import geopandas as gpd
 import requests
 
 
-folder = Path("sources/ons/output_areas/raw")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/output_areas/raw")
 assert not list(folder.glob("page_*.geojson")), "Retain/rename existing responses before recollecting."
 folder.mkdir(parents=True, exist_ok=True)
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson")
 assert bbox.crs.to_epsg() == 4326 and len(bbox) == 1
 layer_url = ("https://services-eu1.arcgis.com/6BsumkdKnml1ntNV/arcgis/rest/services/"
              "2021_OA_Boundary/FeatureServer/0")
@@ -39,6 +45,7 @@ count_response.raise_for_status()
 expected_count = count_response.json()["count"]
 pages = []
 identifiers = []
+# 2. Read or collect source records while preserving the retained snapshot.
 while len(identifiers) < expected_count:
     response = requests.get(layer_url + "/query", params=parameters, timeout=90)
     response.raise_for_status()
@@ -59,5 +66,6 @@ provenance = {
     "attribution": "Office for National Statistics; contains Ordnance Survey data; Open Government Licence v3.0.",
     "limitation": "Current public portal is Alpha. Older BFC V8 service required a token; full-resolution BFC is used here.",
 }
+# 3. Save results and retain the existing read-back/consistency checks.
 (folder / "collection.json").write_text(json.dumps(provenance, indent=2) + "\n")
 print(f"Collected all {expected_count} expected Output Areas.")

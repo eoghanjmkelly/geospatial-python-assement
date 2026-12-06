@@ -1,4 +1,9 @@
-"""Check Output Area boundaries, retaining full polygons that meet the full H3 extent."""
+"""Check Output Area boundaries, retaining full polygons that meet the full H3 extent.
+
+Inputs: this dataset's retained source records and the saved study-area footprint.
+Outputs: checked GeoPackage, explicit QA/exclusion evidence and verified source-map
+copy.
+"""
 
 import json
 from pathlib import Path
@@ -8,8 +13,10 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/ons/output_areas")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/output_areas")
 provenance = json.loads((folder / "raw/collection.json").read_text())
+# 2. Check records before accepting geometry or interpreting missing values.
 assert provenance["pagination_complete"]
 pages = [gpd.read_file(folder / "raw" / page["file"]) for page in provenance["pages"]]
 assert all(page.crs.to_epsg() == 27700 for page in pages)
@@ -23,8 +30,9 @@ assert data.CODE.notna().all() and data.CODE.is_unique and data.OBJECTID.is_uniq
 assert data.CODE.str.fullmatch(r"E\d{8}").all()
 assert data.Shape__Area.notna().all() and (data.Shape__Area > 0).all()
 assert (data.geometry.area - data.Shape__Area).abs().lt(1).all()
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(27700)
 intersects = data.intersects(boundary.geometry.iloc[0])
+# 3. Save results and retain the existing read-back/consistency checks.
 data.loc[~intersects, ["CODE"]].to_csv(folder / "outside_study_area.csv", index=False)
 checked = data.loc[intersects].copy().reset_index(drop=True)
 assert len(checked) > 0
@@ -40,7 +48,7 @@ saved = gpd.read_file(output)
 assert saved.crs == checked.crs
 assert saved.drop(columns="geometry").equals(checked.drop(columns="geometry"))
 assert saved.geometry.geom_equals(checked.geometry).all()
-map_copy = Path("sources/processed_layers/ons_output_areas.gpkg")
+map_copy = Path("02_sources/processed_layers/ons_output_areas.gpkg")
 copy2(output, map_copy)
 assert gpd.read_file(map_copy).equals(saved)
 print(f"Verified {output} and {map_copy}.")

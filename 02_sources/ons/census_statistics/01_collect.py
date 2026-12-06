@@ -1,4 +1,8 @@
-"""Collect Census 2021 population and household categories for the checked Output Areas."""
+"""Collect Census 2021 population and household categories for the checked Output Areas.
+
+Inputs: checked Output Area IDs and official Census 2021 category endpoints.
+Outputs: retained raw population/household responses and collection metadata.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -8,13 +12,15 @@ import geopandas as gpd
 import requests
 
 
-folder = Path("sources/ons/census_statistics/raw")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/ons/census_statistics/raw")
 assert not list(folder.glob("TS*_batch_*.json")), "Retain/rename existing responses before recollecting."
 folder.mkdir(parents=True, exist_ok=True)
-areas = gpd.read_file("sources/ons/output_areas/output_areas_checked.gpkg")
+areas = gpd.read_file("02_sources/ons/output_areas/output_areas_checked.gpkg")
 assert areas.CODE.notna().all() and areas.CODE.is_unique
 codes = sorted(areas.CODE.tolist())
 pages = []
+# 2. Read or collect source records while preserving the retained snapshot.
 for dataset in ["TS001", "TS003"]:
     base_url = f"https://api.beta.ons.gov.uk/v1/datasets/{dataset}/editions/2021/versions/1"
     metadata = requests.get(base_url + "/metadata", timeout=60)
@@ -41,5 +47,6 @@ provenance = {
     "licence": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
     "limitation": "Published Output Area counts with disclosure control; not UPRN-level observations or current population.",
 }
+# 3. Save results and retain the existing read-back/consistency checks.
 (folder / "collection.json").write_text(json.dumps(provenance, indent=2) + "\n")
 print(f"Retained original responses for two tables and {len(codes)} Output Areas.")

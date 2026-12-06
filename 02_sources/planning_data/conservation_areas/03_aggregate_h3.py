@@ -1,4 +1,8 @@
-"""Measure unique mapped conservation area coverage within each existing full H3 cell."""
+"""Measure unique mapped conservation area coverage within each existing full H3 cell.
+
+Inputs: checked constraint polygons and original full H3 cells.
+Outputs: h3_features.csv with unique coverage in m² and percent of each full cell.
+"""
 
 from pathlib import Path
 
@@ -6,9 +10,11 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/planning_data/conservation_areas")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/planning_data/conservation_areas")
 constraints = gpd.read_file(folder / "conservation_area_checked.gpkg").to_crs(27700)
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
+# 2. Validate the original IDs and inputs before calculating measures.
 assert len(constraints) > 0 and len(grid) > 0
 assert grid["h3_id"].notna().all() and grid["h3_id"].is_unique
 for data in (grid, constraints):
@@ -40,6 +46,7 @@ assert not features.isna().any().any() and len(features) == len(grid)
 expected_area = grid.geometry.union_all().intersection(unique_constraint.geometry.iloc[0]).area
 assert abs(features["conservation_area_area_m2"].sum() - expected_area) < 0.1
 output = folder / "h3_features.csv"
+# 3. Save results and retain the existing read-back/consistency checks.
 features.to_csv(output, index=False)
 saved = pd.read_csv(output, dtype={"h3_id": str})
 assert saved["h3_id"].tolist() == grid["h3_id"].tolist()

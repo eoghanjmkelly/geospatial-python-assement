@@ -1,15 +1,13 @@
 # Changelog
 
-## 2026-11-27
-
-- Added an accessible repository overview and placeholders for future assessment sections.
-- Added [AGENTS.md](AGENTS.md) as the repository-wide operating instructions.
-- Added GitHub Copilot instructions that reference the shared agent rules.
-- Added initial task tracking and development logging files.
-- Added Python 3.11 configuration and a minimal project configuration.
-- Added exclusions for local Python environments, caches, credentials and temporary files.
-
 ## 2026-12-06
+
+- Organised the repository into six numbered stages with local outputs, updated
+  paths/ignore rules and trackable small final maps; original data is retained.
+- Separated the eight-cell independent evaluation from seven-cell model creation,
+  moving scenario ranks while preserving every original numerical result.
+- Reviewed 45 Python scripts/four notebooks, clarified inputs/outputs and units,
+  removed redundant placeholders, and rewrote the interview README with Mermaid.
 
 - Added the final submission entry point and verified PDF/notebook/link/map QA audit;
   original employer-brief review remains pending because that document is unavailable.
@@ -63,22 +61,32 @@
 - Added the Geohash precision-7 and H3 resolution-10 comparison grids, with GeoJSON
   geometries, CSV centre/area tables and in-script spatial quality checks.
 - Split the index generation into separate Geohash and H3 scripts under
-  `Study_Area/rushcliffe_grid/` and `Study_Area/rushcliffe_hex/`.
+  `01_study_area/rushcliffe_grid/` and `01_study_area/rushcliffe_hex/`.
 - Saved each grid's GeoJSON, CSV and GeoPackage beside its script, with a verified
-  GeoPackage copy in `sources/processed_layers/` for the HTML map.
+  GeoPackage copy in `02_sources/processed_layers/` for the HTML map.
 - Switched the HTML map basemap to Esri World Street Map tiles with attribution.
 - Added `polygon-geohasher` and `h3` dependencies and included both grids as
   toggleable layers in the Folium QA map.
-- Added a shared `sources/processed_layers/` folder and standalone Folium QA mapper
+- Added a shared `02_sources/processed_layers/` folder and standalone Folium QA mapper
   that discovers GeoPackage layers and displays them as separate toggleable layers.
 - Separated map generation from grid processing and updated the grid input to use
   the current validated Rushcliffe boundary.
 - Replaced script-relative path discovery with explicit repository-root-relative
-  paths and placed the mapper in `outputs/mapping_qa/`.
+  paths and placed the mapper in `02_sources/`.
 - Renamed the Rushcliffe boundary preparation script to `rushcliffe_boundary_qa.py`
   and simplified its source, geometry, area and output checks.
 - Added the original official 2025 Rushcliffe boundary, one sequential preparation
-  script and a validated GeoPackage in `sources/rushcliffe/`.
+  script and a validated GeoPackage in `02_sources/rushcliffe/`.
 - Documented the source, licence, basic environment setup and inline quality checks.
 - Replaced unfinished acquisition/reporting scaffolding with the simplified workflow
   requested by the owner; no separate test framework or Word report is used.
+
+## 2026-11-27
+
+- Added an accessible repository overview and placeholders for future assessment sections.
+- Added [AGENTS.md](AGENTS.md) as the repository-wide operating instructions.
+- Added GitHub Copilot instructions that reference the shared agent rules.
+- Added initial task tracking and development logging files.
+- Added Python 3.11 configuration and a minimal project configuration.
+- Added exclusions for local Python environments, caches, credentials and temporary files.
+

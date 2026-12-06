@@ -1,4 +1,9 @@
-"""Check Green Belt source features and retain polygons intersecting the full H3 extent."""
+"""Check Green Belt source features and retain polygons intersecting the full H3 extent.
+
+Inputs: this dataset's retained source records and the saved study-area footprint.
+Outputs: checked GeoPackage, explicit QA/exclusion evidence and verified source-map
+copy.
+"""
 
 import json
 from pathlib import Path
@@ -8,8 +13,10 @@ import geopandas as gpd
 import pandas as pd
 
 
-folder = Path("sources/planning_data/green_belt")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/planning_data/green_belt")
 provenance = json.loads((folder / "raw/collection.json").read_text())
+# 2. Check records before accepting geometry or interpreting missing values.
 assert provenance["pagination_complete"]
 pages = [gpd.read_file(folder / "raw" / page["file"]) for page in provenance["pages"]]
 assert all(page.crs is not None and page.crs.to_epsg() == 4326 for page in pages)
@@ -32,7 +39,7 @@ assert data["dataset"].eq("green-belt").all()
 assert data["end-date"].fillna("").eq("").all()
 assert data["local-authority-district"].eq("E07000176").any(), "Rushcliffe designation missing."
 
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(4326)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(4326)
 assert len(boundary) == 1 and boundary.geometry.is_valid.all()
 intersects = data.intersects(boundary.geometry.iloc[0])
 print("Outside full-H3 boundary (excluded):", data.loc[~intersects, ["entity", "name"]].to_dict("records"))
@@ -46,10 +53,11 @@ assert (checked.geometry.area > 0).all()
 print(f"Checked: {len(checked)}; CRS: {checked.crs}; bounds (metres): {checked.total_bounds}")
 
 output = folder / "green_belt_checked.gpkg"
+# 3. Save results and retain the existing read-back/consistency checks.
 checked.to_file(output, layer="green_belt", driver="GPKG", index=False)
 saved = gpd.read_file(output, layer="green_belt")
 assert saved.equals(checked), "GeoPackage read-back differs from checked data."
-map_copy = Path("sources/processed_layers/planning_data_green_belt.gpkg")
+map_copy = Path("02_sources/processed_layers/planning_data_green_belt.gpkg")
 copy2(output, map_copy)
 assert gpd.read_file(map_copy, layer="green_belt").equals(saved)
 print(f"Saved {output} and verified map copy {map_copy}.")

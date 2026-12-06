@@ -1,7 +1,13 @@
-"""Create two small interview maps from saved H3 data and suitability results."""
+"""Create two small interview maps from saved H3 data and suitability results.
+
+Inputs: saved H3 geometry, six source variables, model scores and evaluated candidate
+characteristics.
+Outputs: two small final HTML maps, candidate handover tables and a compact size audit.
+"""
 
 import json
 from pathlib import Path
+from shutil import copy2
 
 import folium
 import geopandas as gpd
@@ -9,8 +15,9 @@ import pandas as pd
 from branca.colormap import LinearColormap
 
 
+# 1. Load the shared inputs; run Python scripts from the repository root.
 ROOT = Path(__file__).resolve().parents[2]
-folder = ROOT / "outputs/maps"
+folder = ROOT / "06_final_submission/maps"
 folder.mkdir(parents=True, exist_ok=True)
 paths = [folder / "01_h3_variables.html", folder / "02_housing_suitability.html"]
 old_sizes = {path.name: path.stat().st_size if path.exists() else None for path in paths}
@@ -30,12 +37,20 @@ score_fields = [
     "partial_boundary_cell", "strong_flood_screen", "factor_data_complete",
     "flood_zone_3_pct", "green_belt_pct",
 ]
-model_folder = ROOT / "model/suitability_modelling/outputs"
-grid = gpd.read_file(ROOT / "Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")[["h3_id", "geometry"]]
-boundary = gpd.read_file(ROOT / "Study_Area/rushcliffe/rushcliffe_boundary.gpkg")[["geometry"]]
-data = pd.read_csv(ROOT / "model/outputs/h3_modelling_dataset.csv", usecols=fields, dtype={"h3_id": str})
+model_folder = ROOT / "04_model/suitability_modelling/outputs"
+grid = gpd.read_file(ROOT / "01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")[["h3_id", "geometry"]]
+boundary = gpd.read_file(ROOT / "01_study_area/rushcliffe/rushcliffe_boundary.gpkg")[["geometry"]]
+data = pd.read_csv(ROOT / "04_model/outputs/h3_modelling_dataset.csv", usecols=fields, dtype={"h3_id": str})
 scores = pd.read_csv(model_folder / "suitability_scores.csv", usecols=score_fields + ["top_decile_candidate"], dtype={"h3_id": str})
 candidates = pd.read_csv(model_folder / "candidate_areas.csv", usecols=["candidate_area_id", "cell_count", "area_ha", "mean_score"])
+# Two small handover tables are final deliverables; large intermediate data stays in its stage.
+candidate_folder = ROOT / "06_final_submission/candidate_results"
+candidate_folder.mkdir(parents=True, exist_ok=True)
+for source in [model_folder / "candidate_areas.csv", ROOT / "05_model_evaluation/outputs/candidate_validation.csv"]:
+    copy2(source, candidate_folder / source.name)
+    pd.testing.assert_frame_equal(pd.read_csv(source), pd.read_csv(candidate_folder / source.name))
+
+# 2. Validate the original IDs and inputs before calculating measures.
 assert len(variables) == 6 and grid.h3_id.notna().all() and grid.h3_id.is_unique
 for table in (data, scores):
     assert table.h3_id.notna().all() and table.h3_id.is_unique
@@ -240,6 +255,7 @@ for path in paths:
     assert path.is_file() and path.stat().st_size > 0
     summary["maps"].append({"file": path.name, "bytes": path.stat().st_size, "previous_bytes": old_sizes[path.name]})
     print(f"Saved {path}: {path.stat().st_size / 1_000_000:.2f} MB; {len(grid):,} H3 features")
-(folder / "map_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+# 3. Save results and retain the existing read-back/consistency checks.
+(ROOT / "06_final_submission/outputs/map_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 print(f"Six explorer variables; {summary['eligible_cells']:,} eligible cells; {len(member_ids)} candidate cells in {len(candidates)} groups.")
 print("Saved values match the CSVs; source geometries and model results are unchanged. Open the HTML files directly in a browser.")

@@ -1,46 +1,35 @@
-# Rushcliffe housing suitability assessment
+# Rushcliffe assessment: presentation entry point
 
-Read the one-page findings first, then use the interview notebook for the ten-minute
-technical discussion. These are strategic screening results, not confirmed available
-development sites.
+Start with the one-page findings, then use the ten-minute walkthrough. Candidate
+areas are strategic screening results, not confirmed available development land.
 
-| Entry point | File |
+| Material | File |
 | --- | --- |
-| One-page findings | [A4 PDF](01_findings_summary.pdf) · [editable Markdown](01_findings_summary.md) |
-| Interview walkthrough | [Ten-section executed notebook](../../model/interview_walkthrough/01_interview_walkthrough.ipynb), including speaking notes |
-| Full model and evaluation code | [Suitability notebook](../../model/suitability_modelling/01_suitability_model.ipynb) |
-| Evaluation results | [Integrity/metrics](../../model/suitability_modelling/outputs/model_evaluation.csv) · [corrected sensitivity](../../model/suitability_modelling/outputs/sensitivity_analysis.csv) |
-| Candidate summary | [22-group table](../../model/suitability_modelling/outputs/candidate_areas.csv) · [plausibility checks](../../model/suitability_modelling/outputs/candidate_validation.csv) |
-| Suitability map | [Open HTML in a browser](../maps/02_housing_suitability.html) |
-| Six-variable explorer | [Open HTML in a browser](../maps/01_h3_variables.html) |
-| Supporting charts | [Score distribution](../../model/suitability_modelling/outputs/score_distribution.png) · [factor contributions](../../model/suitability_modelling/outputs/factor_contributions.png) |
+| Findings | [One-page A4 PDF](01_findings_summary.pdf) · [editable Markdown](01_findings_summary.md) |
+| Interview | [Executed walkthrough with speaking notes](interview_walkthrough/01_interview_walkthrough.ipynb) |
+| Final suitability map | [Open the small HTML map in a browser](maps/02_housing_suitability.html) |
+| Six-variable context | [Open the variable explorer](maps/01_h3_variables.html) |
+| Candidate handover | [22-group summary](candidate_results/candidate_areas.csv) · [plausibility checks](candidate_results/candidate_validation.csv) |
+| Model implementation | [Baseline scoring/grouping notebook](../04_model/suitability_modelling/01_suitability_model.ipynb) |
+| Independent evaluation | [Eight-cell notebook](../05_model_evaluation/01_model_evaluation.ipynb) · [metrics](../05_model_evaluation/outputs/model_evaluation.csv) · [sensitivity](../05_model_evaluation/outputs/sensitivity_analysis.csv) |
 
-All 4,605 IDs are retained; 3,732 cells are eligible and 374 top-decile cells form
-22 groups. Corrected alternatives retain 91.2%/91.7% of baseline top cells; baseline
-self-retention/Jaccard are 100%/1. Baseline scores, ranks, candidates and planning
-assumptions are unchanged, so the existing maps were checked without regeneration.
+The model retains 4,605 IDs, 3,732 eligible cells and 374 top cells in 22 groups.
+Alternative weightings retain 91.2%/91.7% of baseline top cells. Of 374 top cells,
+329 exceed 20 UPRNs; addressable locations are not households and availability is
+unassessed. Read the findings for constraints, uncertainty and next steps.
 
-Of 374 top cells, 329 exceed 20 UPRNs. Addressable locations are not households;
-these results often describe accessible existing development. Parcel availability,
-ownership and infrastructure capacity remain unknown. No independent development
-outcomes were available for external validation.
+Use the existing Python 3.11 environment and approved packages described in the
+[root README](../README.md). The walkthrough reads saved results and small static
+plots; it does not call APIs, regenerate H3 or regroup candidates. Speaking notes
+are planned for ten minutes and should be rehearsed.
 
-Use the existing Python 3.11 environment and approved EDA packages in the
-[root README](../../README.md). The walkthrough reads saved outputs and small
-static plots: no APIs, grid regeneration or candidate regrouping. All eleven cells
-executed in about 17 seconds, using about 214 MiB maximum resident memory. Suggested
-speaking times total ten minutes; rehearse rather than reading every table.
+Keep the repository layout for relative links. The two small final HTML files are
+trackable submission materials; Leaflet assets/Esri tiles need internet but no
+Python server. Do not include or open the large source-inspection HTML in VS Code.
+Rebuild final maps/candidate tables with `python 06_final_submission/maps/create_maps.py`
+and the PDF with `python 06_final_submission/create_findings_pdf.py` from the root.
 
-Keep this folder in the repository layout for the relative links. The two small
-HTML maps remain local/Git-ignored: include them when handing over a local folder,
-or regenerate missing copies with `python outputs/maps/create_maps.py`. Internet
-is needed for Leaflet assets and Esri tiles; no Python server is needed. Do not
-include the 120 MB source-QA map or embed interactive HTML in notebook outputs.
-To rebuild the PDF after editing Markdown, run
-`python outputs/final_submission/create_findings_pdf.py`.
-
-The four deliverables in the supplied Stage 4 checklist are present and file/link
-checks are in `submission_qa.json`. The separate original employer brief was not
-available, so review of additional requirements there remains pending. The summary
-describes Rushcliffe as the selected case study without inventing a personal
-selection rationale.
+Current final checks are in `outputs/submission_qa.json`. The separate employer
+brief was not available for independent requirements review; all items in the
+supplied deliverable checklist are present. No personal Rushcliffe-selection
+rationale or independent predictive accuracy is invented.

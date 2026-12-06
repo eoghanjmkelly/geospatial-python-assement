@@ -21,7 +21,7 @@
   sequential scripts. Removed this agent's unfinished helper modules and layer
   configuration. Earlier metadata snapshots remain outside the repository in
   `/tmp/rushcliffe-acquisition-snapshot`; no Word report or test suite was created.
-- Kept the requested lowercase `sources/`, `model/` and `outputs/` folders.
+- Kept the requested lowercase `02_sources/`, `04_model/` and `outputs/` folders.
 - Dependencies were explicitly approved. Reduced the project declarations to
   GeoPandas, Shapely and Folium; supporting libraries are installed automatically.
   Python 3.11.18 was obtained in an isolated local environment because the system
@@ -39,7 +39,7 @@
 
 ## 2026-12-06 - Boundary QA script cleanup
 
-- Renamed the boundary script to `Study_Area/rushcliffe/rushcliffe_boundary_qa.py`.
+- Renamed the boundary script to `01_study_area/rushcliffe/rushcliffe_boundary_qa.py`.
 - Replaced the assertion-heavy checks and verbose field summary with explicit checks
   for required fields, the expected district, EPSG:27700, valid polygon geometry,
   agreement with the ONS area attribute and GeoPackage read-back.
@@ -50,23 +50,23 @@
 
 ## 2026-12-06 - Processed layers and standalone mapping QA
 
-- Added `sources/processed_layers/` as the shared location for copies of QA-passed
+- Added `02_sources/processed_layers/` as the shared location for copies of QA-passed
   GeoPackages. The boundary QA script now verifies its copy; the grid script reads
   the current boundary output and verifies its copied grid.
 - Removed Folium map generation from the grid-processing script and added
-  `sources/mapping_qa/create_layers_map.py`. It discovers each GeoPackage and each
+  `02_sources/mapping_qa/create_layers_map.py`. It discovers each GeoPackage and each
   named layer in the shared folder, converts display copies to EPSG:4326, and adds
   each as a separately toggleable map layer. Source files remain unchanged.
 - **Validation:** Boundary QA passed; grid QA retained 6,848 cells and reported no
   uncovered area, outside area or overlaps. The mapper discovered both GeoPackages
-  and generated `sources/mapping_qa/processed_layers_map.html` with two map layers.
+  and generated `02_sources/mapping_qa/processed_layers_map.html` with two map layers.
 
 ## 2026-12-06 - Explicit input and output paths
 
 - Replaced all uses of `__file__` in the boundary, grid and mapping scripts with
   explicit paths relative to the repository root. README now states that commands
   must be run from that root.
-- Updated the mapper path to `outputs/mapping_qa/` to match the current workspace.
+- Updated the mapper path to `02_sources/` to match the current workspace.
 - **Validation:** Re-ran the boundary, grid and map scripts from the repository root;
   each completed using the documented explicit paths.
 
@@ -76,7 +76,7 @@
   The installed H3 version supports `h3shape_to_cells_experimental` with
   `contain="overlap"`; `polygon_to_geohashes(..., inner=False)` also worked with
   the actual Rushcliffe boundary.
-- Added one sequential script, `model/01_generate_grids.py`. It converts the
+- Added one sequential script, `04_model/01_generate_grids.py`. It converts the
   validated boundary to EPSG:4326 for cell selection, preserves complete cells,
   measures their areas and geometric centres in EPSG:27700, and checks identifiers,
   geometry, intersections and district coverage.
@@ -92,8 +92,8 @@
 
 ## 2026-12-06 - Separate Geohash and H3 scripts
 
-- Kept only Geohash generation in `Study_Area/rushcliffe_grid/01_generate_grids.py`
-  and moved H3 generation into `Study_Area/rushcliffe_hex/01_create_rushcliffe_hex.py`.
+- Kept only Geohash generation in `01_study_area/rushcliffe_grid/01_generate_grids.py`
+  and moved H3 generation into `01_study_area/rushcliffe_hex/01_create_rushcliffe_hex.py`.
 - Both scripts use the existing validated boundary, preserve full cells and native
   IDs, and write their own GeoJSON and CSV outputs. The shared Folium map continues
   to discover both outputs as independent layers.
@@ -104,8 +104,8 @@
 ## 2026-12-06 - Grid outputs beside their scripts
 
 - Changed both index generators to save GeoJSON, CSV and GeoPackage outputs in
-  their own `Study_Area/` folders. Each script reads back its local GeoPackage,
-  copies it into `sources/processed_layers/`, and verifies that mapped copy.
+  their own `01_study_area/` folders. Each script reads back its local GeoPackage,
+  copies it into `02_sources/processed_layers/`, and verifies that mapped copy.
 - Updated the Folium mapper to use the processed GeoPackages only, avoiding a
   second copy of the grids from the earlier root-level GeoJSON outputs.
 - **Validation:** Both scripts passed their cell, intersection and coverage checks;
@@ -331,7 +331,7 @@
   fields, seven source aggregation CSVs and road data. No further planning
   constraints exist. UPRN counts, station counts and amenity counts are still
   absent; no source data was acquired or fabricated for this task.
-- Added three sequential standalone scripts in root `proximity_calculations/`,
+- Added three sequential standalone scripts in root `03_proximity_calculations/`,
   using existing GeoPandas/Shapely/H3/pandas and standard-library queues/heaps.
   No dependencies, helper modules, model, scores or exploration were added.
 - **Spatial proximity:** Multi-source BFS from positive area coverage, plus known
@@ -380,13 +380,13 @@
 
 ## 2026-12-06 - Proximity output location
 
-- Moved the three proximity CSVs into `proximity_calculations/` beside their scripts.
+- Moved the three proximity CSVs into `03_proximity_calculations/` beside their scripts.
   Updated script destinations and README. Verified byte-for-byte preservation of
   the CSVs and valid Python syntax; no analytical calculations were rerun.
 
 ## 2026-12-06 - Final preparation, stage 1: OSM source diagnosis and repair
 
-- Initial diagnosis (`outputs/data_preparation_qa/initial_collection_diagnosis.csv`)
+- Initial diagnosis (`02_sources/outputs/qa/historical/initial_collection_diagnosis.csv`)
   confirmed no successful station/amenity collection, checked files or H3 counts.
   Existing destination columns were entirely null (4,605 rows); new categories had
   no fields. The cause was missing source data, not a demonstrated routing failure.
@@ -446,7 +446,7 @@
 - **QA:** All original IDs/order preserved, zero ordinary proximity matches actual
   point/footprint presence, no negative/fractional steps, and every measured road
   distance is at least its ordinary H3 counterpart. Valid/null and min/median/max
-  results are saved in `outputs/data_preparation_qa/proximity_summary.csv`.
+  results are saved in `03_proximity_calculations/outputs/qa/proximity_summary.csv`.
 - Source stages and proximity are committed locally. Required HTTPS pushes still
   fail because command-line Git has no credentials; no successful push is claimed.
 
@@ -482,11 +482,11 @@
 
 ## 2026-12-06 - Final preparation, stage 4: combined H3 dataset
 
-- Added `model/01_combine_data.py`, starting with the native H3 IDs and saved full
+- Added `04_model/01_combine_data.py`, starting with the native H3 IDs and saved full
   cell areas. Thirteen one-to-one left joins matched all 4,605 IDs each: ten available
   source H3 datasets and three proximity CSVs. The original grid order is preserved;
   no row multiplication, duplicate IDs, suffix collisions or geometry columns.
-- Saved `model/outputs/h3_modelling_dataset.csv`: 4,605 rows, 131 columns. Preserved
+- Saved `04_model/outputs/h3_modelling_dataset.csv`: 4,605 rows, 131 columns. Preserved
   all available measurements/counts/estimates and proximity. Boolean flags are
   encoded 0/1 for an ordinary numeric pandas CSV, with nulls retained. No UPRN
   count field was created because its source file is absent.
@@ -574,7 +574,7 @@
   suitability merged the complete results table. Long coordinate precision and
   unused grid/analytical properties added avoidable bytes. The original maps were
   26,298,749 and 28,387,580 bytes, respectively.
-- Added one independent `outputs/maps/create_maps.py`, using existing GeoPandas,
+- Added one independent `06_final_submission/maps/create_maps.py`, using existing GeoPandas,
   Folium and pandas. Explorer embeds H3 ID plus exactly six values once, with one
   dropdown-restyled geometry layer: Green Belt %, Flood Zone 3 %, ordinary >20-UPRN
   steps, nearest-road steps, supermarket road-cell steps and age 20–34 %. Selection
@@ -598,9 +598,9 @@
   script command and paths, with only existence/size checks when maps are present.
   Analytical cells, EDA notebook, all CSVs and spatial inputs passed unchanged
   comparisons. Notebook schema and edited Python syntax checks passed.
-- Removed only obsolete ignored `outputs/mapping_qa/processed_layers_map.html`
+- Removed only obsolete ignored `02_sources/processed_layers_map.html`
   (19,014,164 bytes), superseded by the current source inspection map. Preserved
-  `outputs/data_layers.html` (119,904,347 bytes): useful detailed source QA, still
+  `02_sources/outputs/data_layers.html` (119,904,347 bytes): useful detailed source QA, still
   large and outside this demonstration-map optimisation. No analytical file removed.
 - **Browser QA:** Used Chrome headless to open each new `file://` map, without a
   Python content server or rendering inside VS Code. Exercised all six dropdown
@@ -608,7 +608,7 @@
   zeros, one visible H3 layer, score gradient, exclusions and 22 candidate groups.
   Saved-score samples agree exactly; no page JavaScript exceptions. Inspected
   screenshots and moved the boundary outline above cell fills. Final checks passed;
-  compact audits are in `outputs/maps/map_summary.json` and `browser_qa.json`.
+  compact audits are in `06_final_submission/outputs/map_summary.json` and `browser_qa.json`.
 - Internet is still required for CDN assets/Esri tiles; these are local standalone
   HTML files, not fully offline bundles. Large HTML stays Git-ignored and is
   reproducible from the saved inputs. No new mapping dependencies were needed.
@@ -656,7 +656,7 @@
 
 ## 2026-12-06 - Final evaluation, stage 2: one-page findings
 
-- Created `outputs/final_submission/01_findings_summary.md` and a matching 42 KB
+- Created `06_final_submission/01_findings_summary.md` and a matching 42 KB
   one-page A4 PDF. Used existing Matplotlib and a short renderer reading the Markdown;
   no extra packages, screenshots or HTML maps. Assertions check rendered text bounds.
 - Cross-checked counts, score statistics, threshold, corrected sensitivity, group
@@ -674,7 +674,7 @@
 
 ## 2026-12-06 - Final evaluation, stage 3: interview walkthrough
 
-- Added `model/interview_walkthrough/01_interview_walkthrough.ipynb`: ten short
+- Added `06_final_submission/interview_walkthrough/01_interview_walkthrough.ipynb`: ten short
   sections, eleven code cells and a speaking note per section. Suggested timings
   total 600 seconds; actual spoken delivery still requires the user's rehearsal.
   Reads existing outputs and uses lightweight descriptive/score checks only; no
@@ -698,7 +698,7 @@
 
 ## 2026-12-06 - Final evaluation, stage 4: submission entry point and QA
 
-- Added short `outputs/final_submission/README.md` with direct links to the one-page
+- Added short `06_final_submission/README.md` with direct links to the one-page
   PDF/Markdown, model, corrected evaluation, candidate summary, small maps and
   walkthrough. No raw data or source-QA HTML copied. Described local ignored map
   handover/rebuild instructions and internet-dependent basemap assets.
@@ -723,3 +723,17 @@
 - Completed earlier stages are local commits `bed95fd`, `10cdc13`, `2410d76`;
   required pushes failed with missing HTTPS username/credentials. Final handover
   is ready locally; publishing still requires authenticated Git/VS Code.
+
+## 2026-12-06 - Six-stage cleanup: inspection and protection
+
+- Clean working tree at `fae19ab`; created local tag `checkpoint-before-six-stage-cleanup`
+  before reorganisation. Recorded SHA-256/size for 240 existing files, including
+  ignored raw archives, checked data and local HTML; manifest retained in `/tmp`.
+- Baseline: 4,605 original IDs, 140 combined fields, 3,732 eligible cells, 374 top
+  cells, 22 groups; corrected retention 100/91.1765/91.7112% and Jaccard
+  1/0.837838/0.846914. Protected scores, candidates, every scenario rank and all
+  original source/spatial files for subsequent regression comparison.
+- Verified round-trip CSV parsing exactly reproduces stored baseline ranks for the
+  independent evaluator. Plan: model exports baseline scores/groups and weights;
+  evaluation reads these and writes diagnostics/scenario ranks separately. No
+  new factor, assumption, source collection or grid generation is authorised here.

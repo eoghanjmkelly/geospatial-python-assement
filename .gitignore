@@ -1,29 +1,17 @@
-# Virtual environments
+# Python environments, caches and local editor state
 .venv/
-venv/
-env/
-ENV/
-
-# Python caches and build products
 __pycache__/
-*.py[cod]
-*$py.class
 .pytest_cache/
-.mypy_cache/
 .ruff_cache/
-.tox/
-.nox/
-build/
-dist/
-*.egg-info/
-.eggs/
-
-# Local tooling and notebooks
+*.py[cod]
 .ipynb_checkpoints/
 .vscode/
 .idea/
+*.egg-info/
+build/
+dist/
 
-# Environment files and credentials
+# Credentials and temporary files
 .env
 .env.*
 !.env.example
@@ -31,41 +19,34 @@ dist/
 *.key
 credentials*.json
 secrets*.json
-
-# Temporary and operating-system files
 *.tmp
 *.temp
 *.log
 .DS_Store
-Thumbs.db
 
-# Local data and outputs
-/data/raw/
-/data/intermediate/
-/data/output/
-*.html
+# Large retained source snapshots and checked display copies
+/02_sources/environment_agency/*/raw/page_*.geojson
+/02_sources/environment_agency/*/*_checked.gpkg
+/02_sources/processed_layers/environment_agency_*.gpkg
+/02_sources/ons/output_areas/raw/page_*.geojson
+/02_sources/ons/output_areas/*_checked.gpkg
+/02_sources/ons/census_statistics/*_checked.gpkg
+/02_sources/ons/age_demographics/raw/*.zip
+/02_sources/ons/age_demographics/*_checked.gpkg
+/02_sources/processed_layers/ons_*.gpkg
+/02_sources/ordnance_survey/open_uprn/raw/*.csv
+/02_sources/ordnance_survey/open_uprn/raw/*.zip
+/02_sources/ordnance_survey/open_uprn/raw/*.part
+/02_sources/ordnance_survey/open_uprn/*.gpkg
+/02_sources/ordnance_survey/open_uprn/*uprn_lookup.csv
+/02_sources/processed_layers/ordnance_survey_open_uprn.gpkg
+/02_sources/openstreetmap/roads/raw/response.json
+/02_sources/openstreetmap/roads/collected.geojson
+/02_sources/openstreetmap/roads/*_checked.gpkg
+/02_sources/openstreetmap/*/raw/*.osm
+/02_sources/openstreetmap/amenities/collected.geojson
+/02_sources/processed_layers/openstreetmap_roads.gpkg
+/02_sources/**/raw/*.html
 
-# Large flood snapshots and checked copies stay local; retain scripts, provenance and H3 CSVs.
-/sources/environment_agency/*/raw/page_*.geojson
-/sources/environment_agency/*/*_checked.gpkg
-/sources/processed_layers/environment_agency_*.gpkg
-# National Open UPRN supply and point-level validation stay local.
-/sources/ordnance_survey/open_uprn/raw/*.csv
-/sources/ordnance_survey/open_uprn/raw/*.zip
-/sources/ordnance_survey/open_uprn/raw/*.part
-/sources/ordnance_survey/open_uprn/*.gpkg
-/sources/ordnance_survey/open_uprn/*uprn_lookup.csv
-/sources/processed_layers/ordnance_survey_open_uprn.gpkg
-/sources/ons/output_areas/raw/page_*.geojson
-/sources/ons/output_areas/*_checked.gpkg
-/sources/ons/census_statistics/*_checked.gpkg
-/sources/processed_layers/ons_*.gpkg
-/sources/openstreetmap/roads/raw/response.json
-/sources/openstreetmap/roads/collected.geojson
-/sources/openstreetmap/roads/*_checked.gpkg
-/sources/processed_layers/openstreetmap_roads.gpkg
-# Retain new OSM XML snapshots locally; scripts and provenance reproduce them.
-/sources/openstreetmap/*/raw/*.osm
-/sources/openstreetmap/amenities/collected.geojson
-/sources/ons/age_demographics/raw/*.zip
-/sources/ons/age_demographics/*_checked.gpkg
+# The large source-inspection map stays local; the two small final maps are tracked.
+/02_sources/outputs/data_layers.html

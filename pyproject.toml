@@ -1,7 +1,7 @@
 [project]
 name = "geospatial-python-assessment"
 version = "0.1.0"
-description = "Simple Rushcliffe boundary preparation and spatial grid"
+description = "Rushcliffe housing suitability assessment and internal evaluation"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "geopandas==1.2.1",

@@ -1,4 +1,9 @@
-"""Count facilities once, and separately mark every H3 cell touched by their real geometry."""
+"""Count facilities once, and separately mark every H3 cell touched by their real geometry.
+
+Inputs: checked facility geometry, original H3 cells and external collection context.
+Outputs: unique facility counts and separate geometry-presence flags; context is
+retained.
+"""
 
 from pathlib import Path
 
@@ -8,11 +13,13 @@ import pandas as pd
 from shapely.geometry import Polygon
 
 
-folder = Path("sources/openstreetmap/railway_stations")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/openstreetmap/railway_stations")
 facilities = gpd.read_file(folder / "railway_stations_checked.gpkg").to_crs(27700)
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(27700)
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson").to_crs(4326)
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg")
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(27700)
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson").to_crs(4326)
+# 2. Validate the original IDs and inputs before calculating measures.
 assert facilities.osm_id.is_unique and grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert facilities.is_valid.all() and grid.is_valid.all()
 categories = ["railway_station"]
@@ -36,6 +43,7 @@ anchors = anchor_shapes.representative_point().to_crs(4326)
 lookup = facilities[["osm_id"] + ["is_" + category for category in categories]].copy()
 lookup["h3_id"] = [h3.latlng_to_cell(latitude, longitude, 9) for latitude, longitude in zip(anchors.y, anchors.x)]
 assert set(lookup.h3_id).issubset(context_ids)
+# 3. Save results and retain the existing read-back/consistency checks.
 lookup.to_csv(folder / "point_h3_lookup.csv", index=False)
 
 # Presence uses the whole point/polygon geometry: a park or campus can occupy several cells.

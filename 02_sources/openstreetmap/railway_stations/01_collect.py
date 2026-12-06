@@ -1,4 +1,9 @@
-"""Collect station/halt nodes for the complete study-area context in one OSM request."""
+"""Collect station/halt nodes for the complete study-area context in one OSM request.
+
+Inputs: shared study-area search geometry and the documented provider endpoint/snapshot.
+Outputs: retained source responses, collected features and provenance in this dataset
+folder.
+"""
 
 import json
 from datetime import datetime, timezone
@@ -10,10 +15,11 @@ import requests
 from shapely.geometry import Point
 
 
-folder = Path("sources/openstreetmap/railway_stations")
+# 1. Load the shared inputs; run Python scripts from the repository root.
+folder = Path("02_sources/openstreetmap/railway_stations")
 raw = folder / "raw"
 raw.mkdir(parents=True, exist_ok=True)
-boundary = gpd.read_file("Study_Area/rushcliffe_hex/api_call_boundary.geojson").to_crs(4326)
+boundary = gpd.read_file("01_study_area/outputs/api_call_boundary.geojson").to_crs(4326)
 assert len(boundary) == 1 and boundary.is_valid.all()
 west, south, east, north = boundary.total_bounds
 # Round the enclosing box outwards, retaining every full study cell and nearby stations.
@@ -23,6 +29,7 @@ endpoint = "https://overpass-api.de/api/interpreter"
 source = raw / "response.json"
 # The node query succeeded after whole station-XML requests returned HTTP 502.
 # Station area outlines are not counted as additional stations.
+# 2. Read or collect source records while preserving the retained snapshot.
 if not source.exists():
     response = requests.get(endpoint, params={"data": query}, timeout=90,
                             headers={"User-Agent": "RushcliffeGeospatialAssessment/0.1 (+https://github.com/eoghanjmkelly/geospatial-python-assement)"})
@@ -39,6 +46,7 @@ for element in payload["elements"]:
                     "geometry": Point(element["lon"], element["lat"])})
 features = gpd.GeoDataFrame(records, crs=4326)
 assert features.osm_id.is_unique
+# 3. Save results and retain the existing read-back/consistency checks.
 features.to_file(folder / "collected.geojson", driver="GeoJSON", index=False)
 provenance = {
     "processed_utc": datetime.now(timezone.utc).isoformat(), "endpoint": endpoint, "query": query,

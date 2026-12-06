@@ -1,4 +1,8 @@
-"""Count distinct addressable locations in existing H3 cells; retain external context."""
+"""Count distinct addressable locations in existing H3 cells; retain external context.
+
+Inputs: checked native/context UPRN points and original H3 cells.
+Outputs: distinct addressable-location counts, >20 flags and UPRN-to-H3 lookups.
+"""
 
 import json
 from pathlib import Path
@@ -9,15 +13,17 @@ import pandas as pd
 from shapely.geometry import Polygon
 
 
+# 1. Load the shared inputs; run Python scripts from the repository root.
 DEVELOPMENT_THRESHOLD = 20  # Strictly more than this number of addressable locations.
+# 2. Validate the original IDs and inputs before calculating measures.
 assert isinstance(DEVELOPMENT_THRESHOLD, int) and DEVELOPMENT_THRESHOLD >= 1
-folder = Path("sources/ordnance_survey/open_uprn")
+folder = Path("02_sources/ordnance_survey/open_uprn")
 provenance = json.loads((folder / "collection.json").read_text())
 assert provenance["complete_gb_supply_read"], "Do not replace unavailable counts with zeros."
 points = gpd.read_file(folder / "open_uprn_checked.gpkg")
 context_points = gpd.read_file(folder / "open_uprn_context_checked.gpkg")
-grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
-bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson").to_crs(4326)
+grid = gpd.read_file("01_study_area/rushcliffe_hex/rushcliffe_h3.gpkg").to_crs(27700)
+bbox = gpd.read_file("01_study_area/outputs/api_call_bbox.geojson").to_crs(4326)
 assert points.crs == context_points.crs == grid.crs
 assert points.UPRN.is_unique and context_points.UPRN.is_unique and grid.h3_id.is_unique
 assert set(points.UPRN).issubset(set(context_points.UPRN))
@@ -31,6 +37,7 @@ context = pd.concat([grid[["h3_id", "geometry"]], extra], ignore_index=True)
 joined = gpd.sjoin(context_points[["UPRN", "geometry"]], context, how="left", predicate="intersects")
 assert joined.h3_id.notna().all(), "Some checked UPRNs could not be assigned to a cell."
 ties = joined.loc[joined.UPRN.duplicated(keep=False), ["UPRN", "h3_id"]]
+# 3. Save results and retain the existing read-back/consistency checks.
 ties.to_csv(folder / "boundary_assignments.csv", index=False)
 # For exact shared-edge ties, prefer a native cell, then the alphabetically first ID.
 joined["native"] = joined.h3_id.isin(original_ids)
