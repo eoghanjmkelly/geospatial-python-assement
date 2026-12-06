@@ -17,6 +17,7 @@
   `Study_Area/rushcliffe_grid/` and `Study_Area/rushcliffe_hex/`.
 - Saved each grid's GeoJSON, CSV and GeoPackage beside its script, with a verified
   GeoPackage copy in `sources/processed_layers/` for the HTML map.
+- Switched the HTML map basemap to Esri World Street Map tiles with attribution.
 - Added `polygon-geohasher` and `h3` dependencies and included both grids as
   toggleable layers in the Folium QA map.
 - Added a shared `sources/processed_layers/` folder and standalone Folium QA mapper

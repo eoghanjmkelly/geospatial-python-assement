@@ -28,7 +28,7 @@ district_geometry = boundary.geometry.iloc[0]
 h3_boundary = h3.geo_to_h3shape(boundary_geometry)
 # Include every resolution-10 hexagon that overlaps any part of Rushcliffe.
 h3_ids = sorted(
-    h3.h3shape_to_cells_experimental(h3_boundary, res=10, contain="overlap")
+    h3.h3shape_to_cells_experimental(h3_boundary, res=9, contain="overlap")
 )
 # Convert each H3 boundary from (latitude, longitude) to polygon (x, y) order.
 h3_geometries = [

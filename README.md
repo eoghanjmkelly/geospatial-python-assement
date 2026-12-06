@@ -115,3 +115,5 @@ Reporting and further analysis require separate instructions.
   repository-root-relative input and output locations.
 - **6 December 2026:** Split Geohash and H3 generation into separate scripts in
   `Study_Area/rushcliffe_grid/` and `Study_Area/rushcliffe_hex/`.
+- **6 December 2026:** Switched the Folium basemap from OpenStreetMap tiles to
+  Esri World Street Map tiles, with Esri attribution.

@@ -111,3 +111,10 @@
 - **Validation:** Both scripts passed their cell, intersection and coverage checks;
   their local and shared GeoPackages passed read-back comparisons. The HTML map
   regenerated with the boundary, Geohash and H3 layers.
+
+## 2026-12-06 - Alternate map tile provider
+
+- Replaced the blocked OpenStreetMap tile endpoint with Esri World Street Map
+  tiles and added the provider's required attribution. CARTO was not used because
+  the installed Folium version warns that CARTO tiles require an API key.
+- Confirmed H3 uses resolution 10 in the separate hex-grid script.
