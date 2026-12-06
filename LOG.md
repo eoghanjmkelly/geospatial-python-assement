@@ -36,3 +36,78 @@
 - Source coordinates already use EPSG:27700, so the CRS conversion is an identity
   operation. The broad 300–500 km² range is a gross-error check, not an independent
   estimate. This stage makes no claims about suitability for development.
+
+## 2026-12-06 - Boundary QA script cleanup
+
+- Renamed the boundary script to `Study_Area/rushcliffe/rushcliffe_boundary_qa.py`.
+- Replaced the assertion-heavy checks and verbose field summary with explicit checks
+  for required fields, the expected district, EPSG:27700, valid polygon geometry,
+  agreement with the ONS area attribute and GeoPackage read-back.
+- Kept the original GeoJSON unchanged and removed the redundant CRS conversion;
+  the script now verifies that the source is already in British National Grid.
+- **Validation:** Ran the renamed script successfully. It confirmed one valid district,
+  EPSG:27700, area 409,223,764.53 m² and an unchanged saved GeoPackage.
+
+## 2026-12-06 - Processed layers and standalone mapping QA
+
+- Added `sources/processed_layers/` as the shared location for copies of QA-passed
+  GeoPackages. The boundary QA script now verifies its copy; the grid script reads
+  the current boundary output and verifies its copied grid.
+- Removed Folium map generation from the grid-processing script and added
+  `sources/mapping_qa/create_layers_map.py`. It discovers each GeoPackage and each
+  named layer in the shared folder, converts display copies to EPSG:4326, and adds
+  each as a separately toggleable map layer. Source files remain unchanged.
+- **Validation:** Boundary QA passed; grid QA retained 6,848 cells and reported no
+  uncovered area, outside area or overlaps. The mapper discovered both GeoPackages
+  and generated `sources/mapping_qa/processed_layers_map.html` with two map layers.
+
+## 2026-12-06 - Explicit input and output paths
+
+- Replaced all uses of `__file__` in the boundary, grid and mapping scripts with
+  explicit paths relative to the repository root. README now states that commands
+  must be run from that root.
+- Updated the mapper path to `outputs/mapping_qa/` to match the current workspace.
+- **Validation:** Re-ran the boundary, grid and map scripts from the repository root;
+  each completed using the documented explicit paths.
+
+## 2026-12-06 - Geohash and H3 comparison grids
+
+- Added the approved direct dependencies `polygon-geohasher==0.0.2` and `h3==4.5.1`.
+  The installed H3 version supports `h3shape_to_cells_experimental` with
+  `contain="overlap"`; `polygon_to_geohashes(..., inner=False)` also worked with
+  the actual Rushcliffe boundary.
+- Added one sequential script, `model/01_generate_grids.py`. It converts the
+  validated boundary to EPSG:4326 for cell selection, preserves complete cells,
+  measures their areas and geometric centres in EPSG:27700, and checks identifiers,
+  geometry, intersections and district coverage.
+- **Results:** Geohash precision 7 generated 29,665 unique cells with mean area
+  14,113.63 m². H3 resolution 10 generated 31,183 unique cells with mean area
+  13,388.37 m². Both grids have valid non-empty geometries, every cell intersects
+  Rushcliffe, and the uncovered district area is 0.000000 m².
+- Saved the four requested GeoJSON and CSV outputs. Updated the existing Folium map
+  to include the Geohash and H3 GeoJSONs as separate toggles; the generated HTML
+  includes three layers (boundary, Geohash and H3) and is approximately 35.5 MB.
+- **Validation:** Ran the generator and map script from the repository root. Both
+  completed successfully; all in-script assertions passed.
+
+## 2026-12-06 - Separate Geohash and H3 scripts
+
+- Kept only Geohash generation in `Study_Area/rushcliffe_grid/01_generate_grids.py`
+  and moved H3 generation into `Study_Area/rushcliffe_hex/01_create_rushcliffe_hex.py`.
+- Both scripts use the existing validated boundary, preserve full cells and native
+  IDs, and write their own GeoJSON and CSV outputs. The shared Folium map continues
+  to discover both outputs as independent layers.
+- **Validation:** Geohash generated 29,665 cells (mean 14,113.63 m²); H3 generated
+  31,183 cells (mean 13,388.37 m²). Both scripts passed all assertions, with every
+  cell intersecting Rushcliffe and zero uncovered area. The comparison map regenerated.
+
+## 2026-12-06 - Grid outputs beside their scripts
+
+- Changed both index generators to save GeoJSON, CSV and GeoPackage outputs in
+  their own `Study_Area/` folders. Each script reads back its local GeoPackage,
+  copies it into `sources/processed_layers/`, and verifies that mapped copy.
+- Updated the Folium mapper to use the processed GeoPackages only, avoiding a
+  second copy of the grids from the earlier root-level GeoJSON outputs.
+- **Validation:** Both scripts passed their cell, intersection and coverage checks;
+  their local and shared GeoPackages passed read-back comparisons. The HTML map
+  regenerated with the boundary, Geohash and H3 layers.

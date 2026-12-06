@@ -5,6 +5,8 @@ description = "Simple Rushcliffe boundary preparation and spatial grid"
 requires-python = ">=3.11,<3.12"
 dependencies = [
     "geopandas==1.2.1",
+    "h3==4.5.1",
+    "polygon-geohasher==0.0.2",
     "shapely==2.2.0",
     "folium==0.20.0",
 ]

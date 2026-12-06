@@ -11,6 +11,22 @@
 
 ## 2026-12-06
 
+- Added the Geohash precision-7 and H3 resolution-10 comparison grids, with GeoJSON
+  geometries, CSV centre/area tables and in-script spatial quality checks.
+- Split the index generation into separate Geohash and H3 scripts under
+  `Study_Area/rushcliffe_grid/` and `Study_Area/rushcliffe_hex/`.
+- Saved each grid's GeoJSON, CSV and GeoPackage beside its script, with a verified
+  GeoPackage copy in `sources/processed_layers/` for the HTML map.
+- Added `polygon-geohasher` and `h3` dependencies and included both grids as
+  toggleable layers in the Folium QA map.
+- Added a shared `sources/processed_layers/` folder and standalone Folium QA mapper
+  that discovers GeoPackage layers and displays them as separate toggleable layers.
+- Separated map generation from grid processing and updated the grid input to use
+  the current validated Rushcliffe boundary.
+- Replaced script-relative path discovery with explicit repository-root-relative
+  paths and placed the mapper in `outputs/mapping_qa/`.
+- Renamed the Rushcliffe boundary preparation script to `rushcliffe_boundary_qa.py`
+  and simplified its source, geometry, area and output checks.
 - Added the original official 2025 Rushcliffe boundary, one sequential preparation
   script and a validated GeoPackage in `sources/rushcliffe/`.
 - Documented the source, licence, basic environment setup and inline quality checks.
