@@ -1,0 +1,46 @@
+id,source_issue,projected_issue,area_change_m2
+Flood_Zones_2_3_Rivers_and_Sea.218995,Self-intersection[-1.23299180487805 52.801404],Self-intersection[451808.352621908 322925.14236738],0.04829501505450651
+Flood_Zones_2_3_Rivers_and_Sea.219462,Too few points in geometry component[-1.275002 52.85468],Too few points in geometry component[448916.358770492 328822.168269795],-7.105427357601002e-15
+Flood_Zones_2_3_Rivers_and_Sea.220007,Ring Self-intersection[-1.259437 52.804134],Self-intersection[450022.336022885 323210.1463699],4.221838025841862e-07
+Flood_Zones_2_3_Rivers_and_Sea.220008,Self-intersection[-1.259223 52.802713],Self-intersection[450038.390092053 323052.224476161],5.247784429229796e-09
+Flood_Zones_2_3_Rivers_and_Sea.220015,Self-intersection[-1.23843024996662 52.8042530024035],Self-intersection[451398.342768617 323255.723142532],0.10471394554497238
+Flood_Zones_2_3_Rivers_and_Sea.220019,Ring Self-intersection[-1.239137 52.804545],Self-intersection[451388.374207379 323770.196342812],8.422370956395753e-05
+Flood_Zones_2_3_Rivers_and_Sea.220020,Too few points in geometry component[-1.235636 52.802851],Too few points in geometry component[451628.375554977 323084.20764386],1.8189894035458565e-12
+Flood_Zones_2_3_Rivers_and_Sea.220022,Self-intersection[-1.240634 52.809499],Valid Geometry,0.0
+Flood_Zones_2_3_Rivers_and_Sea.220353,Too few points in geometry component[-1.273417 52.855317],Too few points in geometry component[449022.370304965 328894.10540761],0.0
+Flood_Zones_2_3_Rivers_and_Sea.221016,Self-intersection[-1.25447100230326 52.9019459170825],Self-intersection[450244.339996676 334094.184222708],0.0003777839883696288
+Flood_Zones_2_3_Rivers_and_Sea.221199,Too few points in geometry component[-1.280994 52.9253],Too few points in geometry component[448434.288741808 336673.928036988],0.0
+Flood_Zones_2_3_Rivers_and_Sea.221218,Too few points in geometry component[-1.284989 52.922953],Too few points in geometry component[448168.316712917 336410.164133163],0.0
+Flood_Zones_2_3_Rivers_and_Sea.221227,Too few points in geometry component[-1.276004 52.942711],Too few points in geometry component[448750.227270687 338614.121086552],3.410605131648481e-13
+Flood_Zones_2_3_Rivers_and_Sea.221235,Too few points in geometry component[-1.276026 52.943197],Too few points in geometry component[448748.203886954 338668.169576952],5.684341886080802e-14
+Flood_Zones_2_3_Rivers_and_Sea.221244,Too few points in geometry component[-1.276234 52.943162],Too few points in geometry component[448734.265744521 338664.135242153],2.1827872842550278e-11
+Flood_Zones_2_3_Rivers_and_Sea.221246,Too few points in geometry component[-1.276283 52.940266],Too few points in geometry component[448734.219302077 338341.94659066],-4.547473508864641e-13
+Flood_Zones_2_3_Rivers_and_Sea.221304,Too few points in geometry component[-1.161252 52.93144],Too few points in geometry component[456476.14091783 337444.227874939],0.0
+Flood_Zones_2_3_Rivers_and_Sea.222489,Too few points in geometry component[-1.142485 52.992704],Too few points in geometry component[457656.196344781 344274.187797743],1.1368683772161603e-13
+Flood_Zones_2_3_Rivers_and_Sea.222497,Too few points in geometry component[-1.17664 52.982859],Too few points in geometry component[455376.218820299 343152.166335399],-4.547473508864641e-13
+Flood_Zones_2_3_Rivers_and_Sea.222521,Too few points in geometry component[-1.156983 52.987504],Too few points in geometry component[456689.861482886 343684.20234292],2.1827872842550278e-11
+Flood_Zones_2_3_Rivers_and_Sea.222522,Too few points in geometry component[-1.154858 52.987776],Too few points in geometry component[456832.15586789 343716.137695907],4.547473508864641e-12
+Flood_Zones_2_3_Rivers_and_Sea.222523,Too few points in geometry component[-1.151004 52.98827],Too few points in geometry component[457090.222124031 343774.144450002],1.3642420526593924e-12
+Flood_Zones_2_3_Rivers_and_Sea.222528,Too few points in geometry component[-1.144287 52.992016],Too few points in geometry component[457536.155763876 344196.209925248],2.2737367544323206e-13
+Flood_Zones_2_3_Rivers_and_Sea.223845,Self-intersection[-0.815383 52.9378289073634],Self-intersection[479712.256583506 338482.398043915],0.00023251367383636534
+Flood_Zones_2_3_Rivers_and_Sea.223940,Too few points in geometry component[-0.988141 52.986961],Too few points in geometry component[468024.960585312 343770.267703259],0.0
+Flood_Zones_2_3_Rivers_and_Sea.224013,Too few points in geometry component[-0.999888 53.010307],Too few points in geometry component[467200.190852029 346356.231463973],0.0
+Flood_Zones_2_3_Rivers_and_Sea.224015,Ring Self-intersection[-0.996093 53.008117],Self-intersection[467458.21972749 346116.170841672],1.0913936421275139e-11
+Flood_Zones_2_3_Rivers_and_Sea.224021,Too few points in geometry component[-0.993258 53.00955],Too few points in geometry component[467646.20269438 346278.243869222],0.0
+Flood_Zones_2_3_Rivers_and_Sea.224026,Too few points in geometry component[-0.995555 53.010756],Too few points in geometry component[467490.20792507 346410.239821916],0.0
+Flood_Zones_2_3_Rivers_and_Sea.224082,Too few points in geometry component[-1.007902 53.014419],Too few points in geometry component[466656.177378541 346806.187894656],1.0913936421275139e-11
+Flood_Zones_2_3_Rivers_and_Sea.224087,Too few points in geometry component[-1.007651 53.012367],Too few points in geometry component[466676.173705192 346578.154852984],-1.8189894035458565e-12
+Flood_Zones_2_3_Rivers_and_Sea.224095,Self-intersection[-1.00505300645161 53.012524883871],Self-intersection[466850.230569665 346598.132102486],8.029514719964936e-05
+Flood_Zones_2_3_Rivers_and_Sea.224201,Too few points in geometry component[-0.904979 53.036027],Too few points in geometry component[473524.270027203 349310.301480637],1.1368683772161603e-13
+Flood_Zones_2_3_Rivers_and_Sea.224316,Too few points in geometry component[-1.055498 53.023226],Too few points in geometry component[463450.188713324 347742.792154586],0.0032963940175250173
+Flood_Zones_2_3_Rivers_and_Sea.224319,Self-intersection[-1.06023856204382 53.0232579927007],Self-intersection[463132.174388183 347742.174986004],0.00019214960047975183
+Flood_Zones_2_3_Rivers_and_Sea.224321,Ring Self-intersection[-1.053126 53.022734],Valid Geometry,-7.275957614183426e-12
+Flood_Zones_2_3_Rivers_and_Sea.224326,Self-intersection[-1.066555 53.023631],Self-intersection[462707.966844143 347778.137205471],7.734342943876982e-09
+Flood_Zones_2_3_Rivers_and_Sea.224615,Too few points in geometry component[-1.039925 52.988684],Too few points in geometry component[464546.144531584 343914.176733844],1.8189894035458565e-12
+Flood_Zones_2_3_Rivers_and_Sea.224618,Too few points in geometry component[-1.047003 52.990629],Too few points in geometry component[464068.144089981 344124.207027699],0.0
+Flood_Zones_2_3_Rivers_and_Sea.224619,Too few points in geometry component[-1.041337 52.989504],Too few points in geometry component[464450.142253877 344004.126932866],0.000305961719732295
+Flood_Zones_2_3_Rivers_and_Sea.224684,Too few points in geometry component[-0.807311 52.942405],Too few points in geometry component[480246.27840328 339000.410324362],-2.9103830456733704e-11
+Flood_Zones_2_3_Rivers_and_Sea.225470,Self-intersection[-0.811256002271057 52.9418149182419],Self-intersection[479982.506040126 338930.383630244],0.002142759032722097
+Flood_Zones_2_3_Rivers_and_Sea.225472,Too few points in geometry component[-0.812242 52.943299],Too few points in geometry component[479913.281616763 339094.363995857],0.0
+Flood_Zones_2_3_Rivers_and_Sea.225701,Too few points in geometry component[-0.796853 52.938524],Too few points in geometry component[480956.264921015 338580.423043976],1.4551915228366852e-11
+Flood_Zones_2_3_Rivers_and_Sea.225702,Too few points in geometry component[-0.802218 52.94354],Too few points in geometry component[480586.409838939 339132.361665696],0.008201662283681799

@@ -103,6 +103,11 @@ east = max(bounds[2] for bounds in layer_bounds)
 north = max(bounds[3] for bounds in layer_bounds)
 # Zoom the map to include every loaded processed layer.
 inspection_map.fit_bounds([[south, west], [north, east]])
+# Whole source polygons can extend far beyond Rushcliffe; start the inspection at the study area.
+api_bbox_file = Path("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
+if api_bbox_file.exists():
+    west, south, east, north = gpd.read_file(api_bbox_file).total_bounds
+    inspection_map.fit_bounds([[south, west], [north, east]])
 # Add checkboxes so each processed layer can be switched on or off independently.
 folium.LayerControl(collapsed=False).add_to(inspection_map)
 

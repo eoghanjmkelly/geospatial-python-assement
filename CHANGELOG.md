@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added current Flood Zone 2 collection, audited geometry corrections and verified
+  H3 area measurements. Large flood source snapshots and GeoPackages stay local.
 - Added the API bounding box and Green Belt collection, QA and full-cell area
   aggregation; added approved Requests and updated the shared inspection map path.
 - Added the dissolved full-cell API search boundary and provider/dataset folders,

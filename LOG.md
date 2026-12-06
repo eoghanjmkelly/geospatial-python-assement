@@ -158,3 +158,31 @@
 - **Git:** Boundary task committed as `8dde840`; HTTPS push failed because local
   Git has no credentials. The connected GitHub plugin is authenticated; checking
   whether it can publish the verified work without changing repository visibility.
+
+## 2026-12-06 - Flood Zone 2
+
+- Used the EA's current combined Flood Zones OGC API with the saved bounding box
+  and `flood_zone = 'FZ2'`. Retained all 1,405 source features over two pages; IDs
+  are unique and the returned count matches the API total. The retired services
+  were not used. This current FZ2 band excludes the separately classified FZ3.
+- **QA:** No missing/empty geometries or missing core attributes; all records have
+  river as their source. Found 45 invalid source geometries. Recorded source and
+  projected validity reasons and per-feature area changes in `geometry_corrections.csv`.
+  Explicit structure-based `make_valid` removed collapsed zero-area remnants and
+  corrected tiny self-intersections: summed absolute area change 0.167923 m².
+  Checks require polygon results, no empties, <1 m² change per feature and <5 m² total.
+  No original response was edited. Excluded 692 bounding-box false positives, listed
+  in `outside_study_area.csv`; retained 713 full polygons and verified GeoPackages.
+- The first union/overlay attempt processed large distant polygon sections and
+  was stopped. The final script clips only a temporary constraint copy to the grid
+  bounds, unions overlaps, and separates disconnected polygon parts for the spatial
+  index. Checked sources and H3 cells remain intact. This changes no within-cell area.
+- **Aggregation:** 4,605 H3 rows, 1,764 cells with FZ2 coverage, 15,838,334.29 m²
+  total; maximum 96.991542%. Coverage totals reconcile independently within 0.1 m².
+  The shared HTML regenerated with five layers; initial view uses study-area bounds.
+- Large flood responses (about 42 MB) and checked GeoPackages remain local and
+  are excluded from Git. Scripts, provenance, correction/exclusion audits and H3
+  measurements are versioned. Collector guards check actual raw pages so a fresh
+  checkout containing only provenance can still collect the data.
+- **Limitations:** Present-day rivers/sea hazard ignoring defences; not an individual
+  property flood assessment. Other flood sources and climate change are not included.

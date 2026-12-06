@@ -10,11 +10,11 @@ import requests
 
 folder = Path("sources/planning_data/green_belt/raw")
 # Preserve original responses; rename an existing raw folder before refreshing.
-assert not folder.exists(), "Retain/rename the existing raw folder before recollecting."
+assert not list(folder.glob("page_*.geojson")), "Retain/rename existing raw responses before recollecting."
 bbox = gpd.read_file("Study_Area/rushcliffe_hex/api_call_bbox.geojson")
 assert len(bbox) == 1 and bbox.crs.to_epsg() == 4326
 assert bbox.geometry.is_valid.all() and not bbox.geometry.is_empty.any()
-folder.mkdir(parents=True)
+folder.mkdir(parents=True, exist_ok=True)
 metadata = requests.get("https://www.planning.data.gov.uk/dataset/green-belt.json", timeout=60)
 metadata.raise_for_status()
 (folder / "dataset.json").write_bytes(metadata.content)

@@ -44,3 +44,10 @@ Thumbs.db
 /data/intermediate/
 /data/output/
 *.html
+
+# Large flood snapshots and checked copies stay local; retain scripts, provenance and H3 CSVs.
+/sources/environment_agency/*/raw/page_*.geojson
+/sources/environment_agency/*/*_checked.gpkg
+/sources/processed_layers/environment_agency_*.gpkg
+# Manual national OS Open UPRN input is retained locally, never committed.
+/sources/ordnance_survey/open_uprn/raw/*.csv

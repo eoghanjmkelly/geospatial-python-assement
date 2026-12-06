@@ -127,6 +127,19 @@ is an annual-return snapshot and may lag local changes. It is not a suitability 
 Source: [Planning Data Green Belt](https://www.planning.data.gov.uk/dataset/green-belt),
 Open Government Licence v3.0; contains OS data © Crown copyright and database right 2026.
 
+Flood Zone scripts follow the same three-step order under
+`sources/environment_agency/flood_zone_2/` and `flood_zone_3/`. They query the
+[current Environment Agency Flood Zones service](https://environment.data.gov.uk/dataset/04532375-a198-476e-985e-0579a0a11b47).
+The current FZ2 band excludes FZ3; do not interpret it as the older combined FZ2+FZ3
+extent. Variables are `flood_zone_2_area_m2`, `flood_zone_2_pct` and the corresponding
+Zone 3 names. They describe present-day river/sea hazard ignoring defences, not
+surface-water or future-climate flood risk. Tiny topology corrections are explicitly
+audited in `geometry_corrections.csv`, with strict area-change checks; excluded
+bounding-box false positives are listed separately. Large raw flood pages and
+checked GeoPackages stay local and are excluded from Git. Their provenance,
+audits, scripts and H3 CSVs are versioned. Contains Environment Agency information
+© Environment Agency and/or database right 2025, Open Government Licence v3.0.
+
 ## Licence and interpretation
 
 [ONS licensing terms](https://www.ons.gov.uk/methodology/geography/licences)
