@@ -248,17 +248,19 @@ There are no new dependencies, scores, statistical proximity variables or saved 
   of at least one and strictly more than 20 respectively. Change
   `DEVELOPMENT_THRESHOLD` near the top of the script to change the latter measure
   and its column name. The same ordinary H3 search accepts extra counted external
-  IDs as seeds. The actual UPRN CSV is still missing, so both output columns are
-  currently null. Concentration is a development proxy, not an urban classification.
+  IDs as seeds from the verified context counts. Both ordinary fields are complete.
+  Concentration is a development proxy, not an urban classification.
 - **`road_network_proximity.csv`:** `road_access_steps` measures steps to the
   nearest eligible road cell. The graph includes temporary cells and collected
   roads across the API box, beyond the administrative boundary and saved grid.
   Roads must meet the common H3 edge to connect neighbouring occupied cells;
   all equally nearest entrance cells are retained. Destination searches attach
-  stations/amenities to their nearest roads, then expand the lowest total cost
+  UPRNs, stations and amenities to their nearest roads, then expand the lowest total cost
   first using multi-source Dijkstra search. Every road edge costs one step;
   initial access and final exit steps are included. A destination in the starting
-  cell is zero. Stations, schools, doctors, hospitals, combined healthcare,
+  cell is zero. `uprn_road_steps` and `uprn_over_20_road_steps` target at least one
+  and strictly more than 20 UPRNs. Match `DEVELOPMENT_THRESHOLD` in aggregation
+  and both proximity scripts if changing it. Stations, schools, doctors, hospitals, combined healthcare,
   pharmacies, supermarkets, convenience stores and parks each have ordinary
   `*_steps` and approximate `*_road_steps` fields. Seeds use whole-geometry presence
   from the context table, including external facilities. `collection_edge_steps`
@@ -277,8 +279,9 @@ entrances and disconnected adjacent roads. The road graph has 96 components;
 252 origins lack routes to most destinations under the nearest-road attachment
 rule (243 for convenience stores; 220 for parks). Keep those nulls. Diagnostics,
 including component membership, unreachable origins and valid/null/min/median/max
-step summaries, are in `outputs/data_preparation_qa/`. UPRN proximity still requires
-its missing source counts.
+step summaries, are in `outputs/data_preparation_qa/`. Any-UPRN road steps are
+complete; the >20 proxy has 220 graph-unreachable origins (4.78%). These nulls are
+explained by component membership under the nearest-road attachment rule.
 
 ## Census age demographics
 
@@ -307,25 +310,26 @@ evidence that young-adult concentration implies housing need.
 ## Combined dataset ready for the next stage
 
 Run `python model/01_combine_data.py` from the repository root. It starts with the
-saved native H3 IDs and area, then left-joins the ten available source H3 tables
+saved native H3 IDs and area, then left-joins the eleven available source H3 tables
 and three proximity tables with one-to-one validation. It writes:
 
-- `model/outputs/h3_modelling_dataset.csv`: **4,605 rows and 131 columns**, with no geometry.
+- `model/outputs/h3_modelling_dataset.csv`: **4,605 rows and 140 columns**, with no geometry.
 - `model/outputs/data_dictionary.csv`: field meanings, source paths, units and null meanings.
 - `model/outputs/join_summary.csv`: matches and variables from each input.
-- `model/outputs/missing_values.csv`: valid/null counts for every field.
+- `model/outputs/missing_values.csv`: valid/null counts and null percentages for every field.
 
 All features are numeric in an ordinary `pandas.read_csv` result; boolean flags
 are encoded as 0/1 while missing flags remain missing. Original measurements,
 counts, estimates and H3 steps are retained. Coverage/age percentage checks allow
 only floating-point rounding at 100%; values are not clipped or imputed.
 
-There are **13,664 null entries across 20 fields**: 9,210 in the two unavailable
-UPRN proximity fields, 2,227 unreachable road accessibility values and 2,227
-corresponding unassessed boundary flags. No UPRN count field is invented. All
-remaining fields are complete, including ages 20–34. Source true zeros, unavailable
-counts and graph-unreachable routes remain distinct. See
-`outputs/data_preparation_qa/` for source counts, component diagnostics and step summaries.
+There are **4,894 null entries across 20 fields**: 2,447 unreachable road
+accessibility values and 2,447 corresponding unassessed boundary flags. All UPRN
+counts, flags and ordinary distances are complete, as are ages 20–34 and all other
+source variables. The >20 road proxy has 220 nulls; the existing amenity/station
+routes retain their documented component-related nulls. Source zeros and
+graph-unreachable routes remain distinct. See `outputs/data_preparation_qa/`
+for source counts, component diagnostics and step summaries.
 
 This is a preparation dataset, not a suitability model. No EDA, feature selection,
 PCA, imputation, scoring or weights have been implemented.

@@ -530,3 +530,34 @@
   boolean flags; these represent addressable locations, not households or homes.
   Context edge cells remain partly collected. Point-level files/lookups and national
   archive stay locally retained and Git-ignored; H3 summaries/provenance are versioned.
+
+## 2026-12-06 - Complete UPRN proximity, audit missingness and combine
+
+- Ordinary multi-source BFS now uses the verified native and context UPRN counts.
+  Added any-UPRN and strictly >20 targets to the existing road graph search, with
+  initial access and final exit costs. Ordinary UPRN fields remain solely in script
+  02; road fields and boundary uncertainty flags remain in script 03. No routing
+  framework or statistical-variable proximity was introduced.
+- Four UPRN measures (valid/null/min/median/max): ordinary any 4605/0/0/0/3;
+  ordinary >20 4605/0/0/2/9; road any 4605/0/0/0/4; road >20 4385/220/0/2/16.
+  Exact seed/zero checks passed for both categories and both methods; threshold
+  routes cannot be shorter than any-UPRN routes, and road cannot beat ordinary.
+- Independently checked every available destination's route nulls against component
+  membership. All are explained by no qualifying destination attached to any of
+  the origin's nearest road components; retained these nulls, not invented links.
+  Added this assertion to the existing script and a plain-language audit reason.
+  The graph remains 5,183 road cells, 7,968 links, 96 components. Station/amenity
+  destination sources are populated, all ordinary distances are complete, and
+  existing road-route null totals are unchanged.
+- All three proximity outputs preserve the original 4,605 IDs exactly once, with
+  integral nonnegative steps. All four planning/flood zero sets match positive
+  source coverage. Existing source measurements and native H3 files passed
+  SHA-256 comparison unchanged. Sorted the component-cell audit for stable output.
+- Fourteen one-to-one joins regenerate 4,605 rows and 140 fields, including counts,
+  flags, all four UPRN proximities, stations/amenities and complete age estimates.
+  Saved/printed null counts and percentages for every field; step summaries also
+  include null percentages. Remaining 4,894 missing entries are 2,447 explained
+  road routes plus their 2,447 boundary flags, across 20 fields. No unexplained
+  missingness remains to block EDA; no values were imputed or source fields altered.
+- UPRN collection committed locally as `4133dbc`; required push failed because
+  HTTPS Git has no username/credentials. Remote history was not overwritten.

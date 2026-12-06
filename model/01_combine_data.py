@@ -26,7 +26,7 @@ for path in files:
     columns = [column for column in data if column != "h3_id"]
     assert not set(columns) & set(combined.columns), f"Conflicting column names: {path}"
     for column in columns:
-        if column.endswith(("_present", "_limited")):
+        if column.endswith(("_present", "_limited")) or (column.startswith("uprn_") and column.endswith("plus")):
             # Encode flags as 0/1 for ordinary pandas CSV use, preserving every missing value.
             flags = data[column].map({True: 1, False: 0, "True": 1, "False": 0}).astype("Int64")
             assert flags.notna().sum() == data[column].notna().sum(), f"Invalid flag: {column}"
@@ -71,7 +71,15 @@ for column in combined:
     units = "identifier"
     meaning = "Native resolution-9 H3 identifier"
     null_reason = "No missing values expected"
-    if column.endswith(("_present", "_limited")):
+    if column.startswith("uprn_") and column.endswith("plus"):
+        units = "flag (0=no, 1=yes)"
+        threshold = column.removeprefix("uprn_").removesuffix("plus")
+        meaning = f"More than {threshold} addressable locations; development proxy, not an official urban classification"
+    elif column == "uprn_count":
+        units = "addressable locations"
+        meaning = "Distinct OS Open UPRNs; not households, occupied homes or residential-only locations"
+        null_reason = "Unavailable or incomplete source collection; verified empty cells have zero"
+    elif column.endswith(("_present", "_limited")):
         units = "flag (0=no, 1=yes)"
         meaning = "Mapped geometry present in cell" if column.endswith("_present") else "Potential source-extent effect; not a corrected distance"
         null_reason = "Unavailable source/presence coverage" if column.endswith("_present") else "Boundary effect unassessed when the corresponding distance is unavailable"
@@ -120,17 +128,19 @@ for column in combined:
 pd.DataFrame(dictionary).to_csv(output_folder / "data_dictionary.csv", index=False)
 missing = pd.DataFrame({"field": combined.columns, "valid": combined.notna().sum().to_numpy(),
                         "null": combined.isna().sum().to_numpy()})
+missing["null_pct"] = 100 * missing["null"] / len(combined)
 missing.to_csv(output_folder / "missing_values.csv", index=False)
 proximity_summary = []
 for column in combined:
     if column.endswith("_steps"):
         values = combined[column].dropna()
         proximity_summary.append({"field": column, "valid": len(values), "null": len(combined) - len(values),
+                                  "null_pct": 100 * (len(combined) - len(values)) / len(combined),
                                   "minimum": values.min(), "median": values.median(), "maximum": values.max(),
                                   "source": sources[column]})
 qa_folder = Path("outputs/data_preparation_qa")
 qa_folder.mkdir(parents=True, exist_ok=True)
 pd.DataFrame(proximity_summary).to_csv(qa_folder / "proximity_summary.csv", index=False)
 print(f"Saved {output}: {len(saved):,} rows, {len(saved.columns)} columns, {int(saved.isna().sum().sum()):,} null entries.")
-print(missing.loc[missing['null'].gt(0)].to_string(index=False))
-print("Data preparation only: no imputation, feature selection, weights, scores or EDA.")
+print(missing.to_string(index=False, float_format=lambda value: f"{value:.2f}"))
+print("No imputation, feature selection, weights or scores applied to this preparation dataset.")

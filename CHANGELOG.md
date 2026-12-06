@@ -11,6 +11,9 @@
 
 ## 2026-12-06
 
+- Completed all four UPRN proximity measures, explained graph-unreachable routes,
+  and rebuilt the 140-field combined dataset with per-field null percentages.
+
 - Completed official Open UPRN download, coordinate/identifier QA, distinct native
   and context counts, threshold flags and locally retained validation lookups.
 

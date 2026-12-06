@@ -1,253 +1,253 @@
-h3_id,road_access_steps,nearest_road_components,railway_station_road_steps_unreachable,school_road_steps_unreachable,doctors_road_steps_unreachable,hospital_road_steps_unreachable,healthcare_road_steps_unreachable,pharmacy_road_steps_unreachable,supermarket_road_steps_unreachable,convenience_road_steps_unreachable,park_road_steps_unreachable
-89194340027ffff,0,15,True,True,True,True,True,True,True,True,True
-89194340037ffff,1,15,True,True,True,True,True,True,True,True,True
-89194340243ffff,0,18,True,True,True,True,True,True,True,True,True
-89194340247ffff,1,18,True,True,True,True,True,True,True,True,True
-8919434024fffff,1,18,True,True,True,True,True,True,True,True,True
-89194340253ffff,0,18,True,True,True,True,True,True,True,True,True
-89194340257ffff,1,18,True,True,True,True,True,True,True,True,True
-8919434025bffff,0,18,True,True,True,True,True,True,True,True,True
-891943402cbffff,0,18,True,True,True,True,True,True,True,True,True
-891943402cfffff,1,18,True,True,True,True,True,True,True,True,True
-89194341083ffff,0,22,True,True,True,True,True,True,True,True,True
-89194341087ffff,0,22,True,True,True,True,True,True,True,True,True
-891943411afffff,2,29,True,True,True,True,True,True,True,True,True
-89194341483ffff,1,23;24,True,True,True,True,True,True,True,True,True
-89194341487ffff,0,23,True,True,True,True,True,True,True,True,True
-8919434148bffff,1,24,True,True,True,True,True,True,True,True,True
-89194341493ffff,0,24,True,True,True,True,True,True,True,True,True
-89194341497ffff,1,23;24,True,True,True,True,True,True,True,True,True
-8919434149bffff,0,24,True,True,True,True,True,True,True,True,True
-891943414d7ffff,1,24,True,True,True,True,True,True,True,True,True
-89194341523ffff,1,18,True,True,True,True,True,True,True,True,True
-89194341527ffff,0,18,True,True,True,True,True,True,True,True,True
-8919434152fffff,1,18,True,True,True,True,True,True,True,True,True
-89194341583ffff,0,25,True,True,True,True,True,True,True,True,True
-89194341cc3ffff,0,29,True,True,True,True,True,True,True,True,True
-89194341ccbffff,1,29,True,True,True,True,True,True,True,True,True
-89194341cdbffff,1,29,True,True,True,True,True,True,True,True,True
-89194343007ffff,1,31,True,True,True,True,True,True,True,True,True
-8919434300fffff,1,31,True,True,True,True,True,True,True,True,True
-89194343023ffff,0,31,True,True,True,True,True,True,True,True,True
-89194343027ffff,1,31,True,True,True,True,True,True,True,True,True
-8919434302bffff,0,31,True,True,True,True,True,True,True,True,True
-8919434302fffff,1,31,True,True,True,True,True,True,True,True,True
-8919434303bffff,0,31,True,True,True,True,True,True,True,True,True
-89194343063ffff,0,32,True,True,True,True,True,True,True,True,True
-89194343067ffff,0,31,True,True,True,True,True,True,True,True,True
-8919434306bffff,0,32,True,True,True,True,True,True,True,True,True
-8919434306fffff,1,31;32,True,True,True,True,True,True,True,True,True
-89194343073ffff,1,32,True,True,True,True,True,True,True,True,True
-89194343077ffff,1,31;32,True,True,True,True,True,True,True,True,True
-8919434307bffff,1,32,True,True,True,True,True,True,True,True,True
-8919434310bffff,1,33,True,True,True,True,True,True,True,True,True
-89194343143ffff,1,33,True,True,True,True,True,True,True,True,True
-89194343147ffff,1,33,True,True,True,True,True,True,True,True,True
-8919434314bffff,2,33,True,True,True,True,True,True,True,True,True
-89194343153ffff,1,33,True,True,True,True,True,True,True,True,True
-89194343157ffff,0,33,True,True,True,True,True,True,True,True,True
-8919434315bffff,2,31;33,True,True,True,True,True,True,True,True,True
-89194343207ffff,2,24,True,True,True,True,True,True,True,True,True
-8919434320fffff,2,24,True,True,True,True,True,True,True,True,True
-89194343217ffff,3,24,True,True,True,True,True,True,True,True,True
-89194343223ffff,0,24,True,True,True,True,True,True,True,True,True
-89194343227ffff,1,24,True,True,True,True,True,True,True,True,True
-8919434322bffff,0,24,True,True,True,True,True,True,True,True,True
-8919434322fffff,1,24,True,True,True,True,True,True,True,True,True
-89194343233ffff,1,24,True,True,True,True,True,True,True,True,True
-89194343237ffff,0,24,True,True,True,True,True,True,True,True,True
-8919434323bffff,1,24,True,True,True,True,True,True,True,True,True
-89194343263ffff,1,24,True,True,True,True,True,True,True,True,True
-89194343267ffff,0,24,True,True,True,True,True,True,True,True,True
-8919434326fffff,1,24,True,True,True,True,True,True,True,True,True
-89194343273ffff,2,24,True,True,True,True,True,True,True,True,True
-89194343277ffff,1,24,True,True,True,True,True,True,True,True,True
-891943432a3ffff,2,24;32,True,True,True,True,True,True,True,True,True
-891943432a7ffff,1,24;32,True,True,True,True,True,True,True,True,True
-891943432abffff,2,24,True,True,True,True,True,True,True,True,True
-891943432afffff,1,24,True,True,True,True,True,True,True,True,True
-891943432b3ffff,2,32,True,True,True,True,True,True,True,True,True
-891943432b7ffff,1,32,True,True,True,True,True,True,True,True,True
-891943432bbffff,3,24;32,True,True,True,True,True,True,True,True,True
-89194343343ffff,1,23,True,True,True,True,True,True,True,True,True
-8919434334bffff,0,23,True,True,True,True,True,True,True,True,True
-89194343353ffff,1,24,True,True,True,True,True,True,True,True,True
-8919434335bffff,1,23,True,True,True,True,True,True,True,True,True
-89194343383ffff,1,24,True,True,True,True,True,True,True,True,True
-89194343387ffff,2,24,True,True,True,True,True,True,True,True,True
-8919434338bffff,0,24,True,True,True,True,True,True,True,True,True
-8919434338fffff,1,24,True,True,True,True,True,True,True,True,True
-89194343393ffff,1,31,True,True,True,True,True,True,True,True,True
-89194343397ffff,2,24;31,True,True,True,True,True,True,True,True,True
-8919434339bffff,1,24;31,True,True,True,True,True,True,True,True,True
-891943433c3ffff,0,24,True,True,True,True,True,True,True,True,True
-891943433c7ffff,0,24,True,True,True,True,True,True,True,True,True
-891943433cbffff,0,24,True,True,True,True,True,True,True,True,True
-891943433cfffff,1,24,True,True,True,True,True,True,True,True,True
-891943433d3ffff,1,24;32,True,True,True,True,True,True,True,True,True
-891943433d7ffff,1,24,True,True,True,True,True,True,True,True,True
-891943433dbffff,0,24,True,True,True,True,True,True,True,True,True
-89194348243ffff,1,34,True,True,True,True,True,True,True,True,True
-8919434824bffff,0,34,True,True,True,True,True,True,True,True,True
-8919434824fffff,1,34;38,True,True,True,True,True,True,True,True,True
-8919434826bffff,1,37;38,True,True,True,True,True,True,True,True,True
-8919434826fffff,1,37,True,True,True,True,True,True,True,True,True
-8919434827bffff,1,38,True,True,True,True,True,True,True,True,True
-89194348453ffff,1,47,True,True,True,True,True,True,True,True,True
-89194348457ffff,2,47,True,True,True,True,True,True,True,True,True
-8919434845bffff,1,47,True,True,True,True,True,True,True,True,True
-891943484cbffff,1,47,True,True,True,True,True,True,True,True,True
-891943484cfffff,2,47,True,True,True,True,True,True,True,True,True
-89194348663ffff,0,35,True,True,True,True,True,True,True,True,True
-89194348e1bffff,1,36,True,True,True,True,True,True,True,True,True
-89194348e47ffff,0,36,True,True,True,True,True,True,True,True,True
-89194348e4bffff,1,36,True,True,True,True,True,True,True,True,True
-89194348e4fffff,0,36,True,True,True,True,True,True,True,True,True
-891943491b3ffff,0,34,True,True,True,True,True,True,True,True,True
-891943491b7ffff,0,38,True,True,True,True,True,True,True,True,True
-89194349c13ffff,0,40,True,True,True,True,True,True,True,True,True
-89194349c17ffff,0,39,True,True,True,True,True,True,True,True,True
-89194349c8bffff,1,37;40,True,True,True,True,True,True,True,True,True
-89194349c8fffff,1,39;40,True,True,True,True,True,True,True,True,True
-89194349cd7ffff,1,37,True,True,True,True,True,True,True,True,True
-8919434a013ffff,3,45,True,True,True,True,True,True,True,True,False
-8919434a083ffff,2,43;45,True,True,True,True,True,True,True,True,False
-8919434a087ffff,2,43,True,True,True,True,True,True,True,True,False
-8919434a08bffff,2,45,True,True,True,True,True,True,True,True,False
-8919434a08fffff,3,43;45,True,True,True,True,True,True,True,True,False
-8919434a093ffff,1,43;45,True,True,True,True,True,True,True,True,False
-8919434a097ffff,1,43,True,True,True,True,True,True,True,True,False
-8919434a09bffff,1,45,True,True,True,True,True,True,True,True,False
-8919434a0c3ffff,3,44;45,True,True,True,True,True,True,True,True,False
-8919434a0c7ffff,3,45,True,True,True,True,True,True,True,True,False
-8919434a0d3ffff,2,44;45,True,True,True,True,True,True,True,True,False
-8919434a0d7ffff,2,45,True,True,True,True,True,True,True,True,False
-8919434a0dbffff,3,44;45,True,True,True,True,True,True,True,True,False
-8919434a423ffff,0,42,True,True,True,True,True,True,True,True,False
-8919434a427ffff,0,43,True,True,True,True,True,True,True,True,False
-8919434a42bffff,1,42;43;45,True,True,True,True,True,True,True,True,False
-8919434a42fffff,0,43,True,True,True,True,True,True,True,True,False
-8919434a447ffff,0,44,True,True,True,True,True,True,True,True,False
-8919434a44fffff,1,44,True,True,True,True,True,True,True,True,False
-8919434a463ffff,0,45,True,True,True,True,True,True,True,True,False
-8919434a467ffff,0,45,True,True,True,True,True,True,True,True,False
-8919434a46bffff,1,44;45,True,True,True,True,True,True,True,True,False
-8919434a46fffff,1,45,True,True,True,True,True,True,True,True,False
-8919434a477ffff,0,45,True,True,True,True,True,True,True,True,False
-8919434a47bffff,0,44,True,True,True,True,True,True,True,True,False
-8919434a52bffff,0,46,True,True,True,True,True,True,True,True,True
-8919434a54bffff,2,43,True,True,True,True,True,True,True,True,False
-8919434a55bffff,1,43,True,True,True,True,True,True,True,True,False
-8919434a637ffff,4,44;45,True,True,True,True,True,True,True,True,False
-8919434a6a3ffff,2,44,True,True,True,True,True,True,True,True,False
-8919434a6a7ffff,2,44;45,True,True,True,True,True,True,True,True,False
-8919434a6afffff,3,44;45,True,True,True,True,True,True,True,True,False
-8919434a6b7ffff,1,44,True,True,True,True,True,True,True,True,False
-8919434b067ffff,1,50,True,True,True,True,True,True,True,True,True
-8919434b06bffff,1,48,True,True,True,True,True,True,True,True,True
-8919434b06fffff,1,50,True,True,True,True,True,True,True,True,True
-8919434b127ffff,0,47,True,True,True,True,True,True,True,True,True
-8919434b383ffff,1,50,True,True,True,True,True,True,True,True,True
-8919434b393ffff,1,50,True,True,True,True,True,True,True,True,True
-8919434b39bffff,0,50,True,True,True,True,True,True,True,True,True
-8919434b587ffff,0,51,True,True,True,True,True,True,True,True,True
-89194350127ffff,1,55,True,True,True,True,True,True,True,True,True
-8919435012fffff,1,58;59,True,True,True,True,True,True,True,True,True
-89194350137ffff,2,55,True,True,True,True,True,True,True,True,True
-8919435036bffff,1,68,True,True,True,True,True,True,True,False,True
-8919435037bffff,1,68,True,True,True,True,True,True,True,False,True
-89194350603ffff,1,53,True,True,True,True,True,True,True,True,True
-8919435060bffff,1,53;54,True,True,True,True,True,True,True,True,True
-8919435061bffff,0,53,True,True,True,True,True,True,True,True,True
-89194350643ffff,1,54,True,True,True,True,True,True,True,True,True
-89194350647ffff,0,54,True,True,True,True,True,True,True,True,True
-8919435064fffff,1,54,True,True,True,True,True,True,True,True,True
-89194350657ffff,1,53;54,True,True,True,True,True,True,True,True,True
-89194350673ffff,1,54,True,True,True,True,True,True,True,True,True
-8919435067bffff,1,54,True,True,True,True,True,True,True,True,True
-89194350c53ffff,0,55,True,True,True,True,True,True,True,True,True
-89194350c83ffff,0,56,True,True,True,True,True,True,True,True,True
-89194350c87ffff,1,56;57,True,True,True,True,True,True,True,True,True
-89194350c97ffff,0,57,True,True,True,True,True,True,True,True,True
-89194350ccbffff,1,55,True,True,True,True,True,True,True,True,True
-89194350ccfffff,1,55,True,True,True,True,True,True,True,True,True
-89194350e83ffff,0,58,True,True,True,True,True,True,True,True,True
-89194350e93ffff,0,58,True,True,True,True,True,True,True,True,True
-89194350e97ffff,0,59,True,True,True,True,True,True,True,True,True
-89194351183ffff,0,60,True,True,True,True,True,True,True,True,True
-8919435118bffff,0,60,True,True,True,True,True,True,True,True,True
-89194351193ffff,0,61,True,True,True,True,True,True,True,True,True
-891943511bbffff,0,62,True,True,True,True,True,True,True,True,True
-89194351553ffff,1,63,True,True,True,True,True,True,True,True,True
-891943515cbffff,1,63,True,True,True,True,True,True,True,True,True
-891943515dbffff,1,63,True,True,True,True,True,True,True,True,True
-8919435181bffff,1,67,True,True,True,True,True,True,True,True,True
-89194351853ffff,2,67;69,True,True,True,True,True,True,True,True,True
-89194351857ffff,2,67,True,True,True,True,True,True,True,True,True
-8919435188bffff,0,66,True,True,True,True,True,True,True,True,True
-891943518c3ffff,1,67,True,True,True,True,True,True,True,True,True
-891943518c7ffff,0,67,True,True,True,True,True,True,True,True,True
-891943518cbffff,1,69,True,True,True,True,True,True,True,True,True
-891943518cfffff,1,67,True,True,True,True,True,True,True,True,True
-891943518dbffff,1,69,True,True,True,True,True,True,True,True,True
-89194351cb7ffff,0,68,True,True,True,True,True,True,True,False,True
-89194351e27ffff,1,69,True,True,True,True,True,True,True,True,True
-89194351e37ffff,0,69,True,True,True,True,True,True,True,True,True
-89194352133ffff,2,70,True,True,True,True,True,True,True,True,True
-89194352137ffff,2,70,True,True,True,True,True,True,True,True,True
-891943521abffff,1,70,True,True,True,True,True,True,True,True,True
-89194352a2fffff,1,57,True,True,True,True,True,True,True,True,True
-89194352b5bffff,1,57,True,True,True,True,True,True,True,True,True
-89194352cdbffff,1,70,True,True,True,True,True,True,True,True,True
-89194353023ffff,2,73,True,True,True,True,True,True,True,True,True
-8919435302bffff,1,73,True,True,True,True,True,True,True,True,True
-89194353033ffff,3,73,True,True,True,True,True,True,True,True,True
-89194353087ffff,1,74,True,True,True,True,True,True,True,True,True
-89194353097ffff,1,74,True,True,True,True,True,True,True,True,True
-891943530abffff,3,74,True,True,True,True,True,True,True,True,True
-891943530b3ffff,2,74,True,True,True,True,True,True,True,True,True
-891943530bbffff,2,74,True,True,True,True,True,True,True,True,True
-89194353103ffff,1,75,True,True,True,True,True,True,True,True,True
-89194353107ffff,0,75,True,True,True,True,True,True,True,True,True
-8919435310bffff,1,75,True,True,True,True,True,True,True,True,True
-8919435310fffff,0,75,True,True,True,True,True,True,True,True,True
-89194353117ffff,1,75,True,True,True,True,True,True,True,True,True
-89194353133ffff,1,75,True,True,True,True,True,True,True,True,True
-8919435313bffff,1,75,True,True,True,True,True,True,True,True,True
-89194353173ffff,1,75,True,True,True,True,True,True,True,True,True
-891943531abffff,1,75,True,True,True,True,True,True,True,True,True
-89194353393ffff,1,73,True,True,True,True,True,True,True,True,True
-89194353427ffff,0,74,True,True,True,True,True,True,True,True,True
-89194353543ffff,1,74,True,True,True,True,True,True,True,True,True
-89194353547ffff,2,74,True,True,True,True,True,True,True,True,True
-8919435354bffff,1,74,True,True,True,True,True,True,True,True,True
-8919435354fffff,2,74,True,True,True,True,True,True,True,True,True
-89194353553ffff,1,74,True,True,True,True,True,True,True,True,True
-89194353557ffff,2,74,True,True,True,True,True,True,True,True,True
-8919435355bffff,0,74,True,True,True,True,True,True,True,True,True
-891943535c3ffff,2,74,True,True,True,True,True,True,True,True,True
-891943535cbffff,1,74,True,True,True,True,True,True,True,True,True
-891943535cfffff,2,74,True,True,True,True,True,True,True,True,True
-891943535dbffff,2,74,True,True,True,True,True,True,True,True,True
-89194358817ffff,0,81,True,True,True,True,True,True,True,True,True
-89194358867ffff,1,82,True,True,True,True,True,True,True,True,True
-89194358877ffff,0,82,True,True,True,True,True,True,True,True,True
-89194358887ffff,1,81;83;85,True,True,True,True,True,True,True,True,True
-89194358897ffff,0,83,True,True,True,True,True,True,True,True,True
-891943588bbffff,0,81,True,True,True,True,True,True,True,True,True
-891943589c7ffff,0,84,True,True,True,True,True,True,True,True,True
-89194358c2fffff,1,83,True,True,True,True,True,True,True,True,True
-89194358d4bffff,0,85,True,True,True,True,True,True,True,True,True
-89194358d93ffff,1,91,True,True,True,True,True,True,True,True,True
-89194358d9bffff,2,91,True,True,True,True,True,True,True,True,True
-8919435a863ffff,0,89,True,True,True,True,True,True,True,True,True
-8919435aa23ffff,0,90,True,True,True,True,True,True,True,False,True
-8919435aa27ffff,0,90,True,True,True,True,True,True,True,False,True
-8919435aa33ffff,1,90,True,True,True,True,True,True,True,False,True
-8919435aa37ffff,0,90,True,True,True,True,True,True,True,False,True
-8919435aaafffff,1,90,True,True,True,True,True,True,True,False,True
-8919435ab2bffff,0,91,True,True,True,True,True,True,True,True,True
-8919435ab63ffff,2,91,True,True,True,True,True,True,True,True,True
-8919435ab67ffff,1,91,True,True,True,True,True,True,True,True,True
-8919435ab77ffff,1,91,True,True,True,True,True,True,True,True,True
-8919435abcbffff,1,90,True,True,True,True,True,True,True,False,True
+h3_id,road_access_steps,nearest_road_components,uprn_road_steps_unreachable,uprn_over_20_road_steps_unreachable,railway_station_road_steps_unreachable,school_road_steps_unreachable,doctors_road_steps_unreachable,hospital_road_steps_unreachable,healthcare_road_steps_unreachable,pharmacy_road_steps_unreachable,supermarket_road_steps_unreachable,convenience_road_steps_unreachable,park_road_steps_unreachable,reason
+89194340027ffff,0,15,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194340037ffff,1,15,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194340243ffff,0,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194340247ffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434024fffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194340253ffff,0,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194340257ffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434025bffff,0,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943402cbffff,0,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943402cfffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341083ffff,0,22,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341087ffff,0,22,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943411afffff,2,29,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341483ffff,1,23;24,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341487ffff,0,23,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434148bffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341493ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341497ffff,1,23;24,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434149bffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943414d7ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341523ffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341527ffff,0,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434152fffff,1,18,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341583ffff,0,25,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341cc3ffff,0,29,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341ccbffff,1,29,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194341cdbffff,1,29,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343007ffff,1,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434300fffff,1,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343023ffff,0,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343027ffff,1,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434302bffff,0,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434302fffff,1,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434303bffff,0,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343063ffff,0,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343067ffff,0,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434306bffff,0,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434306fffff,1,31;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343073ffff,1,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343077ffff,1,31;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434307bffff,1,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434310bffff,1,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343143ffff,1,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343147ffff,1,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434314bffff,2,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343153ffff,1,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343157ffff,0,33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434315bffff,2,31;33,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343207ffff,2,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434320fffff,2,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343217ffff,3,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343223ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343227ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434322bffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434322fffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343233ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343237ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434323bffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343263ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343267ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434326fffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343273ffff,2,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343277ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432a3ffff,2,24;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432a7ffff,1,24;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432abffff,2,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432afffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432b3ffff,2,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432b7ffff,1,32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943432bbffff,3,24;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343343ffff,1,23,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434334bffff,0,23,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343353ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434335bffff,1,23,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343383ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343387ffff,2,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434338bffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434338fffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343393ffff,1,31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194343397ffff,2,24;31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434339bffff,1,24;31,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433c3ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433c7ffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433cbffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433cfffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433d3ffff,1,24;32,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433d7ffff,1,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943433dbffff,0,24,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348243ffff,1,34,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434824bffff,0,34,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434824fffff,1,34;38,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434826bffff,1,37;38,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434826fffff,1,37,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434827bffff,1,38,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348453ffff,1,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348457ffff,2,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434845bffff,1,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943484cbffff,1,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943484cfffff,2,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348663ffff,0,35,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348e1bffff,1,36,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348e47ffff,0,36,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348e4bffff,1,36,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194348e4fffff,0,36,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943491b3ffff,0,34,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943491b7ffff,0,38,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194349c13ffff,0,40,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194349c17ffff,0,39,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194349c8bffff,1,37;40,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194349c8fffff,1,39;40,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194349cd7ffff,1,37,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434a013ffff,3,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a083ffff,2,43;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a087ffff,2,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a08bffff,2,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a08fffff,3,43;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a093ffff,1,43;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a097ffff,1,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a09bffff,1,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a0c3ffff,3,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a0c7ffff,3,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a0d3ffff,2,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a0d7ffff,2,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a0dbffff,3,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a423ffff,0,42,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a427ffff,0,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a42bffff,1,42;43;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a42fffff,0,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a447ffff,0,44,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a44fffff,1,44,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a463ffff,0,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a467ffff,0,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a46bffff,1,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a46fffff,1,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a477ffff,0,45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a47bffff,0,44,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a52bffff,0,46,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434a54bffff,2,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a55bffff,1,43,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a637ffff,4,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a6a3ffff,2,44,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a6a7ffff,2,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a6afffff,3,44;45,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434a6b7ffff,1,44,False,True,True,True,True,True,True,True,True,True,False,No target attached to any nearest road component for the flagged variables
+8919434b067ffff,1,50,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b06bffff,1,48,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b06fffff,1,50,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b127ffff,0,47,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b383ffff,1,50,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b393ffff,1,50,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b39bffff,0,50,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919434b587ffff,0,51,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350127ffff,1,55,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435012fffff,1,58;59,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350137ffff,2,55,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435036bffff,1,68,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435037bffff,1,68,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+89194350603ffff,1,53,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435060bffff,1,53;54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435061bffff,0,53,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350643ffff,1,54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350647ffff,0,54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435064fffff,1,54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350657ffff,1,53;54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350673ffff,1,54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435067bffff,1,54,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350c53ffff,0,55,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350c83ffff,0,56,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350c87ffff,1,56;57,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350c97ffff,0,57,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350ccbffff,1,55,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350ccfffff,1,55,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350e83ffff,0,58,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350e93ffff,0,58,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194350e97ffff,0,59,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351183ffff,0,60,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435118bffff,0,60,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351193ffff,0,61,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943511bbffff,0,62,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351553ffff,1,63,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943515cbffff,1,63,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943515dbffff,1,63,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435181bffff,1,67,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351853ffff,2,67;69,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351857ffff,2,67,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435188bffff,0,66,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943518c3ffff,1,67,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943518c7ffff,0,67,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943518cbffff,1,69,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943518cfffff,1,67,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943518dbffff,1,69,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351cb7ffff,0,68,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+89194351e27ffff,1,69,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194351e37ffff,0,69,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194352133ffff,2,70,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194352137ffff,2,70,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943521abffff,1,70,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194352a2fffff,1,57,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194352b5bffff,1,57,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194352cdbffff,1,70,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353023ffff,2,73,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435302bffff,1,73,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353033ffff,3,73,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353087ffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353097ffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943530abffff,3,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943530b3ffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943530bbffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353103ffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353107ffff,0,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435310bffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435310fffff,0,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353117ffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353133ffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435313bffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353173ffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943531abffff,1,75,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353393ffff,1,73,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353427ffff,0,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353543ffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353547ffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435354bffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435354fffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353553ffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194353557ffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435355bffff,0,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943535c3ffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943535cbffff,1,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943535cfffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943535dbffff,2,74,False,False,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358817ffff,0,81,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358867ffff,1,82,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358877ffff,0,82,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358887ffff,1,81;83;85,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358897ffff,0,83,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943588bbffff,0,81,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+891943589c7ffff,0,84,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358c2fffff,1,83,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358d4bffff,0,85,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358d93ffff,1,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+89194358d9bffff,2,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435a863ffff,0,89,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435aa23ffff,0,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435aa27ffff,0,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435aa33ffff,1,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435aa37ffff,0,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435aaafffff,1,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables
+8919435ab2bffff,0,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435ab63ffff,2,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435ab67ffff,1,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435ab77ffff,1,91,False,True,True,True,True,True,True,True,True,True,True,No target attached to any nearest road component for the flagged variables
+8919435abcbffff,1,90,False,True,True,True,True,True,True,True,True,False,True,No target attached to any nearest road component for the flagged variables

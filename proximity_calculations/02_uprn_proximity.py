@@ -16,6 +16,9 @@ assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in g
 original_ids = set(grid.h3_id)
 result = grid[["h3_id"]].copy()
 source = Path("sources/ordnance_survey/open_uprn/h3_features.csv")
+context_source = source.with_name("h3_context_features.csv")
+if context_source.exists():
+    source = context_source
 counts = None
 if source.exists():
     counts = pd.read_csv(source, dtype={"h3_id": str})

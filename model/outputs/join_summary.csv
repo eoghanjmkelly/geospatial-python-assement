@@ -7,8 +7,9 @@ sources/ons/output_areas/h3_features.csv,4605,4605,2
 sources/openstreetmap/amenities/h3_features.csv,4605,4605,18
 sources/openstreetmap/railway_stations/h3_features.csv,4605,4605,2
 sources/openstreetmap/roads/h3_features.csv,4605,4605,3
+sources/ordnance_survey/open_uprn/h3_features.csv,4605,4605,3
 sources/planning_data/conservation_areas/h3_features.csv,4605,4605,2
 sources/planning_data/green_belt/h3_features.csv,4605,4605,2
-proximity_calculations/road_network_proximity.csv,4605,4605,38
+proximity_calculations/road_network_proximity.csv,4605,4605,44
 proximity_calculations/spatial_proximity.csv,4605,4605,4
 proximity_calculations/uprn_proximity.csv,4605,4605,2

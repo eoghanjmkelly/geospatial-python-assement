@@ -82,12 +82,21 @@ railway_station_present,sources/openstreetmap/railway_stations/h3_features.csv,"
 road_length_m,sources/openstreetmap/roads/h3_features.csv,metres,Unique within-cell road length,No missing values expected
 distance_to_road_m,sources/openstreetmap/roads/h3_features.csv,metres,Existing straight-line centre-to-road measurement; distinct from H3 steps,No missing values expected
 road_distance_edge_limited,sources/openstreetmap/roads/h3_features.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+uprn_count,sources/ordnance_survey/open_uprn/h3_features.csv,addressable locations,"Distinct OS Open UPRNs; not households, occupied homes or residential-only locations",Unavailable or incomplete source collection; verified empty cells have zero
+uprn_present,sources/ordnance_survey/open_uprn/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+uprn_20plus,sources/ordnance_survey/open_uprn/h3_features.csv,"flag (0=no, 1=yes)","More than 20 addressable locations; development proxy, not an official urban classification",No missing values expected
 conservation_area_area_m2,sources/planning_data/conservation_areas/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
 conservation_area_pct,sources/planning_data/conservation_areas/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
 green_belt_area_m2,sources/planning_data/green_belt/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
 green_belt_pct,sources/planning_data/green_belt/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
 collection_edge_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Steps to a cell at the collected context's edge,No missing values expected
 road_access_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary steps to the nearest known eligible road cell,No missing values expected
+uprn_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+uprn_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+uprn_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+uprn_over_20_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+uprn_over_20_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+uprn_over_20_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
 railway_station_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
 railway_station_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
 railway_station_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
@@ -128,5 +137,5 @@ green_belt_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary 
 flood_zone_2_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
 flood_zone_3_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
 conservation_area_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
-nearest_uprn_steps,proximity_calculations/uprn_proximity.csv,H3 steps,Steps to >=1 UPRN,UPRN counts unavailable
-uprn_over_20_steps,proximity_calculations/uprn_proximity.csv,H3 steps,"Steps to >20 UPRNs; development proxy, not urban classification",UPRN counts unavailable
+nearest_uprn_steps,proximity_calculations/uprn_proximity.csv,H3 steps,Steps to >=1 UPRN,No qualifying known UPRN cell
+uprn_over_20_steps,proximity_calculations/uprn_proximity.csv,H3 steps,"Steps to >20 UPRNs; development proxy, not urban classification",No qualifying known UPRN cell

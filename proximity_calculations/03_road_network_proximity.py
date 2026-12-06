@@ -11,6 +11,8 @@ from shapely import intersection, length
 from shapely.geometry import LineString, Polygon
 
 
+DEVELOPMENT_THRESHOLD = 20  # Match the UPRN aggregation and ordinary proximity threshold.
+assert isinstance(DEVELOPMENT_THRESHOLD, int) and DEVELOPMENT_THRESHOLD >= 1
 grid = gpd.read_file("Study_Area/rushcliffe_hex/rushcliffe_h3.gpkg")
 assert grid.h3_id.notna().all() and grid.h3_id.is_unique
 assert all(h3.is_valid_cell(cell) and h3.get_resolution(cell) == 9 for cell in grid.h3_id)
@@ -106,7 +108,8 @@ for start in sorted(road_cells):
 qa_folder = Path("outputs/data_preparation_qa")
 qa_folder.mkdir(parents=True, exist_ok=True)
 pd.DataFrame(components).to_csv(qa_folder / "road_components.csv", index=False)
-pd.DataFrame({"h3_id": list(component_ids), "component": list(component_ids.values())}).to_csv(qa_folder / "road_component_cells.csv", index=False)
+component_cells = pd.DataFrame({"h3_id": list(component_ids), "component": list(component_ids.values())})
+component_cells.sort_values("h3_id").to_csv(qa_folder / "road_component_cells.csv", index=False)
 print(f"Disconnected road regions: {len(components)}; isolated road cells: {sum(len(v) == 0 for v in road_graph.values())}.")
 
 # A boundary cell can contain uncollected exterior features. Zero here means the edge is reached.
@@ -142,6 +145,8 @@ print(f"Road graph: {len(context_ids):,} context cells ({len(outside_ids):,} out
       f"{len(road_cells):,} road cells, {sum(map(len, road_graph.values())) // 2:,} shared-edge links.")
 
 destination_sources = [
+    (Path("sources/ordnance_survey/open_uprn/h3_features.csv"),
+     [("uprn", "uprn_count"), (f"uprn_over_{DEVELOPMENT_THRESHOLD}", "uprn_count")]),
     (Path("sources/openstreetmap/railway_stations/h3_features.csv"), [("railway_station", "station_osm_object_count")]),
     (Path("sources/openstreetmap/amenities/h3_features.csv"),
      [(category, f"{category}_osm_object_count") for category in
@@ -171,7 +176,9 @@ for source, variables in destination_sources:
         assert counts[count_field].notna().all() and counts[count_field].ge(0).all()
         assert counts[count_field].mod(1).eq(0).all()
         presence_field = f"{name}_present"
-        if presence_field in counts:
+        if name.startswith("uprn_over_"):
+            destinations = set(counts.loc[counts.uprn_count.gt(DEVELOPMENT_THRESHOLD), "h3_id"])
+        elif presence_field in counts:
             assert counts[presence_field].notna().all() and counts[presence_field].isin([True, False]).all()
             destinations = set(counts.loc[counts[presence_field], "h3_id"])
         else:
@@ -219,6 +226,13 @@ for source, variables in destination_sources:
                 if reachable:
                     distances[cell] = access_steps[cell] + min(reachable)  # Include the INITIAL access leg.
         result[column] = result.h3_id.map(distances).astype("Int64")
+        # Independently explain null routes using component membership, not path costs.
+        destination_components = {component_ids[road] for destination in destinations
+                                  for road in entrances.get(destination, set())}
+        expected_unreachable = {cell for cell in original_ids - destinations
+                                if not any(component_ids[road] in destination_components
+                                           for road in entrances.get(cell, set()))}
+        assert set(result.loc[result[column].isna(), "h3_id"]) == expected_unreachable
         assert set(result.loc[result[column].eq(0), "h3_id"]) == destinations & original_ids
         comparable = result[column].notna()
         assert (result.loc[comparable, column] >= result.loc[comparable, ordinary_column]).all()
@@ -234,7 +248,10 @@ if available_road_columns:
     )
     for column in available_road_columns:
         unreachable[column + "_unreachable"] = result.loc[unreachable.index, column].isna()
+    unreachable["reason"] = "No target attached to any nearest road component for the flagged variables"
     unreachable.to_csv(qa_folder / "unreachable_origins.csv", index=False)
+# Ordinary UPRN distances belong to script 02; avoid duplicate fields in the later join.
+result = result.drop(columns=["uprn_steps", f"uprn_over_{DEVELOPMENT_THRESHOLD}_steps"])
 step_columns = [column for column in result if column.endswith("_steps")]
 assert result[step_columns].stack().ge(0).all()
 for column in step_columns:

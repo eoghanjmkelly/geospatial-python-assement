@@ -4,8 +4,8 @@
 
 - [x] Inspect current UPRN scripts, missing inputs, proximity and combined data.
 - [x] Obtain official Open UPRN, verify/filter points and produce distinct counts, flags and lookup.
-- [ ] Add ordinary/road UPRN targets using the existing three proximity scripts.
-- [ ] Audit all proximity fields and regenerate the final combined dataset with null percentages.
+- [x] Add ordinary/road UPRN targets using the existing three proximity scripts.
+- [x] Audit all proximity fields and regenerate the final combined dataset with null percentages.
 - [ ] Resolve major unexplained missingness before executing a concise EDA notebook under `model/`.
 - [ ] Record validation, inspect, commit completed stages and attempt required pushes.
 
