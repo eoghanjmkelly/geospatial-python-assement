@@ -1,0 +1,28 @@
+metric,value,notes
+raw_epc_records,14965.0,"Domestic search records for Rushcliffe, lodgement dates 2022–2025."
+exact_duplicate_certificate_rows_removed,1.0,Exact repeated API rows; conflicting certificate records fail QA.
+conflicting_duplicate_certificate_ids,0.0,Must be zero before exact duplicate rows are removed.
+unique_certificate_records,14964.0,Raw rows after exact repeated certificate rows are removed.
+missing_dates,0.0,Registration dates that could not be parsed.
+records_outside_period,0.0,Should be zero after the API date filter.
+sap_rdsap_classification_excluded_records,10781.0,"RdSAP assessments are existing-property EPCs, not new-dwelling records."
+records_outside_period_after_certificate_dedup,0.0,Excluded because registration date is outside the requested period or unparseable.
+missing_uprn_records,68.0,SAP and RdSAP records with no published UPRN.
+invalid_uprn_records,0.0,Non-empty UPRNs that are not digit strings.
+unknown_schema_records,0.0,Records outside the checked SAP/RdSAP schema families.
+qualifying_sap_certificates,4183.0,SAP-schema certificates in the requested period; includes conversions/change of use.
+qualifying_certificates_with_valid_uprn,4154.0,SAP certificates with a digit-only UPRN before property deduplication.
+duplicate_property_certificates_removed,35.0,Extra SAP certificates removed by retaining one earliest record per valid UPRN.
+properties_with_multiple_sap_certificates,34.0,Distinct valid UPRNs with more than one SAP certificate in the period.
+qualifying_distinct_uprns,4119.0,Distinct SAP-classified UPRNs after certificate deduplication.
+matched_distinct_uprns,4119.0,Distinct qualifying UPRNs joined to the existing OS lookup.
+distinct_h3_cells_assigned,232.0,H3 cells containing at least one matched distinct UPRN.
+uprn_lookup_match_rate_pct,100.0,Matched distinct UPRNs divided by qualifying distinct UPRNs with valid UPRNs.
+unmatched_distinct_uprns,0.0,Valid UPRNs absent from the existing lookup.
+certificates_without_valid_uprn,29.0,Could not be assigned to an H3 cell; not interpreted as zero development.
+h3_ids_in_output,4605.0,"Must equal the 4,605 original model IDs exactly once."
+h3_cells_with_matched_records,232.0,At least one distinct matched SAP UPRN.
+h3_cells_without_matched_records,4373.0,No linked record in this EPC extract; not proof of no development.
+matched_dwelling_count_sum,4119.0,Must reconcile with distinct matched UPRNs.
+records_with_transaction_type,0.0,The domestic search summary does not provide TRANSACTION_TYPE; classification uses the verified SAP/RdSAP schema type.
+records_with_report_type,0.0,"The domestic search summary provides schema_type, not the full-certificate REPORT_TYPE field."

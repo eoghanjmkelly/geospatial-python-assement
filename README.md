@@ -21,8 +21,8 @@ strategic screening areas, not confirmed available development sites.
    accessibility, retaining available external context and unreachable-route nulls.
 4. **Model:** explore completeness/distributions/redundancy, then build the original
    seven-factor weighted multi-criteria screening and group top-scoring neighbours.
-5. **Evaluation:** independently check saved model integrity, score/contribution
-   patterns, weight sensitivity, group geography and existing-development evidence.
+5. **Evaluation:** check model integrity, score/contribution patterns, weight
+  sensitivity, candidate geography and retrospective EPC development records.
 6. **Presentation:** provide findings, candidate tables, small maps and a ten-minute
    walkthrough using saved outputs rather than repeating API collection.
 
@@ -66,7 +66,9 @@ flowchart TD
   outputs/                    Combined H3 data, dictionary and join/null audits
 05_model_evaluation/
   01_model_evaluation.ipynb
-  outputs/                    Metrics, scenario ranks, plausibility and charts
+  source/epc/                 EPC collection, UPRN/H3 indexing and QA scripts
+  02_external_validation.ipynb  Prepared-data comparison with existing model scores
+  outputs/                    Internal and external evaluation tables/charts
 06_final_submission/
   01_findings_summary.md/pdf  README.md  create_findings_pdf.py
   interview_walkthrough/     Executed notebook, speaking notes and static map
@@ -146,14 +148,12 @@ often describes accessible existing development, not demonstrated available land
 
 The [evaluation outputs](05_model_evaluation/outputs/model_evaluation.csv) and
 [candidate checks](05_model_evaluation/outputs/candidate_validation.csv) document
-internal validation. No independent development outcomes were available for
-predictive accuracy claims.
-
-Optional EPC-based external validation remains pending. The authenticated MHCLG
-API requires a bearer token, while the bulk domestic CSV requires GOV.UK One Login.
-Official statistics identify new dwellings by assessment method (SAP versus RdSAP)
-and include conversions/change of use; `TRANSACTION_TYPE` alone is not the
-classification. EPC UPRNs may be missing or misassigned, especially for new builds.
+internal validation. Retrospective EPC validation found matched SAP-schema EPCs in
+29.9% of top-decile cells versus 2.9% of other eligible cells (10.26× occurrence
+uplift). This is not predictive validation: the SAP category includes conversions
+and changes of use, EPC UPRNs may be missing or misassigned, and current UPRN
+density may overlap the EPC period. See the [external-validation notebook](05_model_evaluation/02_external_validation.ipynb)
+and [findings](05_model_evaluation/outputs/external_validation/external_validation_findings.md).
 
 ## 8. How to run the project
 
@@ -185,6 +185,15 @@ Map generation refreshes the two small candidate handover tables. The PDF render
 reads the editable findings Markdown; update its narrative after any future
 analytical change. The current findings and outputs were checked together.
 
+**To rerun the optional EPC comparison:** from the repository root, run
+`01_collect.py`, `02_index_h3.py` and `03_quality_assurance.py` in
+`05_model_evaluation/source/epc/`, then execute
+`05_model_evaluation/02_external_validation.ipynb`. The collector reuses its
+Git-ignored raw CSV if present and reads `EPC_API_TOKEN` from the ignored `.env`
+only when a fresh collection is needed. The API search summary supplies
+`schema_type`, not `TRANSACTION_TYPE` or full `REPORT_TYPE`; SAP/RdSAP schema
+families therefore follow MHCLG's assessment-method definition.
+
 **To rebuild source preparation only when needed:** retain/review the official
 study-area inputs; use the existing H3 grid rather than regenerating it. The two
 API-boundary utilities are in `01_study_area/rushcliffe_hex/`. In each provider's
@@ -214,3 +223,5 @@ History, decisions and remaining checks: [LOG.md](LOG.md),
 
 - **6 December 2026:** Added a root-level `requirements.txt` containing the
   pinned runtime and notebook dependencies listed in `pyproject.toml`.
+- **6 December 2026:** Added the EPC source-processing workflow, executed its
+  H3 comparison notebook and integrated the checked result into presentation files.

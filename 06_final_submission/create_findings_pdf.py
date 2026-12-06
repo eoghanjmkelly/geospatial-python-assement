@@ -31,7 +31,7 @@ for paragraph in source.read_text().strip().split("\n\n"):
     y -= len(lines) * size * 1.2 / (11.6929 * 72) + 0.009
 # 2. Validate the original IDs and inputs before calculating measures.
 assert y > 0.065, "Content exceeds one A4 page: shorten the Markdown before exporting."
-figure.text(0.075, 0.035, "Corrected model outputs | Internal validation only | 6 December 2026", fontsize=8, color="#475569")
+figure.text(0.075, 0.035, "Internal sensitivity + retrospective EPC comparison | 6 December 2026", fontsize=8, color="#475569")
 # Check actual rendered bounds as well as the estimated line count.
 figure.canvas.draw()
 renderer = figure.canvas.get_renderer()

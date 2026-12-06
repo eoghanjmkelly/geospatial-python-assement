@@ -27,6 +27,34 @@
   Resume when an API bearer token is configured locally or an authorised CSV is
   available. Do not send credentials through chat or commit them.
 
+## 2026-12-06 - EPC external validation completed
+
+- Reused the user's local, Git-ignored `EPC_API_TOKEN`; the cache-first collector
+  made one authenticated domestic search for Rushcliffe records lodged in
+  2022–2025. It retrieved 14,965 records across three pages and saved only
+  certificate/date/UPRN/schema fields, excluding addresses. Later runs reuse the
+  ignored raw CSV.
+- The search summary supplied `schema_type`, not full `REPORT_TYPE` or
+  `TRANSACTION_TYPE`. SAP/RdSAP schema variants were checked against MHCLG's
+  assessment-method definition and certificate samples. SAP is used as the new-
+  dwelling category; this includes conversions and changes of use. One exact
+  duplicate API row was removed; conflicting duplicate IDs fail QA.
+- Of 4,183 SAP certificates, 29 had no usable UPRN. After retaining one earliest
+  SAP certificate per valid UPRN, 4,119 distinct dwellings remained; all 4,119
+  matched the OS lookup (100% of valid distinct UPRNs). The raw-certificate
+  match is 98.5%; missing UPRNs are unresolved, not zero development.
+- All 4,605 original H3 IDs appear once in the aggregate. Counts reconcile to
+  4,119 matched distinct UPRNs; 232 cells contain at least one matched record.
+- **Comparison:** 112/374 top-decile eligible cells (29.9%) and 98/3,358 other
+  eligible cells (2.9%) contain a matched SAP EPC UPRN. Occurrence-rate uplift is
+  10.26. Current UPRN-density groups show 0.0% occurrence in zero-UPRN cells,
+  2.8% in 1–20 cells and 30.5% in >20 cells, suggesting existing density is a
+  substantial diagnostic. This is retrospective geography, not future prediction;
+  current UPRNs may overlap the EPC period.
+- Executed the five-code-cell evaluation notebook and updated the existing
+  walkthrough and one-page findings summary. The PDF remains one A4 page. The
+  suitability model, scores, weights and internal evaluation outputs were not changed.
+
 ## 2026-12-06 - Root dependency install file
 
 - Reviewed the cleaned six-stage repository and compared Pylance's project import

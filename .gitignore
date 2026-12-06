@@ -15,6 +15,11 @@ dist/
 .env
 .env.*
 !.env.example
+
+# EPC API records include property-linked identifiers and remain local.
+/05_model_evaluation/inputs/external_validation/
+/05_model_evaluation/source/epc/outputs/raw/
+/05_model_evaluation/source/epc/outputs/processed/
 *.pem
 *.key
 credentials*.json

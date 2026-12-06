@@ -11,6 +11,7 @@ dependencies = [
     "folium==0.20.0",
     "requests==2.34.2",
     "osmnx==2.1.2",
+    "python-dotenv==1.2.4",
 ]
 
 [project.optional-dependencies]

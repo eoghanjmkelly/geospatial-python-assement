@@ -25,3 +25,4 @@ Of these, 329/374 top cells (88.0%) contain more than 20 UPRNs; median count is 
 ## 5. Limitations and next steps
 
 Hexagons mask within-cell variation and boundary-edge land is unranked. Source completeness, approximate access, differing dates and area-estimated Census data add geographic uncertainty. Parcel availability, ownership and infrastructure capacity are absent. Review leading areas against parcels, brownfield/infill opportunities, local planning evidence and capacity. No independent development outcomes were available: this is internal validation, with no predictive-accuracy claim.
+Retrospective SAP EPC occurrence was 29.9% in top-decile cells versus 2.9% in other eligible cells (10.26×), but this association may reflect current UPRN density and is not predictive validation.

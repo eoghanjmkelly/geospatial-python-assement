@@ -12,11 +12,15 @@ areas are strategic screening results, not confirmed available development land.
 | Candidate handover | [22-group summary](candidate_results/candidate_areas.csv) · [plausibility checks](candidate_results/candidate_validation.csv) |
 | Model implementation | [Baseline scoring/grouping notebook](../04_model/suitability_modelling/01_suitability_model.ipynb) |
 | Independent evaluation | [Eight-cell notebook](../05_model_evaluation/01_model_evaluation.ipynb) · [metrics](../05_model_evaluation/outputs/model_evaluation.csv) · [sensitivity](../05_model_evaluation/outputs/sensitivity_analysis.csv) |
+| External evaluation | [Five-cell EPC comparison](../05_model_evaluation/02_external_validation.ipynb) · [summary](../05_model_evaluation/outputs/external_validation/external_validation_summary.csv) · [chart](../05_model_evaluation/outputs/external_validation/external_validation_chart.png) |
 
 The model retains 4,605 IDs, 3,732 eligible cells and 374 top cells in 22 groups.
 Alternative weightings retain 91.2%/91.7% of baseline top cells. Of 374 top cells,
 329 exceed 20 UPRNs; addressable locations are not households and availability is
-unassessed. Read the findings for constraints, uncertainty and next steps.
+unassessed. Recent SAP-classified EPC records occurred in 29.9% of top-decile
+eligible cells versus 2.9% of others; this retrospective association is not a
+future-prediction claim and is strongly aligned with current UPRN density. Read
+the findings for constraints, uncertainty and next steps.
 
 Use the existing Python 3.11 environment and approved packages described in the
 [root README](../README.md). The walkthrough reads saved results and small static

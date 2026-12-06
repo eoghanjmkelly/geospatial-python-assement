@@ -2,6 +2,9 @@
 
 ## 2026-12-06
 
+- Added the Stage 05 EPC source workflow, H3/UPRN QA and executed retrospective
+  comparison outputs; integrated verified findings into the walkthrough and
+  one-page summary without changing the model.
 - Added a root-level `requirements.txt` with pinned runtime and notebook dependencies.
 - Organised the repository into six numbered stages with local outputs, updated
   paths/ignore rules and trackable small final maps; original data is retained.

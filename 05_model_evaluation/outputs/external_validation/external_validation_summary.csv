@@ -1,0 +1,23 @@
+metric,value,notes
+epc_search_records,14965.0,"Domestic Rushcliffe EPC search, 2022–2025."
+sap_new_dwelling_certificates,4183.0,SAP method; includes conversions and change of use.
+distinct_valid_sap_uprns,4119.0,One retained certificate per valid UPRN.
+matched_distinct_uprns,4119.0,Matched to the existing OS UPRN-to-H3 lookup.
+valid_distinct_uprn_match_rate_pct,100.0,Matched / distinct SAP UPRNs with valid values.
+sap_certificates_without_valid_uprn,29.0,Unassigned records; not counted as confirmed absence.
+exact_duplicate_api_rows_removed,1.0,Identical repeated certificate row(s).
+h3_cells_with_matched_new_dwellings,232.0,Cells with at least one matched distinct UPRN.
+top_decile_h3_cells,374.0,Highest-scoring 10%
+top_decile_cells_with_records,112.0,At least one matched new-dwelling UPRN.
+top_decile_matched_dwellings,3579.0,Distinct matched UPRNs aggregated to H3.
+top_decile_occurrence_rate_pct,29.946524064171122,Cells with records / all cells in this eligible group.
+top_decile_mean_dwellings_per_cell,9.56951871657754,Matched dwellings / all cells in this eligible group.
+other_eligible_h3_cells,3358.0,Other eligible cells
+other_eligible_cells_with_records,98.0,At least one matched new-dwelling UPRN.
+other_eligible_matched_dwellings,336.0,Distinct matched UPRNs aggregated to H3.
+other_eligible_occurrence_rate_pct,2.9184038117927336,Cells with records / all cells in this eligible group.
+other_eligible_mean_dwellings_per_cell,0.10005955926146516,Matched dwellings / all cells in this eligible group.
+development_occurrence_uplift,10.261268143621084,Top-decile cell occurrence rate / other eligible cell occurrence rate.
+0_uprns_occurrence_rate_pct,0.0,1559 eligible cells; current UPRN group 0 UPRNs.
+1to20_uprns_occurrence_rate_pct,2.8134556574923546,1635 eligible cells; current UPRN group 1–20 UPRNs.
+over_20_uprns_occurrence_rate_pct,30.483271375464682,538 eligible cells; current UPRN group >20 UPRNs.
