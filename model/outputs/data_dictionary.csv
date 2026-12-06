@@ -1,0 +1,132 @@
+field,source,units,meaning,null_meaning
+h3_id,saved H3 grid,identifier,Native resolution-9 H3 identifier,No missing values expected
+cell_area_m2,saved H3 grid,m²,Full cell area as saved,No missing values expected
+flood_zone_2_area_m2,sources/environment_agency/flood_zone_2/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
+flood_zone_2_pct,sources/environment_agency/flood_zone_2/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
+flood_zone_3_area_m2,sources/environment_agency/flood_zone_3/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
+flood_zone_3_pct,sources/environment_agency/flood_zone_3/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
+age_area_coverage_pct,sources/ons/age_demographics/h3_features.csv,%,Output Area geography coverage used for age allocation,No missing values expected
+age_total_population_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age total population; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_0_4_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 0 4; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_5_9_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 5 9; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_10_14_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 10 14; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_15_19_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 15 19; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_20_24_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 20 24; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_25_29_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 25 29; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_30_34_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 30 34; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_35_39_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 35 39; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_40_44_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 40 44; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_45_49_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 45 49; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_50_54_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 50 54; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_55_59_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 55 59; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_60_64_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 60 64; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_65_69_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 65 69; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_70_74_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 70 74; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_75_79_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 75 79; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_80_84_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 80 84; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_85_plus_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 85 plus; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_0_14_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 0 14; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_20_34_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 20 34; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_35_49_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 35 49; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_50_64_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 50 64; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_65_plus_estimate,sources/ons/age_demographics/h3_features.csv,estimated people,"age 65 plus; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_0_4_pct,sources/ons/age_demographics/h3_features.csv,%,"age 0 4; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_5_9_pct,sources/ons/age_demographics/h3_features.csv,%,"age 5 9; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_10_14_pct,sources/ons/age_demographics/h3_features.csv,%,"age 10 14; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_15_19_pct,sources/ons/age_demographics/h3_features.csv,%,"age 15 19; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_20_24_pct,sources/ons/age_demographics/h3_features.csv,%,"age 20 24; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_25_29_pct,sources/ons/age_demographics/h3_features.csv,%,"age 25 29; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_30_34_pct,sources/ons/age_demographics/h3_features.csv,%,"age 30 34; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_35_39_pct,sources/ons/age_demographics/h3_features.csv,%,"age 35 39; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_40_44_pct,sources/ons/age_demographics/h3_features.csv,%,"age 40 44; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_45_49_pct,sources/ons/age_demographics/h3_features.csv,%,"age 45 49; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_50_54_pct,sources/ons/age_demographics/h3_features.csv,%,"age 50 54; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_55_59_pct,sources/ons/age_demographics/h3_features.csv,%,"age 55 59; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_60_64_pct,sources/ons/age_demographics/h3_features.csv,%,"age 60 64; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_65_69_pct,sources/ons/age_demographics/h3_features.csv,%,"age 65 69; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_70_74_pct,sources/ons/age_demographics/h3_features.csv,%,"age 70 74; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_75_79_pct,sources/ons/age_demographics/h3_features.csv,%,"age 75 79; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_80_84_pct,sources/ons/age_demographics/h3_features.csv,%,"age 80 84; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_85_plus_pct,sources/ons/age_demographics/h3_features.csv,%,"age 85 plus; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_0_14_pct,sources/ons/age_demographics/h3_features.csv,%,"age 0 14; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_20_34_pct,sources/ons/age_demographics/h3_features.csv,%,"age 20 34; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_35_49_pct,sources/ons/age_demographics/h3_features.csv,%,"age 35 49; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_50_64_pct,sources/ons/age_demographics/h3_features.csv,%,"age 50 64; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+age_65_plus_pct,sources/ons/age_demographics/h3_features.csv,%,"age 65 plus; TS007A 2021, uniform-area allocation",Incomplete OA coverage; percentages also null for zero estimated population
+census_area_coverage_pct,sources/ons/census_statistics/h3_features.csv,%,Source geography coverage of the full cell,No missing values expected
+population_estimate,sources/ons/census_statistics/h3_features.csv,estimated people,Census 2021 OA counts allocated by full-OA overlap fraction,Incomplete OA coverage or unavailable source counts
+households_estimate,sources/ons/census_statistics/h3_features.csv,estimated households,Census 2021 OA counts allocated by full-OA overlap fraction,Incomplete OA coverage or unavailable source counts
+population_density_per_km2,sources/ons/census_statistics/h3_features.csv,estimated people/km²,TS001 area-weighted 2021 population divided by full cell area,No missing values expected
+oa_overlap_count,sources/ons/output_areas/h3_features.csv,OAs,Intersecting Output Areas,No missing values expected
+oa_coverage_pct,sources/ons/output_areas/h3_features.csv,%,Source geography coverage of the full cell,No missing values expected
+school_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+school_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+doctors_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+doctors_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+hospital_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+hospital_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+clinic_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+clinic_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+healthcare_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,"Unique mapped facilities assigned once; legacy osm_object_count field name retained; healthcare is a non-additive union of doctors, hospitals and clinics",No missing values expected
+healthcare_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)","Mapped geometry present in cell; healthcare is a non-additive union of doctors, hospitals and clinics",Unavailable source/presence coverage
+pharmacy_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+pharmacy_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+supermarket_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+supermarket_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+convenience_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+convenience_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+park_osm_object_count,sources/openstreetmap/amenities/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+park_present,sources/openstreetmap/amenities/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+station_osm_object_count,sources/openstreetmap/railway_stations/h3_features.csv,mapped facilities,Unique mapped facilities assigned once; legacy osm_object_count field name retained,No missing values expected
+railway_station_present,sources/openstreetmap/railway_stations/h3_features.csv,"flag (0=no, 1=yes)",Mapped geometry present in cell,Unavailable source/presence coverage
+road_length_m,sources/openstreetmap/roads/h3_features.csv,metres,Unique within-cell road length,No missing values expected
+distance_to_road_m,sources/openstreetmap/roads/h3_features.csv,metres,Existing straight-line centre-to-road measurement; distinct from H3 steps,No missing values expected
+road_distance_edge_limited,sources/openstreetmap/roads/h3_features.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+conservation_area_area_m2,sources/planning_data/conservation_areas/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
+conservation_area_pct,sources/planning_data/conservation_areas/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
+green_belt_area_m2,sources/planning_data/green_belt/h3_features.csv,m²,Unique mapped constraint area inside the full cell,No missing values expected
+green_belt_pct,sources/planning_data/green_belt/h3_features.csv,%,Unique mapped coverage as a percentage of the full cell,No missing values expected
+collection_edge_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Steps to a cell at the collected context's edge,No missing values expected
+road_access_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary steps to the nearest known eligible road cell,No missing values expected
+railway_station_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+railway_station_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+railway_station_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+railway_station_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+school_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+school_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+school_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+school_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+doctors_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+doctors_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+doctors_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+doctors_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+hospital_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+hospital_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+hospital_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+hospital_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+healthcare_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,"Approximate road-cell steps including initial access and final exit; healthcare is a non-additive union of doctors, hospitals and clinics",No path under nearest-road attachment in the known graph
+healthcare_steps,proximity_calculations/road_network_proximity.csv,H3 steps,"Ordinary neighbour steps to known presence; zero means present; healthcare is a non-additive union of doctors, hospitals and clinics",No missing values expected
+healthcare_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)","Potential source-extent effect; not a corrected distance; healthcare is a non-additive union of doctors, hospitals and clinics",Boundary effect unassessed when the corresponding distance is unavailable
+healthcare_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)","Potential source-extent effect; not a corrected distance; healthcare is a non-additive union of doctors, hospitals and clinics",Boundary effect unassessed when the corresponding distance is unavailable
+pharmacy_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+pharmacy_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+pharmacy_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+pharmacy_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+supermarket_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+supermarket_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+supermarket_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+supermarket_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+convenience_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+convenience_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+convenience_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+convenience_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+park_road_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Approximate road-cell steps including initial access and final exit,No path under nearest-road attachment in the known graph
+park_steps,proximity_calculations/road_network_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+park_ordinary_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+park_road_boundary_limited,proximity_calculations/road_network_proximity.csv,"flag (0=no, 1=yes)",Potential source-extent effect; not a corrected distance,Boundary effect unassessed when the corresponding distance is unavailable
+green_belt_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+flood_zone_2_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+flood_zone_3_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+conservation_area_steps,proximity_calculations/spatial_proximity.csv,H3 steps,Ordinary neighbour steps to known presence; zero means present,No missing values expected
+nearest_uprn_steps,proximity_calculations/uprn_proximity.csv,H3 steps,Steps to >=1 UPRN,UPRN counts unavailable
+uprn_over_20_steps,proximity_calculations/uprn_proximity.csv,H3 steps,"Steps to >20 UPRNs; development proxy, not urban classification",UPRN counts unavailable

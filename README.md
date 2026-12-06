@@ -18,6 +18,7 @@ recommendation or final report.
 - `outputs/mapping_qa/`: the Folium map script, which writes `outputs/data_layers.html`.
 - `proximity_calculations/`: three independent H3 step calculations using the saved grid and source data.
 - `model/`: no suitability model has been created yet.
+- `model/01_combine_data.py`: joins the available features into a checked CSV for the next EDA stage.
 
 Checks sit alongside processing in each script. There are no helper modules,
 classes, separate tests or processing configuration files.
@@ -213,8 +214,8 @@ not a verified exhaustive register, service capacity or travel routes.
 The shared map includes the checked station and amenity layers. It initially shows the district and
 H3 grid; enable other layers individually. Flood display copies alone are clipped
 to the API bounds and simplified by 1 m, clearly labelled on the map. Full-detail
-checked data and all measurement outputs remain intact. The local HTML is about
-110 MB because it embeds the geometries; browser rendering has not been tested.
+checked data and all measurement outputs remain intact. The local HTML embeds
+the geometries and is large; browser interaction has not been tested.
 
 ## H3 proximity before exploration and modelling
 
@@ -300,6 +301,32 @@ IDs/year match and original values are retained. Disclosure control can produce
 cross-table differences, so the two totals are not forced equal. These uniform-area
 estimates are contextual 2021 indicators, not observed H3/UPRN demographics or
 evidence that young-adult concentration implies housing need.
+
+## Combined dataset ready for the next stage
+
+Run `python model/01_combine_data.py` from the repository root. It starts with the
+saved native H3 IDs and area, then left-joins the ten available source H3 tables
+and three proximity tables with one-to-one validation. It writes:
+
+- `model/outputs/h3_modelling_dataset.csv`: **4,605 rows and 131 columns**, with no geometry.
+- `model/outputs/data_dictionary.csv`: field meanings, source paths, units and null meanings.
+- `model/outputs/join_summary.csv`: matches and variables from each input.
+- `model/outputs/missing_values.csv`: valid/null counts for every field.
+
+All features are numeric in an ordinary `pandas.read_csv` result; boolean flags
+are encoded as 0/1 while missing flags remain missing. Original measurements,
+counts, estimates and H3 steps are retained. Coverage/age percentage checks allow
+only floating-point rounding at 100%; values are not clipped or imputed.
+
+There are **13,664 null entries across 20 fields**: 9,210 in the two unavailable
+UPRN proximity fields, 2,227 unreachable road accessibility values and 2,227
+corresponding unassessed boundary flags. No UPRN count field is invented. All
+remaining fields are complete, including ages 20–34. Source true zeros, unavailable
+counts and graph-unreachable routes remain distinct. See
+`outputs/data_preparation_qa/` for source counts, component diagnostics and step summaries.
+
+This is a preparation dataset, not a suitability model. No EDA, feature selection,
+PCA, imputation, scoring or weights have been implemented.
 
 ## Licence and interpretation
 

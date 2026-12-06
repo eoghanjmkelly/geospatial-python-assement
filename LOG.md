@@ -479,3 +479,33 @@
 - These are 21 March 2021 area-weighted contextual estimates, with uniform density
   assumed inside each OA. They are not observed H3 or UPRN ages and are not a
   housing-need or suitability measure. No demographic proximity was introduced.
+
+## 2026-12-06 - Final preparation, stage 4: combined H3 dataset
+
+- Added `model/01_combine_data.py`, starting with the native H3 IDs and saved full
+  cell areas. Thirteen one-to-one left joins matched all 4,605 IDs each: ten available
+  source H3 datasets and three proximity CSVs. The original grid order is preserved;
+  no row multiplication, duplicate IDs, suffix collisions or geometry columns.
+- Saved `model/outputs/h3_modelling_dataset.csv`: 4,605 rows, 131 columns. Preserved
+  all available measurements/counts/estimates and proximity. Boolean flags are
+  encoded 0/1 for an ordinary numeric pandas CSV, with nulls retained. No UPRN
+  count field was created because its source file is absent.
+- **QA:** Numeric feature types, finite nonnegative values, integral counts/steps,
+  coverage and age percentages within 0–100 allowing only 1e-8 numerical rounding,
+  CSV read-back and complete ID preservation passed. Dictionary, join matches and
+  valid/null counts for every field accompany the output. A final independent check
+  initially read while the CSV writer was still running; after waiting for completion,
+  the complete file passed. Read-back validation normalises pandas' null types only;
+  no data is imputed or changed.
+- Missingness is explicit: 13,664 entries across 20 fields—9,210 unavailable UPRN
+  proximity values, 2,227 unreachable graph routes and 2,227 associated unassessed
+  boundary flags. Every other field, including all age fields, is complete. The
+  distinctions between observed source zeros, missing inputs and graph reachability
+  are retained and documented, rather than globally filling nulls.
+- Verified all original H3 files plus pre-existing constraint/ONS source CSVs against
+  their recorded SHA-256 hashes: unchanged. All changed/new Python scripts parse.
+  The regenerated shared map contains 13 layers, including corrected OSM features
+  and age geography; HTML structure checked, browser interaction untested.
+- Stopped at data preparation: no EDA, feature selection, PCA, scores, weights or
+  suitability modelling. All stages are committed locally; required HTTPS pushes
+  remain blocked by missing GitHub credentials, without overwriting remote history.

@@ -6,8 +6,9 @@
 - [x] Complete OSM collection, geometry/facility QA, H3 counts and inspection-map layers.
 - [x] Rerun and audit ordinary and road-based proximity, retaining genuine nulls.
 - [x] Collect and validate TS007A age bands and allocate counts/percentages to H3.
-- [ ] Left-join available inputs into `model/outputs/h3_modelling_dataset.csv`; record integrity and missingness.
-- [ ] Update concise documentation, inspect, commit each stage and attempt required pushes.
+- [x] Left-join available inputs into `model/outputs/h3_modelling_dataset.csv`; record integrity and missingness.
+- [x] Update concise documentation, inspect, commit each stage and attempt required pushes.
+- [ ] Publish completed local commits: HTTPS Git still lacks credentials.
 
 Stop after data preparation; EDA, feature selection and suitability modelling remain deferred.
 

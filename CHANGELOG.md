@@ -11,6 +11,8 @@
 
 ## 2026-12-06
 
+- Added the validated 4,605-row combined preparation dataset, field dictionary,
+  join audit and per-column missingness summary. No EDA or suitability model added.
 - Added official TS007A age counts, reconciliation audits and area-weighted H3
   age estimates/percentages, including the six requested summary age groups.
 - Populated station/amenity H3 accessibility, added unrestricted comparison steps,
