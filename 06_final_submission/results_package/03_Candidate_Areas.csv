@@ -1,0 +1,23 @@
+priority_rank,candidate_area_id,cell_count,approx_area_ha,mean_suitability_score,total_uprns,median_uprns_per_cell,cells_with_uprns,cells_over_20_uprns,percent_cells_over_20_uprns,mean_flood_zone_3_coverage_pct,max_flood_zone_3_coverage_pct,mean_green_belt_coverage_pct,mean_conservation_coverage_pct,mean_road_access_h3_steps,median_school_h3_steps,median_supermarket_h3_steps,median_healthcare_h3_steps,median_station_h3_steps,unreachable_supermarket_road_cells,centroid_latitude,centroid_longitude,nearest_collected_station,station_centroid_h3_steps,land_availability
+1,22,28,262.215,0.952,4953,183.500,28,28,100.000,0.549,15.385,15.698,0.000,0.000,2.000,2.000,2.500,2.500,0,52.948,-1.033,Radcliffe,0.000,Not assessed: parcel-level availability data absent
+2,14,58,542.629,0.945,8125,130.000,56,48,82.759,0.038,1.113,8.676,5.446,0.034,1.000,2.000,3.000,3.500,1,52.954,-0.958,Bingham,1.000,Not assessed: parcel-level availability data absent
+3,19,90,844.095,0.932,14068,155.500,89,84,93.333,3.109,47.202,4.388,4.318,0.000,1.000,2.000,2.000,12.000,0,52.918,-1.121,Nottingham,12.000,Not assessed: parcel-level availability data absent
+4,2,24,224.889,0.924,4518,199.500,24,24,100.000,0.012,0.278,19.902,0.000,0.000,1.000,2.000,2.000,15.000,0,52.911,-1.036,Radcliffe,15.000,Not assessed: parcel-level availability data absent
+5,13,1,9.351,0.915,52,52.000,1,1,100.000,1.304,1.304,0.000,0.000,0.000,3.000,10.000,10.000,4.000,0,52.947,-0.911,Aslockton,4.000,Not assessed: parcel-level availability data absent
+6,8,8,75.127,0.912,748,103.500,8,6,75.000,0.000,0.000,0.844,0.000,0.000,3.000,4.000,6.500,10.500,0,52.890,-1.194,Attenborough,11.000,Not assessed: parcel-level availability data absent
+7,7,23,215.868,0.911,4736,190.000,23,23,100.000,1.080,10.116,18.761,21.664,0.000,1.000,1.000,2.000,16.000,0,52.892,-1.149,Beeston,16.000,Not assessed: parcel-level availability data absent
+8,1,23,215.757,0.905,4157,195.000,23,23,100.000,0.000,0.000,8.770,3.837,0.000,1.000,1.000,2.000,28.000,0,52.875,-1.086,Nottingham,28.000,Not assessed: parcel-level availability data absent
+9,5,16,150.335,0.904,1695,102.000,16,11,68.750,2.500,18.107,0.221,0.000,0.000,1.000,3.000,3.000,21.500,0,52.839,-1.178,East Midlands Parkway,22.000,Not assessed: parcel-level availability data absent
+10,4,27,253.757,0.898,2704,82.000,24,19,70.370,1.117,7.920,0.000,5.603,0.000,2.000,4.000,4.000,22.000,0,52.826,-1.184,East Midlands Parkway,22.000,Not assessed: parcel-level availability data absent
+11,17,4,37.455,0.893,727,208.500,4,4,100.000,0.000,0.000,29.083,6.225,0.000,0.500,12.000,1.000,15.000,0,52.915,-0.983,Bingham,16.000,Not assessed: parcel-level availability data absent
+12,11,13,121.541,0.892,778,26.000,12,8,61.538,5.952,33.728,0.000,10.881,0.000,2.000,12.000,12.000,2.000,0,52.955,-0.902,Aslockton,1.000,Not assessed: parcel-level availability data absent
+13,15,8,74.822,0.892,1083,147.000,8,8,100.000,0.000,0.000,24.767,45.184,0.000,1.000,10.000,1.500,10.000,0,52.981,-0.965,Bingham,10.000,Not assessed: parcel-level availability data absent
+14,20,5,46.892,0.891,581,125.000,5,5,100.000,0.000,0.000,27.976,0.000,0.000,1.000,5.000,7.000,18.000,0,52.902,-1.096,Nottingham,18.000,Not assessed: parcel-level availability data absent
+15,3,29,272.770,0.891,1326,32.000,28,22,75.862,2.588,33.395,0.132,9.923,0.000,2.000,9.000,4.000,15.000,0,52.821,-1.244,East Midlands Parkway,16.000,Not assessed: parcel-level availability data absent
+16,18,1,9.376,0.882,243,243.000,1,1,100.000,26.997,26.997,31.733,0.000,0.000,1.000,3.000,1.000,6.000,0,52.940,-1.119,Nottingham,6.000,Not assessed: parcel-level availability data absent
+17,21,1,9.379,0.879,136,136.000,1,1,100.000,0.000,0.000,31.892,0.000,0.000,0.000,6.000,7.000,22.000,0,52.891,-1.089,Nottingham,22.000,Not assessed: parcel-level availability data absent
+18,6,3,28.185,0.878,674,249.000,3,3,100.000,0.000,0.000,12.603,0.000,0.000,1.000,12.000,14.000,13.000,0,52.868,-1.205,East Midlands Parkway,13.000,Not assessed: parcel-level availability data absent
+19,10,1,9.348,0.875,36,36.000,1,1,100.000,0.000,0.000,0.000,16.128,0.000,5.000,13.000,13.000,6.000,0,52.968,-0.907,Aslockton,6.000,Not assessed: parcel-level availability data absent
+20,12,4,37.398,0.873,234,55.500,4,4,100.000,1.983,7.533,0.000,49.229,0.000,3.000,14.000,14.000,3.000,0,52.946,-0.893,Aslockton,3.000,Not assessed: parcel-level availability data absent
+21,9,6,56.366,0.871,280,54.000,6,4,66.667,2.359,14.157,0.000,12.913,0.000,1.000,5.000,5.000,28.000,0,52.831,-1.152,East Midlands Parkway,28.000,Not assessed: parcel-level availability data absent
+22,16,1,9.359,0.862,25,25.000,1,1,100.000,0.000,0.000,0.000,29.387,0.000,5.000,12.000,9.000,14.000,0,52.919,-0.942,Bingham,14.000,Not assessed: parcel-level availability data absent

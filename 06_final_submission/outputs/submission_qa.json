@@ -3,7 +3,7 @@
     "file": "06_final_submission/01_findings_summary.pdf",
     "pages": 1,
     "paper": "A4",
-    "bytes": 42033
+    "bytes": 44029
   },
   "notebooks": {
     "04_model/exploratory_data_analysis/01_exploratory_data_analysis.ipynb": {
@@ -20,13 +20,19 @@
     },
     "05_model_evaluation/01_model_evaluation.ipynb": {
       "executed_code_cells": 8,
-      "bytes": 146337,
+      "bytes": 146488,
       "errors": 0,
       "interactive_map_embedded": false
     },
+    "05_model_evaluation/02_external_validation.ipynb": {
+      "executed_code_cells": 5,
+      "bytes": 68319,
+      "errors": 0,
+      "contains_collection_or_indexing_code": false
+    },
     "06_final_submission/interview_walkthrough/01_interview_walkthrough.ipynb": {
       "executed_code_cells": 11,
-      "bytes": 421564,
+      "bytes": 481251,
       "errors": 0,
       "interactive_map_embedded": false
     }
@@ -71,6 +77,21 @@
       "threshold_tie_cells": 0
     }
   ],
+  "external_validation": {
+    "period": "2022-01-01 to 2025-12-31",
+    "raw_epc_records": 14965,
+    "sap_classified_certificates": 4183,
+    "distinct_valid_sap_uprns": 4119,
+    "matched_distinct_uprns": 4119,
+    "valid_uprn_match_rate_pct": 100.0,
+    "sap_certificates_without_usable_uprn": 29,
+    "exact_duplicate_api_rows_removed": 1,
+    "top_decile_occurrence_rate_pct": 29.946524064171122,
+    "other_eligible_occurrence_rate_pct": 2.9184038117927336,
+    "occurrence_rate_uplift": 10.261268143621084,
+    "h3_cells_with_matched_records": 232,
+    "independent_site_outcomes_available": false
+  },
   "maps": [
     {
       "file": "06_final_submission/maps/01_h3_variables.html",
@@ -92,8 +113,8 @@
   "final_candidate_copies_match_canonical": true,
   "entrypoint_local_links_checked": 22,
   "walkthrough_execution": {
-    "elapsed_seconds": 6.4,
-    "maximum_resident_memory_kib": 219140,
+    "executed_code_cells": 11,
+    "errors": 0,
     "suggested_spoken_seconds": 600,
     "actual_spoken_rehearsal_done": false
   },
@@ -101,6 +122,7 @@
   "remaining_issues": [
     "Original employer brief unavailable for independent additional-requirement review.",
     "Git HTTPS authentication is unavailable in this environment.",
-    "Rehearse the suggested ten-minute narration."
+    "Rehearse the suggested ten-minute narration.",
+    "EPC validation is retrospective, SAP records include conversions/change of use, and 29 qualifying certificates lacked usable UPRNs."
   ]
 }

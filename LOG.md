@@ -55,6 +55,31 @@
   walkthrough and one-page findings summary. The PDF remains one A4 page. The
   suitability model, scores, weights and internal evaluation outputs were not changed.
 
+## 2026-12-06 - Final audit and handover packaging
+
+- Confirmed clean checkpoint `checkpoint-before-final-deliverables-2026-12-06`
+  points to `bafe48f`, and audited actual six-stage files and saved results rather
+  than relying only on historical checklists. Verified notebook execution counts,
+  H3/model ID agreement, 4,605/3,732/374/22 headline results and EPC QA totals.
+- Corrected the findings narrative to describe EPC as retrospective external
+  evidence while retaining the lack of independently labelled site outcomes.
+  Refreshed submission QA metadata; the baseline score and candidate CSVs compare
+  unchanged with the checkpoint.
+- Prepared `06_final_submission/results_package/` with the one-page PDF, standalone
+  suitability HTML, 22-group CSV and short README. Candidate rows are ordered by
+  group mean score; their attributes match canonical model-evaluation tables.
+- Created the full technical ZIP (about 45 MB; 171 files) and results ZIP
+  (about 0.38 MB; exactly four files) in the repository's parent directory. The
+  full archive omits `.env`, `.git`, `.venv`, raw downloads, point-level UPRNs and
+  the 120 MB source QA HTML; an exact-token scan passed. Both archive contents
+  were inspected.
+- Created `Rushcliffe_Technical_Explainer.md/.pdf` and
+  `Rushcliffe_Interview_Speaking_Notes.md/.pdf` in the parent directory, outside
+  Git and both archives. They are 7 and 3 A4 pages respectively.
+- **Limitations:** The employer's separate original brief was not present for
+  additional requirement comparison; site availability and future predictive
+  accuracy are not established. No remote Git operation was performed.
+
 ## 2026-12-06 - Root dependency install file
 
 - Reviewed the cleaned six-stage repository and compared Pylance's project import

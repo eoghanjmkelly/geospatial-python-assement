@@ -8,7 +8,7 @@ baseline_weight_sum,1.0,Must equal one.
 road_based_fields_with_nulls,10,"Retained as unavailable; not used in score: ['uprn_over_20_road_steps', 'railway_station_road_steps', 'school_road_steps', 'doctors_road_steps', 'hospital_road_steps', 'healthcare_road_steps', 'pharmacy_road_steps', 'supermarket_road_steps', 'convenience_road_steps', 'park_road_steps']."
 top_decile_candidate_cells,374,Cells at or above the eligible-score 90th percentile.
 candidate_groups,22,Adjacent H3 cells grouped by native H3 neighbours.
-external_ground_truth,unavailable,No predictive accuracy or confirmed site claim.
+independent_ground_truth,unavailable,No independently labelled development-site outcomes; EPC comparison is retrospective geographic association.
 limitations,screening only,Uniform resolution-9 cells; approximate road measures; OSM/Census limits; planning review required.
 missing_h3_ids,0,No missing original IDs.
 duplicate_h3_ids,0,One row per original cell.
@@ -28,7 +28,7 @@ top_decile_above_20_uprn_pct,87.96791443850267,Suggests existing development; av
 top_decile_uprn_median,135.5,Addressable locations per candidate cell.
 other_eligible_uprn_median,1.0,Comparator excludes top-decile cells.
 planning_assumptions_changed,False,"Original weights, scaling and 50% flood screen retained."
-external_validation_available,False,No independent development-site outcomes; no predictive accuracy metrics.
+independent_development_outcomes_available,False,No independent site-outcome labels; EPC results do not establish predictive accuracy.
 balanced_retention_pct,100.0,Shared / baseline top cells × 100.
 balanced_jaccard,1.0,Shared / union of top-cell sets.
 balanced_rank_spearman,0.9999999999999998,Same eligible H3 IDs in both rankings.

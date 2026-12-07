@@ -71,6 +71,7 @@ flowchart TD
   outputs/                    Internal and external evaluation tables/charts
 06_final_submission/
   01_findings_summary.md/pdf  README.md  create_findings_pdf.py
+  results_package/            Standalone PDF, map, candidate CSV and README
   interview_walkthrough/     Executed notebook, speaking notes and static map
   maps/                      Two small HTML maps and create_maps.py
   candidate_results/         Small candidate handover tables
@@ -82,6 +83,13 @@ raw, checked and aggregated data together. Original large snapshots stay local;
 they were moved, not deleted or duplicated. Processed-layer copies remain because
 the source-QA mapper uses them. Scenario ranks now belong to evaluation; baseline
 scores/ranks and group summaries remain under modelling.
+
+The portable full-submission ZIP is a curated review copy: it excludes `.env`,
+Git/virtual-environment files, raw downloads and API-response folders, the
+point-level OS UPRN files, and the 120 MB source-inspection HTML. It retains the
+code, notebooks, aggregated modelling data, checked map layers and final results.
+Rebuilding source collections may require internet access and any provider
+credentials; credentials are never included.
 
 ## 5. Data sources
 
@@ -225,3 +233,5 @@ History, decisions and remaining checks: [LOG.md](LOG.md),
   pinned runtime and notebook dependencies listed in `pyproject.toml`.
 - **6 December 2026:** Added the EPC source-processing workflow, executed its
   H3 comparison notebook and integrated the checked result into presentation files.
+- **6 December 2026:** Added a standalone results package folder and audited
+  full-repository ZIP; large raw sources and credentials are excluded.

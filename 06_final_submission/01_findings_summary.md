@@ -1,28 +1,31 @@
-# Rushcliffe: housing suitability screening
+# Identifying Potential Housing Development Areas in Rushcliffe
 
-## 1. Objective
+## Spatial Suitability Assessment | MHCLG Technical Exercise | December 2026
 
-Compare potential housing-development areas within Rushcliffe, the selected Nottinghamshire case study. Existing settlements and surrounding land are assessed using the same 4,605 H3 hexagons, averaging about 9.4 hectares each. The output supports strategic comparison; it does not establish site availability.
+## Objective
 
-## 2. Data and methods
+Compare locations within Rushcliffe for further housing-site investigation using one consistent grid. This is strategic screening, not a prediction of where homes will be built or evidence that land is available.
 
-Combined Planning Data designations, Environment Agency Flood Zones, OpenStreetMap roads/stations/services, OS Open UPRN addressable locations and ONS 2021 population/age estimates. Geometry, coordinate systems, identifiers and spatial coverage were checked before aggregating counts, coverage and proximity to the existing grid. Demographics remain contextual.
+## Principal findings and recommendations
 
-Seven transparent factors form a weighted 0–1 score: settlement proximity (>20 UPRNs) 20%, road access 15%, services 20%, rail 10%, Flood Zone 3 20%, Green Belt 10% and conservation areas 5%. Distances use ordinary H3 neighbour steps, scaled using 95th-percentile caps; school/shop/healthcare access is one combined factor. Separate road-cell accessibility is approximate and retains unreachable routes. Weights are illustrative choices. Partial boundary cells and cells with at least 50% Flood Zone 3 coverage are screened out; designation coverage otherwise reduces scores.
+Of 4,605 resolution-9 H3 cells (about 9.4 hectares each), 3,732 pass the model's eligibility rules. The 374 highest-scoring cells form 22 adjacent groups. Group 22 near Radcliffe has 28 cells (262 hectares; mean score 0.952); group 14 near Bingham has 58 cells (543 hectares; 0.945). Investigate these areas at parcel level alongside flood risk, planning designations and infrastructure capacity; neither group is a confirmed development site.
 
-## 3. Main findings
+In a retrospective EPC comparison, matched SAP-classified certificates occurred in 29.9% of top-decile eligible cells versus 2.9% of other eligible cells (10.26× occurrence uplift). All 4,119 distinct SAP UPRNs with valid values matched the existing OS lookup; 29 certificates had no usable UPRN. The EPC category includes conversions and changes of use.
 
-Of 4,605 cells, 3,732 are eligible. The highest-scoring 374 cells form 22 connected candidate groups; the top-decile threshold is 0.856. Leading mean-score groups include group 22 around Radcliffe station: 28 cells, score 0.952, 4,953 UPRNs; and group 14 near Bingham station: 58 cells, score 0.945, 8,125 UPRNs. Station references locate group centroids, not development parcels. Mean Green Belt coverage is 15.7% and 8.7% respectively, so high scores do not imply unconstrained land.
+## Six-stage method
 
-## 4. Model evaluation
+01 Study area: validate the ONS Rushcliffe boundary and reuse the resolution-9 H3 grid, retaining complete cells.
 
-ID, weight, eligibility, ranking and connectivity checks pass; no candidate geometry extends outside Rushcliffe. Eligible scores range 0.309–0.995 (mean 0.675, median 0.670, standard deviation 0.131). Settlement, service and road access show the largest weighted contribution differences between top and other eligible cells; these are descriptive associations.
+02 Sources: collect planning, flood, OSM, ONS and OS data; check provenance, identifiers, geometry and coverage.
 
-Corrected sensitivity retains 91.2% of baseline top cells under transport/services weights and 91.7% under environmental weights. Jaccard similarities (shared cells / union) are 0.838/0.847; rank correlations 0.959/0.949. Baseline self-comparison retains 100%, with Jaccard 1.0.
+03 Spatial processing: aggregate unique coverage, counts and Census estimates to H3; calculate ordinary H3 steps and approximate road-cell access.
 
-Of these, 329/374 top cells (88.0%) contain more than 20 UPRNs; median count is 135.5 versus 1 in other eligible cells. This suggests the model favours accessible existing development. UPRNs are addressable locations, not households; brownfield/infill opportunities remain untested. High strategic accessibility is not evidence of available development land.
+04 EDA and model: inspect distributions/redundancy, then apply seven interpretable normalized factors with explicit weights and screening rules.
 
-## 5. Limitations and next steps
+05 Evaluation: verify scores, ranks and groups; test alternative weights and compare recent EPC occurrence geographically.
 
-Hexagons mask within-cell variation and boundary-edge land is unranked. Source completeness, approximate access, differing dates and area-estimated Census data add geographic uncertainty. Parcel availability, ownership and infrastructure capacity are absent. Review leading areas against parcels, brownfield/infill opportunities, local planning evidence and capacity. No independent development outcomes were available: this is internal validation, with no predictive-accuracy claim.
-Retrospective SAP EPC occurrence was 29.9% in top-decile cells versus 2.9% in other eligible cells (10.26×), but this association may reflect current UPRN density and is not predictive validation.
+06 Interpretation: rank and group priority cells for further review, not as available development sites.
+
+## Evaluation and limitations
+
+Alternative weights retain 91.2% and 91.7% of baseline top cells (rank correlations 0.959 and 0.949). The EPC comparison is retrospective, not predictive: current UPRN density may overlap the EPC period, and occurrence rises from 0% in zero-UPRN cells to 30.5% in cells with over 20 UPRNs. SAP EPCs include conversions; EPC UPRNs can be missing or misassigned. H3 cells hide within-cell variation, 470 partial boundary cells are unranked, road access is approximate, and weights/screens are exercise assumptions. Parcel availability, ownership and infrastructure capacity remain unassessed. Scores are relative screening indices, not probabilities.

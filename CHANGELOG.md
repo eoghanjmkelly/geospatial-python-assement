@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+- Audited the six-stage submission, refreshed the one-page findings/QA manifest,
+  and prepared full/results archives plus the separate interview-preparation documents.
 - Added the Stage 05 EPC source workflow, H3/UPRN QA and executed retrospective
   comparison outputs; integrated verified findings into the walkthrough and
   one-page summary without changing the model.

@@ -13,6 +13,7 @@ areas are strategic screening results, not confirmed available development land.
 | Model implementation | [Baseline scoring/grouping notebook](../04_model/suitability_modelling/01_suitability_model.ipynb) |
 | Independent evaluation | [Eight-cell notebook](../05_model_evaluation/01_model_evaluation.ipynb) · [metrics](../05_model_evaluation/outputs/model_evaluation.csv) · [sensitivity](../05_model_evaluation/outputs/sensitivity_analysis.csv) |
 | External evaluation | [Five-cell EPC comparison](../05_model_evaluation/02_external_validation.ipynb) · [summary](../05_model_evaluation/outputs/external_validation/external_validation_summary.csv) · [chart](../05_model_evaluation/outputs/external_validation/external_validation_chart.png) |
+| Standalone results | [Results package README](results_package/README.txt) · PDF, map and ranked candidate CSV are included in this folder. |
 
 The model retains 4,605 IDs, 3,732 eligible cells and 374 top cells in 22 groups.
 Alternative weightings retain 91.2%/91.7% of baseline top cells. Of 374 top cells,
@@ -32,6 +33,10 @@ trackable submission materials; Leaflet assets/Esri tiles need internet but no
 Python server. Do not include or open the large source-inspection HTML in VS Code.
 Rebuild final maps/candidate tables with `python 06_final_submission/maps/create_maps.py`
 and the PDF with `python 06_final_submission/create_findings_pdf.py` from the root.
+
+For a no-Python handover, `results_package/` contains the one-page PDF, suitability
+HTML and a 22-row grouped candidate table. The map uses Esri tiles and Leaflet
+assets from the internet; it is not an offline map.
 
 Current final checks are in `outputs/submission_qa.json`. The separate employer
 brief was not available for independent requirements review; all items in the

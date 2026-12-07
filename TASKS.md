@@ -1,5 +1,13 @@
 # Task checklist
 
+## Current request: final audit and handover deliverables
+
+- [x] Audit the six-stage workflow and reconcile model, sensitivity, map and EPC results.
+- [x] Correct the one-page findings wording and refresh submission QA metadata.
+- [x] Create and verify the standalone results package and submission archives.
+- [x] Prepare personal technical explainer and ten-minute speaking notes outside the repository.
+- [x] Confirm secrets and ignored source records are excluded from handover archives.
+
 ## Current request: six-stage organisation and interview readability
 
 - [x] Read current code/docs; protect 240 files and numerical outputs; create `checkpoint-before-six-stage-cleanup` at `fae19ab`.
