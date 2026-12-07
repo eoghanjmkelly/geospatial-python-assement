@@ -1,5 +1,16 @@
 # Development log
 
+## 2026-12-07 - Editable findings document
+
+- Created `06_final_submission/01_findings_summary.docx` from the current findings
+  source as an editable one-page A4 Word document. Also placed a byte-identical copy
+  in the standalone results package and `/home/eoghan/Documents/vs_code/`.
+- Updated the results-package instructions to deliver DOCX as its findings document;
+  kept the existing PDF in the project as an optional print copy.
+- **Validation:** Opened the DOCX with `python-docx`; LibreOffice rendered it to one
+  A4 page. All three DOCX copies are identical. The Word file was not added to any
+  dependency manifest.
+
 ## 2026-12-06 - EPC external validation readiness check
 
 - Verified current inputs without changing them: the combined dataset contains
@@ -52,7 +63,8 @@
   substantial diagnostic. This is retrospective geography, not future prediction;
   current UPRNs may overlap the EPC period.
 - Executed the five-code-cell evaluation notebook and updated the existing
-  walkthrough and one-page findings summary. The PDF remains one A4 page. The
+  walkthrough and one-page findings summary. The Word report is editable and
+  renders to one A4 page; a matching PDF print export is retained. The
   suitability model, scores, weights and internal evaluation outputs were not changed.
 
 ## 2026-12-06 - Final audit and handover packaging
@@ -65,7 +77,8 @@
   evidence while retaining the lack of independently labelled site outcomes.
   Refreshed submission QA metadata; the baseline score and candidate CSVs compare
   unchanged with the checkpoint.
-- Prepared `06_final_submission/results_package/` with the one-page PDF, standalone
+- Prepared `06_final_submission/results_package/` with the editable one-page Word
+  report, standalone
   suitability HTML, 22-group CSV and short README. Candidate rows are ordered by
   group mean score; their attributes match canonical model-evaluation tables.
 - Created the full technical ZIP (about 45 MB; 171 files) and results ZIP

@@ -8,7 +8,8 @@ land provide variation in access and mapped constraints for a focused local
 comparison.
 
 Start with [06_final_submission/README.md](06_final_submission/README.md) and the
-[one-page findings](06_final_submission/01_findings_summary.pdf). The outputs are
+[editable one-page findings](06_final_submission/01_findings_summary.docx) or its
+[PDF print copy](06_final_submission/01_findings_summary.pdf). The outputs are
 strategic screening areas, not confirmed available development sites.
 
 ## 2. Methodology
@@ -70,7 +71,7 @@ flowchart TD
   02_external_validation.ipynb  Prepared-data comparison with existing model scores
   outputs/                    Internal and external evaluation tables/charts
 06_final_submission/
-  01_findings_summary.md/pdf  README.md  create_findings_pdf.py
+  01_findings_summary.md/docx/pdf  README.md  create_findings_pdf.py
   results_package/            Standalone PDF, map, candidate CSV and README
   interview_walkthrough/     Executed notebook, speaking notes and static map
   maps/                      Two small HTML maps and create_maps.py
@@ -174,8 +175,9 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-**To view or present:** open `06_final_submission/README.md`, the one-page PDF,
-and the saved interview notebook. Open the small HTML maps in a regular browser;
+**To view or present:** open `06_final_submission/README.md`, the editable Word
+findings summary and the saved interview notebook. The PDF is retained as a print
+copy. Open the small HTML maps in a regular browser;
 Leaflet assets and Esri tiles need internet, but no Python server is required.
 The two final maps can be included in Git/submission; the 120 MB source-QA map is
 explicitly ignored and should stay outside the presentation.
@@ -233,5 +235,8 @@ History, decisions and remaining checks: [LOG.md](LOG.md),
   pinned runtime and notebook dependencies listed in `pyproject.toml`.
 - **6 December 2026:** Added the EPC source-processing workflow, executed its
   H3 comparison notebook and integrated the checked result into presentation files.
+- **7 December 2026:** Added an editable one-page Word findings document and
+  made it the primary report in the standalone results package; retained the PDF
+  as a print copy.
 - **6 December 2026:** Added a standalone results package folder and audited
   full-repository ZIP; large raw sources and credentials are excluded.

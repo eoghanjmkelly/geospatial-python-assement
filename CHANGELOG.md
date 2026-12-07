@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07
+
+- Added an editable one-page Word findings document and replaced the standalone
+  results package's PDF with the DOCX; retained the PDF print export in the project.
+
 ## 2026-12-06
 
 - Audited the six-stage submission, refreshed the one-page findings/QA manifest,

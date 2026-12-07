@@ -5,6 +5,12 @@
     "paper": "A4",
     "bytes": 44029
   },
+  "findings_word": {
+    "file": "06_final_submission/01_findings_summary.docx",
+    "bytes": 38055,
+    "page_count_checked_by_libreoffice": 1,
+    "editable": true
+  },
   "notebooks": {
     "04_model/exploratory_data_analysis/01_exploratory_data_analysis.ipynb": {
       "executed_code_cells": 6,
